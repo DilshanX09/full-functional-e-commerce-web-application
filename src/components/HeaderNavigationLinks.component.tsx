@@ -4,7 +4,7 @@ import type { Product } from '../types/Product.type';
 import { FaArrowRightLong } from 'react-icons/fa6';
 import { HiOutlineBars3BottomRight } from 'react-icons/hi2';
 import { IoClose } from 'react-icons/io5';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 const HeaderNavigationLinksComponent = () => {
 

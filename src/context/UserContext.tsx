@@ -2,7 +2,6 @@ import {
      createContext,
      useContext,
      useState,
-     useEffect,
      type ReactNode,
 } from "react";
 import type { UserContext as UserType } from "../types/User.type";

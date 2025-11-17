@@ -14,7 +14,6 @@ import { WishlistContent } from "./profile-models/Wishlist.content";
 import { PaymentContent } from "./profile-models/Payment.content";
 
 import LoadingView from "./Loading.view";
-import apiService from "../services/apiService";
 import { useUser } from "../context/UserContext";
 
 const navigationItems: { id: string, label: string, icon: React.ElementType, badge?: string }[] = [
@@ -49,36 +48,60 @@ const ProfileView = () => {
      }, [user, navigate]);
 
      React.useEffect(() => {
-          const fetchData = async () => {
-               if (checkAuthorization()) {
-                    setIsLoading(true);
-                    try {
-                         const [citiesResponse, provincesResponse] = await Promise.all([
-                              apiService.get('/data/cities'),
-                              apiService.get('/data/provinces')
-                         ]);
-
-                         if (citiesResponse.data.cities) {
-                              setCities(citiesResponse.data.cities);
-                         }
-
-                         if (provincesResponse.data.provinces) {
-                              setProvinces(provincesResponse.data.provinces);
-                         }
-
-                    } catch {
-                         setIsError(true);
-                         setResponseMessage("An error occurred while fetching data. Please try again later.");
-                    } finally {
-                         setIsLoading(false);
-                         setIsError(false);
-                    }
-               }
-          };
-
-          fetchData();
-
+          if (checkAuthorization()) {
+               setIsLoading(true);
+               loadCities();
+               loadProvinces();
+               return;
+          }
      }, [checkAuthorization]);
+
+     const loadCities = async () => {
+          await fetch('/api/data/provinces')
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.provinces) {
+                         setProvinces(data.provinces);
+                         setIsLoading(false);
+                    } else {
+                         setIsLoading(false);
+                         setIsError(true);
+                         setResponseMessage(data.message);
+                    }
+               })
+               .catch(() => {
+                    setIsLoading(false);
+                    setIsError(true);
+                    setResponseMessage('Failed to fetch provinces. Please try again later.');
+               });
+     }
+
+     const loadProvinces = async () => {
+          await fetch('/api/data/cities')
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.cities) {
+                         setCities(data.cities);
+                         setIsLoading(false);
+                    }
+                    else {
+                         setIsLoading(false);
+                         setIsError(true);
+                         setResponseMessage(data.message);
+                    }
+               })
+               .catch(() => {
+                    setIsLoading(false);
+                    setIsError(true);
+                    setResponseMessage('Failed to fetch cities. Please try again later.');
+               });
+     }
 
      const renderContent = () => {
           switch (activeSection) {

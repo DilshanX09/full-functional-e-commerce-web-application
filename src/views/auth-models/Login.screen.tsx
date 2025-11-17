@@ -9,7 +9,6 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 
 import AuthSideBgImage from '../../assets/images/Auth-Side-Image.png';
 import Logo from '../../assets/images/Dark-Logo.jpg';
-import apiService from "../../services/apiService";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
 import LoadingView from "../Loading.view";
@@ -29,30 +28,38 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
 
      const { setUser } = useUser();
 
-     const handleLogin = async (data: z.infer<typeof userLoginSchema>): Promise<void> => {
+     const handleLogin = async (formData: z.infer<typeof userLoginSchema>): Promise<void> => {
 
           setIsLoading(true);
 
-          await apiService.post('/users/login', {
-               email: data.email,
-               password: data.password,
-               staySignedIn: staySignedIn
+          await fetch('/api/users/login', {
+               method: 'POST',
+               headers: { 'Content-Type': 'application/json' },
+               body: JSON.stringify({
+                    email: formData.email,
+                    password: formData.password,
+                    staySignedIn: staySignedIn
+               })
           })
                .then(response => {
-                    if (response.data.status) {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
                          setIsLoading(false);
-                         setServerResponse(response.data.message);
-                         if (staySignedIn) setUser(JSON.parse(response.data.user), true);
-                         else setUser(JSON.parse(response.data.user));
+                         setServerResponse(data.message);
+                         if (staySignedIn) setUser(JSON.parse(data.user), true);
+                         else setUser(JSON.parse(data.user));
                          navigator('/');
                          setIsError(false);
                          return;
                     } else {
                          setIsLoading(false);
-                         setServerResponse(response.data.message);
+                         setServerResponse(data.message);
                          setIsError(true);
-                         if (response.data.isVerified != null && !response.data.isVerified) {
-                              navigator('/users/account-verification', { state: { email: data.email } });
+                         if (data.isVerified != null && !data.isVerified) {
+                              navigator('/users/account-verification', { state: { email: formData.email } });
                               return;
                          }
                          return;
@@ -64,6 +71,7 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
                     setServerResponse("An error occurred while processing your request. Please try again later.");
                     return;
                });
+
      };
 
      const { register, handleSubmit, formState: { errors } } = useForm({
