@@ -2,7 +2,6 @@ import {
      createContext,
      useContext,
      useState,
-     useEffect,
      type ReactNode,
 } from "react";
 import type { UserContext as UserType } from "../types/User.type";
@@ -16,7 +15,6 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {
 
-     // Load ONLY if staySignedIn was enabled
      const [user, setUserState] = useState<UserType | null>(() => {
           try {
                const shouldPersist = localStorage.getItem("staySignedIn");

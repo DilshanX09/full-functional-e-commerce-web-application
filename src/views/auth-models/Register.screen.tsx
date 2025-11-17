@@ -13,7 +13,6 @@ import { userRegisterSchema } from "../../validation/schema";
 
 import Logo from '../../assets/images/Dark-Logo.jpg';
 import AuthSideBgImage from '../../assets/images/Auth-Side-Image.png';
-import apiService from "../../services/apiService";
 import LoadingView from "../Loading.view";
 
 const RegisterScreen = ({ changeView }: { changeView: (view: 'login' | 'register') => void }) => {
@@ -40,30 +39,39 @@ const RegisterScreen = ({ changeView }: { changeView: (view: 'login' | 'register
         }
     });
 
-    const handleRegister = async (data: z.infer<typeof userRegisterSchema>) => {
+    const handleRegister = async (formData: z.infer<typeof userRegisterSchema>) => {
 
         setIsLoading(true);
 
-        await apiService.post('/users/register', {
-            firstName: data.firstName,
-            lastName: data.lastName,
-            email: data.email,
-            password: data.password
+        await fetch('/api/users/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                firstName: formData.firstName,
+                lastName: formData.lastName,
+                email: formData.email,
+                password: formData.password
+            })
         })
             .then(response => {
-                if (response.data.status) {
+                if (response.ok) return response.json();
+                else throw new Error('Network response was not ok.');
+            })
+            .then(data => {
+                if (data.status) {
                     setIsLoading(false);
-                    setServerResponse(response.data.message);
+                    setServerResponse(data.message);
                     setIsError(false);
-                    if (response.data.vcode) navigator('/users/account-verification', { state: { email: data.email } });
+                    if (data.vcode) navigator('/users/account-verification', { state: { email: formData.email } });
                     return;
                 } else {
                     setIsLoading(false);
-                    setServerResponse(response.data.message);
+                    setServerResponse(data.message);
                     setIsError(true);
                     return;
                 }
-            }).catch(() => {
+            })
+            .catch(() => {
                 setIsLoading(false);
                 setIsError(true);
                 setServerResponse("An error occurred while processing your request. Please try again later.");
