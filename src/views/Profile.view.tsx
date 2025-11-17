@@ -15,6 +15,7 @@ import { PaymentContent } from "./profile-models/Payment.content";
 
 import LoadingView from "./Loading.view";
 import { useUser } from "../context/UserContext";
+import type { UserContext } from "../types/User.type";
 
 const navigationItems: { id: string, label: string, icon: React.ElementType, badge?: string }[] = [
      { id: 'dashboard', label: 'Dashboard', icon: BiUser },
@@ -29,7 +30,7 @@ const navigationItems: { id: string, label: string, icon: React.ElementType, bad
 
 const ProfileView = () => {
 
-     const { user } = useUser();
+     const { user, setUser } = useUser();
      const navigate = useNavigate();
 
      const [activeSection, setActiveSection] = React.useState<string>('dashboard');
@@ -39,22 +40,25 @@ const ProfileView = () => {
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
      const [isError, setIsError] = React.useState<boolean>(false);
 
-     const checkAuthorization = React.useCallback(() => {
+     const [userProfile, setUserProfile] = React.useState<UserContext | null>(null);
+
+     const checkAuthorization = () => {
           if (!user) {
                navigate('/users/authenticate');
                return false;
           }
           return true;
-     }, [user, navigate]);
+     };
 
      React.useEffect(() => {
           if (checkAuthorization()) {
                setIsLoading(true);
+               loadUserProfile();
                loadCities();
                loadProvinces();
                return;
           }
-     }, [checkAuthorization]);
+     }, []);
 
      const loadCities = async () => {
           await fetch('/api/data/provinces')
@@ -103,10 +107,41 @@ const ProfileView = () => {
                });
      }
 
+     const loadUserProfile = async () => {
+          await fetch('/api/users/profile')
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         setUserProfile(JSON.parse(data.user));
+                         if (localStorage.getItem("staySignedIn") === "true") setUser(JSON.parse(data.user), true);
+                         else setUser(JSON.parse(data.user));
+                         setIsLoading(false);
+                    } else {
+                         setIsLoading(false);
+                         setIsError(true);
+                         setResponseMessage(data.message);
+                    }
+               })
+               .catch(() => {
+                    setIsLoading(false);
+                    setIsError(true);
+                    setResponseMessage('Failed to fetch user profile. Please try again later.');
+               });
+
+     }
+
      const renderContent = () => {
           switch (activeSection) {
                case 'dashboard':
-                    return <ProfileContent user={user} cities={cities} provinces={provinces} />;
+                    return <ProfileContent
+                         user={userProfile}
+                         cities={cities}
+                         provinces={provinces}
+                         loadUserProfile={loadUserProfile}
+                    />;
                case 'orders':
                     return <OrdersContent />;
                case 'addresses':
@@ -115,8 +150,6 @@ const ProfileView = () => {
                     return <WishlistContent />;
                case 'payment':
                     return <PaymentContent />;
-               default:
-                    return <ProfileContent user={user} cities={cities} provinces={provinces} />;
           }
      };
 
@@ -139,19 +172,30 @@ const ProfileView = () => {
 
                     {isError && <p className="container mx-auto lg:px-8 py-2 font-inter-regular text-red-500">** {response}</p>}
 
+                    <div className="container mx-auto px-4 lg:px-8 text-end pb-2">
+                         <p className="font-inter-regular text-[13px] mt-2 text-gray-700 underline">Member since at {new Date(String(user?.createdAt)).toLocaleString('en-US', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                              hour12: true
+                         })}</p>
+                    </div>
+
                     <div className="container mx-auto px-4 lg:px-8 py-4">
                          <div className="flex gap-6">
 
                               <aside className="w-60 hidden lg:block flex-shrink-0">
 
                                    <div>
-                                        <div className="flex items-center gap-3 pb-4 mb-4 border-b border-gray-200">
+                                        <div className="flex flex-col gap-3 pb-4 mb-4 border-b border-gray-200">
                                              <div className='font-inter-regular flex items-center gap-2'>
 
                                                   <img src='https://randomuser.me/api/portraits/men/1.jpg' className='w-11 h-11 rounded-full' />
                                                   <div style={{ lineHeight: '19px' }}>
-                                                       <h4 className='text-start text-[14px]'>Chamod Dilshan</h4>
-                                                       <p className='text-[13px] text-gray-500'>chamoddilshan@gmail.com</p>
+                                                       <h4 className='text-start text-[14px]'>{userProfile?.firstName} {userProfile?.lastName}</h4>
+                                                       <p className='text-[13px] text-gray-500'>{userProfile?.email}</p>
                                                   </div>
 
                                              </div>
@@ -189,6 +233,7 @@ const ProfileView = () => {
                               </main>
 
                               <div className="space-y-2">
+
                                    <div className="w-60 hidden lg:block">
                                         <div className="border border-[#e4e4e4] p-3 rounded-md">
                                              <h1 className="font-inter-medium">Hello world</h1>

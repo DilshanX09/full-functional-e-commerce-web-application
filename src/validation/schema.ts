@@ -48,3 +48,14 @@ export const userLoginSchema = z.object({
     .min(8, "Password must be at least 8 characters long")
     .max(16, "Password must be at most 16 characters long"),
 });
+
+export const UserProfileUpdateSchema = z.object({
+  firstName: z
+    .string()
+    .min(2, "First name is required")
+    .max(50, "First name must be at most 50 characters long"),
+  lastName: z
+    .string()
+    .min(2, "Last name is required")
+    .max(50, "Last name must be at most 50 characters long"),
+});

@@ -11,6 +11,7 @@ export default defineConfig({
         target: "http://localhost:5000/sound-crafters/api/v1",
         changeOrigin: true,
         secure: false,
+        cookieDomainRewrite: 'localhost',
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
     },

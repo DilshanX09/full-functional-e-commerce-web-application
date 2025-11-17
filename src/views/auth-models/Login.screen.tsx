@@ -65,7 +65,8 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
                          return;
                     }
                })
-               .catch(() => {
+               .catch((error) => {
+                    console.log(error)
                     setIsLoading(false);
                     setIsError(true);
                     setServerResponse("An error occurred while processing your request. Please try again later.");
