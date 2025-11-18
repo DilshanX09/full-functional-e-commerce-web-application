@@ -27,7 +27,7 @@ const sampleProducts: Product[] = [
 
 const HeaderComponent = () => {
 
-     const { user } = useUser();
+     const { isLoggedIn } = useUser();
      const [isOpen, setIsOpen] = useState<boolean>(false);
      const [query, setQuery] = useState<string>('')
      const panelRef = React.useRef<HTMLDivElement>(null);
@@ -128,9 +128,9 @@ const HeaderComponent = () => {
 
                          <div className="items-center hidden xl:flex xl:space-x-6">
 
-                              {user && <UserInformationDropdownComponent />}
+                              {isLoggedIn && <UserInformationDropdownComponent />}
 
-                              {!user &&
+                              {!isLoggedIn &&
                                    <button
                                         onClick={() => navigate('/users/authenticate')}
                                         className='bg-[#FAFAFA] px-4 py-2 cursor-pointer rounded-md font-inter-medium text-[14px]'

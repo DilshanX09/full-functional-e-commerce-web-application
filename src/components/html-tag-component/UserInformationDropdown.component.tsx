@@ -92,13 +92,10 @@ const UserInformationDropdownComponent = () => {
                          <div className="pt-2">
                               <MenuItem>
                                    <p
-                                        onClick={() => {
-                                             setUser(null);
-                                             window.location.reload();
-                                        }}
+                                        onClick={() => setUser(null)}
                                         className="px-4 py-2 text-[14px] cursor-pointer rounded-lg text-red-500 data-focus:bg-red-100 data-focus:text-red-500 data-focus:outline-hidden flex items-center gap-2"
                                    >
-                                        <PiSignOut />  <p>Sign out</p>
+                                        <PiSignOut />  <span>Sign out</span>
                                    </p>
                               </MenuItem>
                          </div>

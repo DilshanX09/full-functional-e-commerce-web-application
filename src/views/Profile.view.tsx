@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -7,7 +8,7 @@ import FooterComponent from "../components/Footer.component";
 import HeaderComponent from "../components/Header.component";
 import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 
-import { ProfileContent } from "./profile-models/ProfileInformation.content";
+import { ProfileContent } from "./profile-models/Profile.content";
 import { OrdersContent } from "./profile-models/Order.content";
 import { AddressesContent } from "./profile-models/Address.content";
 import { WishlistContent } from "./profile-models/Wishlist.content";
@@ -15,7 +16,11 @@ import { PaymentContent } from "./profile-models/Payment.content";
 
 import LoadingView from "./Loading.view";
 import { useUser } from "../context/UserContext";
-import type { UserContext } from "../types/User.type";
+import type { User, UserAddress, UserProfile } from "../types/User.type";
+import { toast, ToastContainer, Zoom } from "react-toastify";
+import { IoMdInformationCircleOutline } from "react-icons/io";
+
+import UserLogo from '../assets/images/user.svg';
 
 const navigationItems: { id: string, label: string, icon: React.ElementType, badge?: string }[] = [
      { id: 'dashboard', label: 'Dashboard', icon: BiUser },
@@ -28,39 +33,56 @@ const navigationItems: { id: string, label: string, icon: React.ElementType, bad
      { id: 'support', label: 'Help & Support', icon: BiHelpCircle },
 ];
 
+const alertToastOptions = {
+     position: "bottom-right" as const,
+     autoClose: 2000,
+     hideProgressBar: true,
+     closeOnClick: true,
+     pauseOnHover: false,
+     draggable: true,
+     theme: "dark" as const,
+     transition: Zoom,
+     className: "font-inter-light text-[13px] bg-[#w] fixed bottom-[-15px] right-[-15px] p-0 m-0",
+};
+
 const ProfileView = () => {
 
-     const { user, setUser } = useUser();
+     const { user, userId, isLoggedIn, setUser } = useUser();
      const navigate = useNavigate();
 
      const [activeSection, setActiveSection] = React.useState<string>('dashboard');
      const [response, setResponseMessage] = React.useState<string>("");
-     const [provinces, setProvinces] = React.useState<[{ id: number, name: string }]>();
-     const [cities, setCities] = React.useState<[{ id: number, name: string }]>();
+     const [provinces, setProvinces] = React.useState<{ id: number, name: string }[]>();
+     const [cities, setCities] = React.useState<{ id: number, name: string }[]>();
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
      const [isError, setIsError] = React.useState<boolean>(false);
 
-     const [userProfile, setUserProfile] = React.useState<UserContext | null>(null);
+     const [userProfile, setUserProfile] = React.useState<UserProfile | null>(null);
+     const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
 
      const checkAuthorization = () => {
-          if (!user) {
+          if (!isLoggedIn || !user?.id) {
                navigate('/users/authenticate');
                return false;
           }
           return true;
      };
 
+     checkAuthorization();
+
+     const fetchData = async () => {
+          setIsLoading(true);
+          await loadCities();
+          await loadProvinces();
+          await loadUserProfile();
+          await loadUserAddresses();
+     }
+
      React.useEffect(() => {
-          if (checkAuthorization()) {
-               setIsLoading(true);
-               loadUserProfile();
-               loadCities();
-               loadProvinces();
-               return;
-          }
+          fetchData();
      }, []);
 
-     const loadCities = async () => {
+     const loadProvinces = async () => {
           await fetch('/api/data/provinces')
                .then(response => {
                     if (response.ok) return response.json();
@@ -69,21 +91,19 @@ const ProfileView = () => {
                .then(data => {
                     if (data.provinces) {
                          setProvinces(data.provinces);
-                         setIsLoading(false);
                     } else {
-                         setIsLoading(false);
-                         setIsError(true);
+                         toast.error('Failed to loading provinces...', alertToastOptions);
                          setResponseMessage(data.message);
                     }
                })
                .catch(() => {
                     setIsLoading(false);
-                    setIsError(true);
                     setResponseMessage('Failed to fetch provinces. Please try again later.');
                });
      }
 
-     const loadProvinces = async () => {
+     const loadCities = async () => {
+
           await fetch('/api/data/cities')
                .then(response => {
                     if (response.ok) return response.json();
@@ -92,33 +112,43 @@ const ProfileView = () => {
                .then(data => {
                     if (data.cities) {
                          setCities(data.cities);
-                         setIsLoading(false);
                     }
                     else {
-                         setIsLoading(false);
-                         setIsError(true);
+                         toast.error('Failed to loading cities...', alertToastOptions);
                          setResponseMessage(data.message);
                     }
                })
                .catch(() => {
-                    setIsLoading(false);
                     setIsError(true);
                     setResponseMessage('Failed to fetch cities. Please try again later.');
                });
      }
 
      const loadUserProfile = async () => {
-          await fetch('/api/users/profile')
+
+          await fetch(`/api/users/profile/${userId}`)
                .then(response => {
                     if (response.ok) return response.json();
                     else throw new Error('Network response was not ok.');
                })
                .then(data => {
                     if (data.status) {
-                         setUserProfile(JSON.parse(data.user));
-                         if (localStorage.getItem("staySignedIn") === "true") setUser(JSON.parse(data.user), true);
-                         else setUser(JSON.parse(data.user));
+
+                         const jsonData = JSON.parse(data.user) as UserProfile;
+                         setUserProfile(jsonData);
+
+                         const localJsonData: User = {
+                              id: jsonData.id,
+                              email: jsonData.email,
+                              firstName: jsonData.firstName,
+                              lastName: jsonData.lastName,
+                              createdAt: jsonData.createdAt,
+                              updatedAt: jsonData.updatedAt
+                         }
+
+                         setUser(localJsonData, true);
                          setIsLoading(false);
+
                     } else {
                          setIsLoading(false);
                          setIsError(true);
@@ -133,6 +163,27 @@ const ProfileView = () => {
 
      }
 
+     const loadUserAddresses = async () => {
+
+          await fetch(`/api/users/addresses/${user?.id}`)
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         setUserAddresses(data.addresses);
+                    } else {
+                         setIsError(true);
+                         setResponseMessage(data.message);
+                    }
+               })
+               .catch(() => {
+                    setIsError(true);
+                    setResponseMessage('Failed to fetch user addresses. Please try again later.');
+               });
+     }
+
      const renderContent = () => {
           switch (activeSection) {
                case 'dashboard':
@@ -145,7 +196,12 @@ const ProfileView = () => {
                case 'orders':
                     return <OrdersContent />;
                case 'addresses':
-                    return <AddressesContent />;
+                    return <AddressesContent
+                         addressList={userAddresses}
+                         setAddress={setUserAddresses}
+                         cityList={cities}
+                         provinceList={provinces}
+                    />;
                case 'wishlist':
                     return <WishlistContent />;
                case 'payment':
@@ -159,6 +215,19 @@ const ProfileView = () => {
 
                {isLoading && <LoadingView />}
 
+               <ToastContainer
+                    position="bottom-right"
+                    autoClose={2000}
+                    newestOnTop={true}
+                    closeOnClick
+                    rtl={false}
+                    pauseOnFocusLoss
+                    draggable
+                    pauseOnHover
+                    theme="dark"
+                    transition={Zoom}
+               />
+
                <div className="min-h-screen">
 
                     <header className="container mx-auto px-4 lg:px-8 py-4">
@@ -170,7 +239,9 @@ const ProfileView = () => {
                          </div>
                     </header>
 
-                    {isError && <p className="container mx-auto lg:px-8 py-2 font-inter-regular text-red-500">** {response}</p>}
+                    <div className="container mx-auto px-4 lg:px-8 py-4">
+                         {isError && <p className="font-inter-regular text-[14px] inline-flex items-center gap-2 text-red-500"><IoMdInformationCircleOutline />{response}</p>}
+                    </div>
 
                     <div className="container mx-auto px-4 lg:px-8 text-end pb-2">
                          <p className="font-inter-regular text-[13px] mt-2 text-gray-700 underline">Member since at {new Date(String(user?.createdAt)).toLocaleString('en-US', {
@@ -189,14 +260,33 @@ const ProfileView = () => {
                               <aside className="w-60 hidden lg:block flex-shrink-0">
 
                                    <div>
+
+
+                                        {isLoading &&
+                                             <>
+                                                  <div className="flex animate-pulse items-center space-x-2">
+                                                       <div className="h-14 w-14 shrink-0 rounded-full bg-gray-200"></div>
+                                                       <div className="flex flex-1 flex-col space-y-2 py-1">
+                                                            <div className="h-4 w-3/4 rounded bg-gray-200"></div>
+                                                            <div className="h-4 rounded bg-gray-200"></div>
+                                                       </div>
+                                                  </div>
+                                             </>
+                                        }
+
                                         <div className="flex flex-col gap-3 pb-4 mb-4 border-b border-gray-200">
+
                                              <div className='font-inter-regular flex items-center gap-2'>
 
-                                                  <img src='https://randomuser.me/api/portraits/men/1.jpg' className='w-11 h-11 rounded-full' />
-                                                  <div style={{ lineHeight: '19px' }}>
-                                                       <h4 className='text-start text-[14px]'>{userProfile?.firstName} {userProfile?.lastName}</h4>
-                                                       <p className='text-[13px] text-gray-500'>{userProfile?.email}</p>
-                                                  </div>
+                                                  {!isLoading &&
+                                                       <>
+                                                            <img src={UserLogo} className='w-11 h-11 rounded-full' />
+                                                            <div style={{ lineHeight: '19px' }}>
+                                                                 <h4 className='text-start text-[14px]'>{userProfile?.firstName} {userProfile?.lastName} </h4>
+                                                                 <p className='text-[13px] text-gray-500'>{userProfile?.email}</p>
+                                                            </div>
+                                                       </>
+                                                  }
 
                                              </div>
                                         </div>

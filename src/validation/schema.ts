@@ -50,12 +50,22 @@ export const userLoginSchema = z.object({
 });
 
 export const UserProfileUpdateSchema = z.object({
-  firstName: z
+  firstName: z.string().nonempty("First name is required"),
+  lastName: z.string().nonempty("Last name is required"),
+});
+
+export const UserAddressRegisterSchema = z.object({
+  lineOne: z.string().nonempty("Address Line One is required"),
+  lineTwo: z.string().optional(),
+  postalCode: z
     .string()
-    .min(2, "First name is required")
-    .max(50, "First name must be at most 50 characters long"),
-  lastName: z
+    .max(6, "Postal Code must be at most 6 characters long")
+    .nonempty("Postal Code is required"),
+  provinceId: z.number().int().positive("Your province is required"),
+  cityId: z.number().int().positive("Your city is required"),
+  mobile: z
     .string()
-    .min(2, "Last name is required")
-    .max(50, "Last name must be at most 50 characters long"),
+    .max(10, "Mobile number must be at most 10 digits long")
+    .nonempty("Mobile number is required")
+    .regex(/07[01245678]\d{7}/, "Invalid mobile number format"),
 });
