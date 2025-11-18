@@ -26,7 +26,7 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
 
      const [isLoading, setIsLoading] = useState<boolean>(false);
 
-     const { setUser } = useUser();
+     const { setUser, setUserId, setIsLoggedIn } = useUser();
 
      const handleLogin = async (formData: z.infer<typeof userLoginSchema>): Promise<void> => {
 
@@ -37,8 +37,7 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
                headers: { 'Content-Type': 'application/json' },
                body: JSON.stringify({
                     email: formData.email,
-                    password: formData.password,
-                    staySignedIn: staySignedIn
+                    password: formData.password
                })
           })
                .then(response => {
@@ -49,8 +48,9 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
                     if (data.status) {
                          setIsLoading(false);
                          setServerResponse(data.message);
-                         if (staySignedIn) setUser(JSON.parse(data.user), true);
-                         else setUser(JSON.parse(data.user));
+                         setIsLoggedIn(true);
+                         setUserId(JSON.parse(data.user).id);
+                         setUser(JSON.parse(data.user), true);
                          navigator('/');
                          setIsError(false);
                          return;

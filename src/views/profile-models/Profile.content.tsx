@@ -1,72 +1,76 @@
 import React from "react";
-import type { UserContext } from "../../types/User.type";
+import type { UserProfile } from "../../types/User.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UserProfileUpdateSchema } from "../../validation/schema";
 import type z from "zod";
 import { useForm } from "react-hook-form";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import LoadingView from "../Loading.view";
-import { toast, ToastContainer, Zoom } from 'react-toastify'
+import { toast, ToastContainer, Zoom, type ToastOptions } from 'react-toastify'
+
+import User from '../../assets/images/user.svg';
 
 interface ProfileContentProps {
-     user: UserContext | null,
+     user: UserProfile | null,
      cities: { id: number, name: string }[] | undefined,
-     provinces: { id: number, name: string }[] | undefined
+     provinces: { id: number, name: string }[] | undefined,
+     loadUserProfile: () => void,
 }
 
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
+const alertToastOptions: ToastOptions = {
+     position: "bottom-right",
+     autoClose: 1000,
      hideProgressBar: true,
      closeOnClick: true,
      pauseOnHover: true,
      draggable: true,
-     theme: "dark" as const,
-     transition: Zoom
+     theme: "dark",
+     transition: Zoom,
 };
 
-
-export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: ProfileContentProps & { loadUserProfile: () => void }) => {
+export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: ProfileContentProps) => {
 
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
      const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof UserProfileUpdateSchema>>({
           resolver: zodResolver(UserProfileUpdateSchema),
+          defaultValues: {
+               firstName: user?.firstName,
+               lastName: user?.lastName
+          }
      });
 
      const saveProfileChanges = async (data: z.infer<typeof UserProfileUpdateSchema>) => {
 
           setIsLoading(true);
 
-          await fetch('/api/users/update-profile', {
-               method: 'PUT',
-               headers: { 'Content-Type': 'application/json' },
-               body: JSON.stringify({
-                    firstName: data.firstName,
-                    lastName: data.lastName,
-                    userId: user?.id
-               })
-          })
-               .then(response => {
-                    if (response.ok) return response.json();
-                    else throw new Error('Network response was not ok.');
-               })
-               .then(data => {
-                    if (data.status) {
-                         loadUserProfile();
-                         setIsLoading(false);
-                         toast.success(data.message, alertToastOptions);
-                         return;
-                    } else {
-                         setIsLoading(false);
-                         toast.warning(data.message, alertToastOptions);
-                         return;
-                    }
-               }).catch(() => {
-                    setIsLoading(false);
-                    toast.warning("An error occurred while processing your request. Please try again later.", alertToastOptions);
-                    return;
+          try {
+               const response = await fetch('/api/users/update-profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                         firstName: data.firstName,
+                         lastName: data.lastName,
+                         id: user?.id
+                    })
                });
+
+               const result = await response.json();
+
+               if (result.status) {
+                    toast.success(result.message, alertToastOptions);
+                    loadUserProfile();
+               } else {
+                    toast.error(result.message, alertToastOptions);
+               }
+
+          } catch (error) {
+               console.log(error);
+               toast.error('An error occurred while updating profile.', alertToastOptions);
+          } finally {
+               setIsLoading(false);
+          }
+
      }
 
      const handleFormSubmit = (e: React.FormEvent) => {
@@ -81,9 +85,10 @@ export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: Pro
 
                <ToastContainer
                     position="bottom-right"
-                    autoClose={2000}
+                    autoClose={1000}
+                    hideProgressBar
                     newestOnTop={true}
-                    closeOnClick
+                    closeOnClick={true}
                     rtl={false}
                     pauseOnFocusLoss
                     draggable
@@ -100,7 +105,7 @@ export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: Pro
                <div className="p-10 space-y-6 font-inter-regular">
                     <div className="flex items-center gap-5">
                          <div className="flex items-center gap-6">
-                              <img src='https://randomuser.me/api/portraits/men/1.jpg' className='w-[100px] h-[100px] rounded-full' />
+                              <img src={User} className='w-[100px] h-[100px] rounded-full' />
                          </div>
                          <button className="mt-4 px-4 py-2.5 bg-gray-800 text-white text-[14px] rounded-md hover:bg-gray-900 transition-colors">Change Profile Picture</button>
                     </div>
@@ -159,10 +164,17 @@ export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: Pro
 
                               <div>
                                    <label className="block text-sm font-medium text-gray-700 mb-2">Province</label>
-                                   <select disabled className="w-full border-b border-gray-300 py-2 text-gray-900 outline-none cursor-no-drop">
-                                        <option>Province</option>
+                                   <select
+                                        disabled
+                                        className="w-full border-b border-gray-300 py-2 text-gray-900 outline-none cursor-no-drop"
+                                        value={user?.provinceId || 'default-placeholder-value'}
+                                   >
+                                        <option value="default-placeholder-value" disabled>Province</option>
+
                                         {provinces && provinces.map((province) => (
-                                             <option key={province.id} value={province.id} selected={user?.provinceId === province.id}>{province.name}</option>
+                                             <option key={province.id} value={province.id}>
+                                                  {province.name}
+                                             </option>
                                         ))}
                                    </select>
                               </div>
@@ -173,10 +185,17 @@ export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: Pro
 
                               <div>
                                    <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
-                                   <select disabled className="w-full border-b border-gray-300 py-2 text-gray-900 outline-none cursor-no-drop">
-                                        <option>City</option>
+                                   <select
+                                        disabled
+                                        className="w-full border-b border-gray-300 py-2 text-gray-900 outline-none cursor-no-drop"
+                                        value={user?.cityId || 'default-placeholder-value'}
+                                   >
+                                        <option value="default-placeholder-value" disabled>City</option>
+
                                         {cities && cities.map((city) => (
-                                             <option key={city.id} value={city.id} selected={user?.cityId === city.id}>{city.name}</option>
+                                             <option key={city.id} value={city.id}>
+                                                  {city.name}
+                                             </option>
                                         ))}
                                    </select>
                               </div>
