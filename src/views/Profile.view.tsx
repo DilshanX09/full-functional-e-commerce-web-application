@@ -147,16 +147,13 @@ const ProfileView = () => {
                          }
 
                          setUser(localJsonData, true);
-                         setIsLoading(false);
 
                     } else {
-                         setIsLoading(false);
                          setIsError(true);
                          setResponseMessage(data.message);
                     }
                })
                .catch(() => {
-                    setIsLoading(false);
                     setIsError(true);
                     setResponseMessage('Failed to fetch user profile. Please try again later.');
                });
@@ -173,14 +170,17 @@ const ProfileView = () => {
                .then(data => {
                     if (data.status) {
                          setUserAddresses(data.addresses);
+                         setIsLoading(false);
                     } else {
                          setIsError(true);
                          setResponseMessage(data.message);
+                         setIsLoading(false);
                     }
                })
                .catch(() => {
                     setIsError(true);
                     setResponseMessage('Failed to fetch user addresses. Please try again later.');
+                    setIsLoading(false);
                });
      }
 
