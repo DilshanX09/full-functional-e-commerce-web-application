@@ -142,6 +142,10 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, sel
                          renderUpdatedAddress(editedAddress);
                          setIsLoading(false);
                          onClose();
+                    } else {
+                         toast.error(data.message, alertToastOptions);
+                         setIsLoading(false);
+                         onClose();
                     }
                })
                .catch(() => {

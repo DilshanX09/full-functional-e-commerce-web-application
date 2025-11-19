@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { CiCirclePlus } from "react-icons/ci";
 import type { UserAddress } from "../../types/User.type";
 import AddressModel from "../../models/Address.model";
