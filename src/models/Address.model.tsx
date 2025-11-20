@@ -108,8 +108,6 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, sel
 
      const editAddress = async (data: z.infer<typeof UserAddressRegisterSchema>): Promise<void> => {
 
-          console.log('Editing address...', data);
-
           setIsLoading(true);
 
           const editedAddress: UserAddress = {

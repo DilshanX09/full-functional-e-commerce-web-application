@@ -257,7 +257,7 @@ const ProfileView = () => {
                     <div className="container mx-auto px-4 lg:px-8 py-4">
                          <div className="flex gap-6">
 
-                              <aside className="w-60 hidden lg:block flex-shrink-0">
+                              <aside className="w-60 hidden lg:block shrink-0">
 
                                    <div>
 

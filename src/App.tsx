@@ -5,6 +5,7 @@ import AuthenticationView from './views/Authentication.view';
 import AccountVerificationView from './views/AccountVerification.view';
 import { UserProvider } from './context/UserContext';
 import ProfileView from './views/Profile.view';
+import AdminPanelView from './views/Admin.view';
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
           <Route path="/users/authenticate" element={<AuthenticationView />} />
           <Route path="/users/account-verification" element={<AccountVerificationView />} />
           <Route path="/users/profile" element={<ProfileView />} />
+          <Route path="/admin-panel" element={<AdminPanelView />} />
         </Routes>
       </UserProvider>
     </BrowserRouter>

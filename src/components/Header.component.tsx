@@ -113,7 +113,7 @@ const HeaderComponent = () => {
 
                     <div className="flex justify-between items-center">
 
-                         <div className="flex-shrink-0">
+                         <div className="shrink-0">
                               <img className="h-11" src={Logo} alt="#Sound-Crafters-Logo" />
                          </div>
 

@@ -4,7 +4,7 @@ import type { ProductUI } from '../types/Product.type';
 import SingleSpeacker from '../assets/images/Single.png';
 import { IoIosStar } from 'react-icons/io';
 
-const SpecialDealsCarouselComponent = ({ products = [] }: {products?: ProductUI[]}) => {
+const SpecialDealsCarouselComponent = ({ products = [] }: { products?: ProductUI[] }) => {
 
      const [currentIndex, setCurrentIndex] = useState(0);
      const [isTransitioning, setIsTransitioning] = useState(false);
@@ -41,7 +41,7 @@ const SpecialDealsCarouselComponent = ({ products = [] }: {products?: ProductUI[
 
      return (
           <section className="py-12">
-               
+
                <div className="container mx-auto px-4 lg:px-8 mb-8">
                     <h1 className="text-lg font-inter-medium uppercase my-8">Special Deals</h1>
                </div>
@@ -76,7 +76,7 @@ const SpecialDealsCarouselComponent = ({ products = [] }: {products?: ProductUI[
                                         key={product.id}
                                         className="flex flex-col md:flex-row items-center gap-6 text-white"
                                    >
-                                        <div className="flex-shrink-0 w-full md:w-2/5 flex items-center justify-center">
+                                        <div className="shrink-0 w-full md:w-2/5 flex items-center justify-center">
                                              <div className="bg-[#2a2a2a] rounded-lg p-6 aspect-square flex items-center justify-center w-full">
                                                   <img
                                                        src={product.image}
