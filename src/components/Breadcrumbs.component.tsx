@@ -19,7 +19,7 @@ const BreadcrumbsComponent = ({ list }: BreadcrumbsComponentProps) => {
 
                          <li key={index} className={index === list.length - 1 ? 'aria-current="page"' : ''}>
                               <div className="flex items-center space-x-1.5">
-                                   <span className="text-gray-400 px-3">/</span>
+                                   <span className="text-gray-400 px-2">/</span>
                                    <a href={item.href} className="inline-flex items-center text-sm font-inter-regular text-body hover:text-fg-brand">{item.label}</a>
                               </div>
                          </li>

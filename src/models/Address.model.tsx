@@ -13,6 +13,8 @@ import LoadingView from "../views/Loading.view";
 interface AddressModelProps {
      isOpen: boolean,
      onClose: () => void,
+     selectedAddress?: UserAddress,
+     mode?: "registerMode" | "editModel",
      cityList?: { id: number, name: string }[] | undefined,
      provinceList?: { id: number, name: string }[] | undefined,
      setAddress: React.Dispatch<React.SetStateAction<UserAddress[]>>
@@ -30,7 +32,7 @@ const alertToastOptions = {
      className: "font-inter-light text-[13px] bg-[#w] fixed bottom-[-15px] right-[-15px] p-0 m-0",
 };
 
-const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: AddressModelProps) => {
+const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, selectedAddress, mode }: AddressModelProps) => {
 
      const { userId } = useUser();
      const [isPrimary, setIsPrimary] = React.useState<boolean>(false);
@@ -39,6 +41,10 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
      const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof UserAddressRegisterSchema>>({
           resolver: zodResolver(UserAddressRegisterSchema)
      });
+
+     React.useEffect(() => {
+          setIsPrimary(selectedAddress?.isPrimary || false);
+     }, [selectedAddress]);
 
      const registerAddress = async (data: z.infer<typeof UserAddressRegisterSchema>) => {
 
@@ -91,7 +97,72 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
 
      const handleFormSubmit = (e: React.FormEvent) => {
           e.preventDefault();
-          handleSubmit((data) => { registerAddress(data) })(e);
+          handleSubmit((data) => {
+               if (mode === 'registerMode') {
+                    registerAddress(data);
+               } else {
+                    editAddress(data);
+               }
+          })(e);
+     }
+
+     const editAddress = async (data: z.infer<typeof UserAddressRegisterSchema>): Promise<void> => {
+
+          setIsLoading(true);
+
+          const editedAddress: UserAddress = {
+               id: selectedAddress?.id || 0,
+               isPrimary: isPrimary,
+               lineOne: data.lineOne,
+               lineTwo: data?.lineTwo,
+               provinceId: data.provinceId,
+               provinceName: provinceList ? provinceList.find(p => p.id === data.provinceId)?.name || '' : '',
+               cityName: cityList ? cityList.find(c => c.id === data.cityId)?.name || '' : '',
+               cityId: data.cityId,
+               postalCode: data.postalCode,
+               mobile: data.mobile,
+               userId: parseInt(userId || '0')
+          }
+
+          await fetch('/api/users/address/update', {
+               method: 'PUT',
+               headers: { 'Content-Type': 'application/json' },
+               body: JSON.stringify({ ...editedAddress })
+
+          })
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         toast.success(data.message, alertToastOptions);
+                         renderUpdatedAddress(editedAddress);
+                         setIsLoading(false);
+                         onClose();
+                    } else {
+                         toast.error(data.message, alertToastOptions);
+                         setIsLoading(false);
+                         onClose();
+                    }
+               })
+               .catch(() => {
+                    setIsLoading(false);
+                    toast.error('Something went wrong. Please try again.', alertToastOptions);
+               });
+     }
+
+     const renderUpdatedAddress = (editedAddress: UserAddress) => {
+          setAddress(prevAddresses => {
+               return prevAddresses.map(addr => {
+                    if (addr.id === selectedAddress?.id) {
+                         return { ...addr, ...editedAddress }
+                    } else {
+                         if (isPrimary) return { ...addr, isPrimary: false };
+                         return addr;
+                    }
+               });
+          });
      }
 
      return (
@@ -128,7 +199,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                    <div className="sm:flex sm:items-start">
                                         <div className="mt-3 text-center sm:mt-0 sm:text-left">
                                              <DialogTitle as="h2" className="text-[20px] font-inter-bold text-gray-900">
-                                                  REGISTER DELIVERY ADDRESS
+                                                  {mode === 'registerMode' ? 'REGISTER' : 'EDIT'} DELIVERY ADDRESS
                                              </DialogTitle>
                                              <div className="mt-2">
                                                   <p className="text-md text-gray-500 font-inter-regular">
@@ -141,6 +212,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                                        <input
                                                             type="text"
                                                             {...register('lineOne')}
+                                                            defaultValue={selectedAddress?.lineOne}
                                                             className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                             placeholder="Street address, P.O. box, company name, c/o"
                                                        />
@@ -151,6 +223,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                                        <input
                                                             type="text"
                                                             {...register('lineTwo')}
+                                                            defaultValue={selectedAddress?.lineTwo}
                                                             className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                             placeholder="Street address, P.O. box, company name, c/o"
                                                        />
@@ -162,9 +235,10 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                                             <select
                                                                  {...register('provinceId', { valueAsNumber: true })}
                                                                  className="w-full border-b mt-2 font-inter-regular text-[14px] border-gray-200 py-2 text-gray-900 outline-none" >
+
                                                                  <option value={0}>Select Province</option>
                                                                  {provinceList && provinceList.map((province) => (
-                                                                      <option key={province.id} value={province.id}>{province.name}</option>
+                                                                      <option key={province.id} value={province.id} selected={province.id === selectedAddress?.provinceId}>{province.name}</option>
                                                                  ))}
                                                             </select>
                                                        </div>
@@ -173,9 +247,10 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                                             <select
                                                                  {...register('cityId', { valueAsNumber: true })}
                                                                  className="w-full border-b mt-2 font-inter-regular text-[14px] border-gray-200 py-2 text-gray-900 outline-none ">
-                                                                 <option value={0}>Select City</option>
+
+                                                                 <option value={0} >Select City</option>
                                                                  {cityList && cityList.map((city) => (
-                                                                      <option key={city.id} value={city.id}>{city.name}</option>
+                                                                      <option key={city.id} value={city.id} selected={city.id === selectedAddress?.cityId} >{city.name}</option>
                                                                  ))}
                                                             </select>
                                                        </div>
@@ -189,6 +264,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                                        <label className="block text-sm font-inter-regular text-gray-700">Postal Code <span className="text-red-500">*</span></label>
                                                        <input
                                                             {...register('postalCode')}
+                                                            defaultValue={selectedAddress?.postalCode}
                                                             type="text"
                                                             className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                             placeholder="000000"
@@ -199,6 +275,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                                        <label className="block text-sm font-inter-regular text-gray-700">Mobile <span className="text-red-500">*</span></label>
                                                        <input
                                                             {...register('mobile')}
+                                                            defaultValue={selectedAddress?.mobile}
                                                             type="text"
                                                             className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                             placeholder="+00 - 000 - 000"
@@ -228,7 +305,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress }: A
                                         onClick={handleFormSubmit}
                                         className="inline-flex w-full justify-center rounded-md bg-[#212121] px-3 py-2 text-[14px] text-white shadow-xs  sm:ml-3 sm:w-auto"
                                    >
-                                        REGISTER
+                                        {mode == 'registerMode' ? 'REGISTER' : 'SAVE CHANGES'}
                                    </button>
                                    <button
                                         type="button"
