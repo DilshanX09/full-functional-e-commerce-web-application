@@ -151,12 +151,6 @@ details[open] .content ul li:nth-child(3) {
   transition-delay: 180ms;
 }
 
-/* subtle summary hover/active feedback */
-details[open] summary {
-  border-radius: 5px;
-  background-color: #212121;
-  color: white;
-} /* light indigo when open */
 summary {
   transition: background-color 180ms ease, color 180ms ease;
 }
