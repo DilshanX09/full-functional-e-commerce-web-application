@@ -1,0 +1,13 @@
+export interface Brand {
+     id: number;
+     name: string;
+     description: string;
+     website: string;
+}
+
+export interface Category {
+     id: number;
+     name: string;
+     description: string;
+     status: { id: number, value: string };
+}

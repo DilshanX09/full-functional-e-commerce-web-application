@@ -1,7 +1,11 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { MdDeleteOutline } from "react-icons/md";
+import { TbEditCircle } from "react-icons/tb";
+import type { Brand, Category } from "../../../../types/MetaInformation.type";
 
 interface TableProps {
      headerList: { name: string }[],
-     bodyList: { [key: string]: React.ReactNode }[],
+     bodyList: Brand[] | Category[] | [],
      actionButtons: {
           editBtn?: boolean,
           deleteBtn?: boolean,
@@ -10,45 +14,67 @@ interface TableProps {
 
 const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) => {
      return (
-          <div className='border border-[#e4e4e4]  rounded-lg '>
-               <table className="min-w-full bg-white">
+          <div className="border-l border-t border-r border-[#e4e4e4] rounded-tl-xl rounded-tr-xl">
+               <table className="min-w-full ">
                     <thead>
                          <tr>
                               {headerList.map((item, index) => (
-                                   <th key={index} className="px-6 py-2 border-b border-[#e4e4e4] text-left text-sm font-inter-regular text-gray-600 uppercase tracking-wider">{item.name}</th>
+                                   <th key={index} className="px-6 py-4 border-b border-[#e4e4e4] text-left text-sm font-inter-regular text-gray-600 uppercase tracking-wider">{item.name}</th>
                               ))}
-                              <th className="px-6 py-2 border-b border-[#e4e4e4] font-inter-regular text-gray-600 text-sm">ACTIONS</th>
                          </tr>
-                              
+
                     </thead>
                     <tbody>
                          {bodyList.map((row, rowIndex) => (
-                              <tr key={rowIndex} style={{ lineHeight: '8px' }}>
+                              <tr key={rowIndex}>
                                    {headerList.map((header, colIndex) => (
-                                        <td key={colIndex} className="px-6 whitespace-nowrap font-inter-regular ">
-                                             {
-                                                  header.name === 'Website' ?
-                                                       <a href={row[header.name] as string} className="text-blue-500 underline">{row[header.name]}</a>
-                                                       : header.name === 'Status' ? (
-                                                            <span className={`px-2 py-1 rounded-md text-sm ${row[header.name] === 'Active' ? 'bg-green-200 text-green-500' : 'bg-red-200 text-red-500'}`}>
-                                                                 {row[header.name]}
-                                                            </span>
-                                                       ) : (
-                                                            row[header.name]
-                                                       )
+                                        <td key={colIndex} className="px-6 border-b border-[#e4e4e4] whitespace-nowrap text-gray-700 rounded-lg  font-inter-regular ">
+                                             {(() => {
+                                                  const key = header.name as keyof (Brand | Category);
+                                                  let value = (row as Brand | Category)[key];
 
-                                             }
+                                                  if (typeof value === 'object' && value !== null) {
+                                                       if ('value' in value) value = (value as any).value;
+                                                       else if ('name' in value) value = (value as any).name;
+                                                       else return <span className="text-gray-500">N/A</span>;
+                                                  }
+
+                                                  if (header.name === 'website') {
+                                                       return <a href={String(value)} className="text-blue-500 underline">{value}</a>;
+                                                  }
+
+                                                  if (header.name === 'status') {
+                                                       return (
+                                                            <span className={`px-2 py-1 rounded-md text-xs ${value !== 'Active' ? 'bg-green-200 text-green-500' : 'bg-red-200 text-red-500'}`}>
+                                                                 {value}
+                                                            </span>
+                                                       );
+                                                  }
+
+                                                  if (String(value).length === 0) {
+                                                       return <span className="text-gray-500">..........</span>;
+                                                  }
+
+                                                  return value;
+                                             })()}
                                         </td>
                                    ))}
-                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regular ">
-                                        <div className="flex justify-center items-center gap-3">
-                                             {actionButtons.editBtn && <button className="underline text-sm uppercase">Edit</button>}
-                                             <span className="text-gray-400">|</span>
-                                             {actionButtons.deleteBtn && <button className="underline text-red-500 text-sm uppercase">Delete</button>}
+                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regula border border-[#e4e4e4]">
+                                        <div className="flex justify-center items-center gap-5">
+                                             {actionButtons.editBtn && <button className="underline text-xl uppercase"><TbEditCircle /></button>}
+                                             {actionButtons.deleteBtn && <button className="underline text-red-500 text-xl uppercase"><MdDeleteOutline /></button>}
                                         </div>
                                    </td>
                               </tr>
                          ))}
+
+                         {bodyList.length === 0 && (
+                              <tr>
+                                   <td colSpan={5} className=" text-center pt-10 text-gray-500 font-inter-regular">
+                                        No data available.
+                                   </td>
+                              </tr>
+                         )}
                     </tbody>
                </table>
           </div >

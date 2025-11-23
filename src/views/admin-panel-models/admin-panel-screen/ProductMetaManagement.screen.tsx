@@ -4,25 +4,16 @@ import Table from "./admin-panel-component/Table.component";
 import React from "react";
 import RegisterBrandsModel from "../view-models/RegisterBrands.model";
 import RegisterCategoriesModel from "../view-models/RegisterCategories.model";
+import type { Brand, Category } from "../../../types/MetaInformation.type";
 
-const ProductMetaManagement: React.FC = () => {
+interface DashboardScreenProps {
+     brandList?: Brand[] | undefined;
+     categoryList?: Category[] | undefined;
+}
+const ProductMetaManagement: React.FC<DashboardScreenProps> = ({ brandList, categoryList }) => {
 
      const [isOpenBrandModel, setIsOpenBrandModel] = React.useState<boolean>(false);
      const [isOpenCategoryModel, setIsOpenCategoryModel] = React.useState<boolean>(false);
-
-     const brandTableBodyList = [
-          { ID: 'U162631', 'Brand Name': 'RCF', 'Description': 'High-quality audio equipment', 'Website': 'https://www.rcf.it' },
-          { ID: 'U656513', 'Brand Name': 'Yamaha', 'Description': 'Renowned musical instruments', 'Website': 'https://www.yamaha.com' },
-          { ID: 'U162633', 'Brand Name': 'Bose', 'Description': 'Premium sound systems', 'Website': 'https://www.bose.com' },
-          { ID: 'U162634', 'Brand Name': 'JBL', 'Description': 'Innovative audio solutions', 'Website': 'https://www.jbl.com' }
-     ];
-
-     const categoryTableBodyList = [
-          { ID: 'U162631', 'Category Name': 'Mixers', 'Description': 'High-quality audio equipment', 'Status': 'Active' },
-          { ID: 'U656513', 'Category Name': 'Speackers', 'Description': 'Renowned musical instruments', 'Status': 'Active' },
-          { ID: 'U162633', 'Category Name': 'Moniters', 'Description': 'Premium sound systems', 'Status': 'Inactive' },
-          { ID: 'U162634', 'Category Name': 'Headphones', 'Description': 'Innovative audio solutions', 'Status': 'Active' }
-     ];
 
      type TableHeaderComponentProps = {
           title: string,
@@ -40,7 +31,6 @@ const ProductMetaManagement: React.FC = () => {
                     </div>
                     <div className="mb-5 py-2 font-inter-regular gap-5 inline-flex">
                          <select className="text-[14px] pr-4 border-b border-[#cfcdcd] outline-none">
-                              <option value={0}>All {suffix}</option>
                               {list.map((item) => (
                                    <option key={item.id} value={item.value}>{item.value}</option>
                               ))}
@@ -74,7 +64,7 @@ const ProductMetaManagement: React.FC = () => {
                <RegisterBrandsModel open={isOpenBrandModel} setOpen={setIsOpenBrandModel} />
                <RegisterCategoriesModel open={isOpenCategoryModel} setOpen={setIsOpenCategoryModel} />
 
-               <div className="grid mt-5 gap-4">
+               <div className="grid mt-5 gap-10">
                     <div className="col-span-2">
 
                          <TableHeaderComponent
@@ -88,8 +78,13 @@ const ProductMetaManagement: React.FC = () => {
                               suffix="Brands"
                          />
                          <Table
-                              headerList={[{ name: 'ID' }, { name: 'Brand Name' }, { name: 'Description' }, { name: 'Website' }]}
-                              bodyList={brandTableBodyList}
+                              headerList={[
+                                   { name: 'id' },
+                                   { name: 'name' },
+                                   { name: 'description' },
+                                   { name: 'website' }
+                              ]}
+                              bodyList={brandList ?? []}
                               actionButtons={{ editBtn: true, deleteBtn: true }}
                          />
                     </div>
@@ -107,8 +102,13 @@ const ProductMetaManagement: React.FC = () => {
                               suffix="Categories"
                          />
                          <Table
-                              headerList={[{ name: 'ID' }, { name: 'Category Name' }, { name: 'Description' }, { name: 'Status' }]}
-                              bodyList={categoryTableBodyList}
+                              headerList={[
+                                   { name: 'id' },
+                                   { name: 'name' },
+                                   { name: 'description' },
+                                   { name: 'status' }
+                              ]}
+                              bodyList={categoryList ?? []}
                               actionButtons={{ editBtn: true, deleteBtn: true }}
                          />
                     </div>
@@ -116,4 +116,4 @@ const ProductMetaManagement: React.FC = () => {
           </div>
      )
 }
-export default ProductMetaManagement;   
+export default ProductMetaManagement;
