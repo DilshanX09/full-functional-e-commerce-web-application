@@ -10,6 +10,50 @@ const ProductMetaManagement: React.FC = () => {
      const [isOpenBrandModel, setIsOpenBrandModel] = React.useState<boolean>(false);
      const [isOpenCategoryModel, setIsOpenCategoryModel] = React.useState<boolean>(false);
 
+     const brandTableBodyList = [
+          { ID: 'U162631', 'Brand Name': 'RCF', 'Description': 'High-quality audio equipment', 'Website': 'https://www.rcf.it' },
+          { ID: 'U656513', 'Brand Name': 'Yamaha', 'Description': 'Renowned musical instruments', 'Website': 'https://www.yamaha.com' },
+          { ID: 'U162633', 'Brand Name': 'Bose', 'Description': 'Premium sound systems', 'Website': 'https://www.bose.com' },
+          { ID: 'U162634', 'Brand Name': 'JBL', 'Description': 'Innovative audio solutions', 'Website': 'https://www.jbl.com' }
+     ];
+
+     const categoryTableBodyList = [
+          { ID: 'U162631', 'Category Name': 'Mixers', 'Description': 'High-quality audio equipment', 'Status': 'Active' },
+          { ID: 'U656513', 'Category Name': 'Speackers', 'Description': 'Renowned musical instruments', 'Status': 'Active' },
+          { ID: 'U162633', 'Category Name': 'Moniters', 'Description': 'Premium sound systems', 'Status': 'Inactive' },
+          { ID: 'U162634', 'Category Name': 'Headphones', 'Description': 'Innovative audio solutions', 'Status': 'Active' }
+     ];
+
+     type TableHeaderComponentProps = {
+          title: string,
+          subDescription: string,
+          list: { id: number, value: string }[],
+          suffix: string
+     }
+
+     const TableHeaderComponent: React.FC<TableHeaderComponentProps> = ({ title, subDescription, list, suffix }) => {
+          return (
+               <div className="flex justify-between">
+                    <div>
+                         <h1 className="text-[16px] font-inter-medium uppercase">{title}</h1>
+                         <p className="font-inter-regular text-gray-500 text-sm">{subDescription}</p>
+                    </div>
+                    <div className="mb-5 py-2 font-inter-regular gap-5 inline-flex">
+                         <select className="text-[14px] pr-4 border-b border-[#cfcdcd] outline-none">
+                              <option value={0}>All {suffix}</option>
+                              {list.map((item) => (
+                                   <option key={item.id} value={item.value}>{item.value}</option>
+                              ))}
+                         </select>
+                         <div className="flex items-center border-b border-[#cfcdcd] pl-2 pb-1.5">
+                              <IoSearchOutline className="text-gray-500 mt-1" />
+                              <input type="text" placeholder={`Search ${suffix.toLowerCase()}...`} className="ml-2 px-2 py-1 text-[14px] outline-none" />
+                         </div>
+                    </div>
+               </div>
+          );
+     }
+
      return (
           <div className="p-10">
 
@@ -31,85 +75,45 @@ const ProductMetaManagement: React.FC = () => {
                <RegisterCategoriesModel open={isOpenCategoryModel} setOpen={setIsOpenCategoryModel} />
 
                <div className="grid mt-5 gap-4">
-                    <div className="col-span-2 border p-5 border-[#e4e4e4] rounded-lg">
+                    <div className="col-span-2">
 
-                         <div className="flex justify-between">
-                              <div>
-                                   <h1 className="text-[16px] font-inter-medium uppercase">BRANDS TABLE</h1>
-                                   <p className="font-inter-regular text-gray-500 text-sm">Manage your brands effectively</p>
-                              </div>
-                              <div className="mb-5 py-2 font-inter-regular gap-5 inline-flex">
-                                   <select className="text-[14px] pr-4 border-b border-[#cfcdcd] outline-none">
-                                        <option value="all">All Brands</option>
-                                        <option value="active">Active Brands</option>
-                                        <option value="inactive">Inactive Brands</option>
-                                   </select>
-                                   <div className="flex items-center border-b border-[#cfcdcd] pl-2 pb-1.5">
-                                        <IoSearchOutline className="text-gray-500 mt-1" />
-                                        <input type="text" placeholder="Search brands..." className="ml-2 px-2 py-1 text-[14px] outline-none" />
-                                   </div>
-                              </div>
-                         </div>
+                         <TableHeaderComponent
+                              title="BRANDS TABLE"
+                              subDescription="Manage your brands effectively"
+                              list={[
+                                   { id: 1, value: 'All Brands' },
+                                   { id: 2, value: 'Active Brands' },
+                                   { id: 3, value: 'Inactive Brands' }
+                              ]}
+                              suffix="Brands"
+                         />
                          <Table
                               headerList={[{ name: 'ID' }, { name: 'Brand Name' }, { name: 'Description' }, { name: 'Website' }]}
-                              bodyList={
-                                   [
-                                        { ID: 'U162631', 'Brand Name': 'RCF', 'Description': 'High-quality audio equipment', 'Website': 'https://www.rcf.it' },
-                                        { ID: 'U656513', 'Brand Name': 'Yamaha', 'Description': 'Renowned musical instruments', 'Website': 'https://www.yamaha.com' },
-                                        { ID: 'U162633', 'Brand Name': 'Bose', 'Description': 'Premium sound systems', 'Website': 'https://www.bose.com' },
-                                        { ID: 'U162634', 'Brand Name': 'JBL', 'Description': 'Innovative audio solutions', 'Website': 'https://www.jbl.com' }
-                                   ]
-                              }
-                              actionButtons={
-                                   {
-                                        editBtn: <button className="underline text-sm">Edit</button>,
-                                        deleteBtn: <button className="underline text-red-500 text-sm">Delete</button>
-                                   }
-                              }
+                              bodyList={brandTableBodyList}
+                              actionButtons={{ editBtn: true, deleteBtn: true }}
                          />
                     </div>
 
-                    <div className="col-span-2 border p-5 border-[#e4e4e4] rounded-lg">
+                    <div className="col-span-2">
 
-                         <div className="flex justify-between">
-                              <div>
-                                   <h1 className="text-[16px] font-inter-medium uppercase">CATEGORIES TABLE</h1>
-                                   <p className="font-inter-regular text-gray-500 text-sm">Manage your categories effectively</p>
-                              </div>
-                              <div className="mb-5 py-2 font-inter-regular gap-5 inline-flex">
-                                   <select className="text-[14px] pr-4 border-b border-[#cfcdcd] outline-none">
-                                        <option value="all">All Categories</option>
-                                        <option value="active">Active Categories</option>
-                                        <option value="inactive">Inactive Categories</option>
-                                   </select>
-                                   <div className="flex items-center border-b border-[#cfcdcd] pl-2 pb-1.5">
-                                        <IoSearchOutline className="text-gray-500 mt-1" />
-                                        <input type="text" placeholder="Search categories..." className="ml-2 px-2 py-1 text-[14px] outline-none" />
-                                   </div>
-                              </div>
-                         </div>
-
+                         <TableHeaderComponent
+                              title="CATEGORIES TABLE"
+                              subDescription="Manage your categories effectively"
+                              list={[
+                                   { id: 1, value: 'All Categories' },
+                                   { id: 2, value: 'Active Categories' },
+                                   { id: 3, value: 'Inactive Categories' }
+                              ]}
+                              suffix="Categories"
+                         />
                          <Table
                               headerList={[{ name: 'ID' }, { name: 'Category Name' }, { name: 'Description' }, { name: 'Status' }]}
-                              bodyList={
-                                   [
-                                        { ID: 'U162631', 'Category Name': 'Mixers', 'Description': 'High-quality audio equipment', 'Status': 'Active' },
-                                        { ID: 'U656513', 'Category Name': 'Speackers', 'Description': 'Renowned musical instruments', 'Status': 'Active' },
-                                        { ID: 'U162633', 'Category Name': 'Moniters', 'Description': 'Premium sound systems', 'Status': 'Inactive' },
-                                        { ID: 'U162634', 'Category Name': 'Headphones', 'Description': 'Innovative audio solutions', 'Status': 'Active' }
-                                   ]
-                              }
-                              actionButtons={
-                                   {
-                                        editBtn: <button className="underline text-sm">Edit</button>,
-                                        deleteBtn: <button className="underline text-red-500 text-sm">Delete</button>
-                                   }
-                              }
+                              bodyList={categoryTableBodyList}
+                              actionButtons={{ editBtn: true, deleteBtn: true }}
                          />
                     </div>
                </div>
-
-          </div >
+          </div>
      )
 }
 export default ProductMetaManagement;   

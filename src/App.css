@@ -1,3 +1,6 @@
+@import "../@/styles/_keyframe-animations.scss";
+@import "../@/styles/_variables.scss";
+
 @font-face {
   font-family: inter-bold;
   src: url("./assets/fonts/Inter_18pt-Bold.ttf") format("truetype");
@@ -134,7 +137,6 @@ details summary::-webkit-details-marker {
   transition: opacity 260ms ease, transform 260ms ease;
 }
 
-
 details[open] .content ul li {
   opacity: 1;
   transform: translateY(0);
@@ -153,4 +155,47 @@ details[open] .content ul li:nth-child(3) {
 
 summary {
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+.__html_content h1 {
+  font-size: 28px;
+  font-family: "inter-bold", sans-serif;
+}
+
+.__html_content h2 {
+  font-size: 20px;
+  font-family: "inter-medium", sans-serif;
+}
+
+.__html_content h3 {
+  font-size: 18px;
+  font-family: "inter-medium", sans-serif;
+}
+
+.__html_content h4 {
+  font-size: 16px;
+  font-family: "inter-regular", sans-serif;
+}
+
+.__html_content blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 16px;
+  margin-left: 0;
+  color: #666;
+  font-style: italic;
+}
+
+.__html_content ul {
+  list-style-type: circle;
+}
+
+.__html_content hr {
+  border-top: 1px solid #d8d7d7;
+}
+
+.__html_content code {
+  border: 1px solid #e0e0e0;
+  background-color: #f5f5f5;
+  padding: 3px 4px;
+  border-radius: 4px;
 }
