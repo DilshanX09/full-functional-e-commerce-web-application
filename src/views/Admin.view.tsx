@@ -5,6 +5,7 @@ import DashboardScreen from "./admin-panel-models/admin-panel-screen/Dashbaord.s
 import UserScreen from "./admin-panel-models/admin-panel-screen/User.screen";
 import LatestProductsScreen from "./admin-panel-models/admin-panel-screen/LatestProducts.screen";
 import ProductMetaManagement from "./admin-panel-models/admin-panel-screen/ProductMetaManagement.screen";
+import ProductsRegistrationScreen from "./admin-panel-models/admin-panel-screen/ProductRegistration.screen";
 
 const AdminPanelView = () => {
 
@@ -20,6 +21,8 @@ const AdminPanelView = () => {
                     return <LatestProductsScreen />;
                case "Brand & Category Management":
                     return <ProductMetaManagement />;
+               case "Products Registration":
+                    return <ProductsRegistrationScreen />;
                default:
                     return <DashboardScreen />;
           }

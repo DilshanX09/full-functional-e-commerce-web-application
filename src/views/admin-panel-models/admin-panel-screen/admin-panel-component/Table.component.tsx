@@ -3,29 +3,29 @@ interface TableProps {
      headerList: { name: string }[],
      bodyList: { [key: string]: React.ReactNode }[],
      actionButtons: {
-          editBtn?: React.ReactNode,
-          deleteBtn?: React.ReactNode,
+          editBtn?: boolean,
+          deleteBtn?: boolean,
      }
 }
 
-const Table = ({ headerList, bodyList, actionButtons }: TableProps) => {
+const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) => {
      return (
-          <div className='mt-2'>
+          <div className='border border-[#e4e4e4]  rounded-lg '>
                <table className="min-w-full bg-white">
                     <thead>
                          <tr>
                               {headerList.map((item, index) => (
-                                   <th key={index} className="px-6 py-2 text-left text-sm font-inter-regular text-gray-600 uppercase tracking-wider"># {item.name}</th>
+                                   <th key={index} className="px-6 py-2 border-b border-[#e4e4e4] text-left text-sm font-inter-regular text-gray-600 uppercase tracking-wider">{item.name}</th>
                               ))}
-                              <th className="font-inter-regular text-gray-600 text-sm"># ACTIONS</th>
+                              <th className="px-6 py-2 border-b border-[#e4e4e4] font-inter-regular text-gray-600 text-sm">ACTIONS</th>
                          </tr>
-
+                              
                     </thead>
                     <tbody>
                          {bodyList.map((row, rowIndex) => (
-                              <tr key={rowIndex} style={{ lineHeight: '12px' }}>
+                              <tr key={rowIndex} style={{ lineHeight: '8px' }}>
                                    {headerList.map((header, colIndex) => (
-                                        <td key={colIndex} className="px-6 whitespace-nowrap border-b border-gray-200 font-inter-regular ">
+                                        <td key={colIndex} className="px-6 whitespace-nowrap font-inter-regular ">
                                              {
                                                   header.name === 'Website' ?
                                                        <a href={row[header.name] as string} className="text-blue-500 underline">{row[header.name]}</a>
@@ -40,10 +40,11 @@ const Table = ({ headerList, bodyList, actionButtons }: TableProps) => {
                                              }
                                         </td>
                                    ))}
-                                   <td className="px-6 py-4 whitespace-nowrap border-b border-gray-200 font-inter-regular ">
-                                        <div className="flex justify-center gap-3">
-                                             {actionButtons.editBtn}
-                                             {actionButtons.deleteBtn}
+                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regular ">
+                                        <div className="flex justify-center items-center gap-3">
+                                             {actionButtons.editBtn && <button className="underline text-sm uppercase">Edit</button>}
+                                             <span className="text-gray-400">|</span>
+                                             {actionButtons.deleteBtn && <button className="underline text-red-500 text-sm uppercase">Delete</button>}
                                         </div>
                                    </td>
                               </tr>

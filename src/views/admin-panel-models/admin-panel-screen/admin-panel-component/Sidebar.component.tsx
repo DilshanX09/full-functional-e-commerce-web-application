@@ -21,7 +21,7 @@ const navigationItems: navigationItemsTypes[] = [
 ];
 
 const managementItems: navigationItemsTypes[] = [
-     { name: 'Products Management', icon: CiBoxes, current: false, subItems: ['Brand & Category Management', 'Manage Products'] },
+     { name: 'Products Management', icon: CiBoxes, current: false, subItems: ['Brand & Category Management', 'Products Registration', 'Manage Products'] },
      { name: 'Customer Management', icon: PiUsersFourLight, current: false, subItems: ['Manage Customer Status'] },
 ];
 

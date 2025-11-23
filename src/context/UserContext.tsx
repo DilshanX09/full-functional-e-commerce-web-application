@@ -4,7 +4,7 @@ import {
      useState,
      type ReactNode,
 } from "react";
-import type { User, UserContext } from "../types/User.type";
+import type { User } from "../types/User.type";
 
 
 type UserContextType = {
