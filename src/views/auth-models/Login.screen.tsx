@@ -5,13 +5,13 @@ import { VscEye, VscEyeClosed } from "react-icons/vsc";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { userLoginSchema } from "../../validation/schema";
-import { IoMdInformationCircleOutline } from "react-icons/io";
 
 import AuthSideBgImage from '../../assets/images/Auth-Side-Image.png';
 import Logo from '../../assets/images/Dark-Logo.jpg';
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
 import LoadingView from "../Loading.view";
+import ResponseCardComponent from "../../components/ResponseCard.component";
 
 const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): void }) => {
 
@@ -69,7 +69,7 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
                     console.log(error)
                     setIsLoading(false);
                     setIsError(true);
-                    setServerResponse("An error occurred while processing your request. Please try again later.");
+                    setServerResponse("An error occurred while processing your request");
                     return;
                });
 
@@ -118,9 +118,9 @@ const LoginScreen = ({ changeView }: { changeView(view: 'login' | 'register'): v
                          </p>
 
                          <div className="flex flex-col">
-                              {serverResponse && <p className={`text-[14px] font-inter-regular mb-3 ${isError ? 'text-red-500' : 'text-green-500'}`}>{serverResponse}</p>}
-                              {errors.email && <p className="text-red-500 text-[13px] font-inter-regular inline-flex items-center gap-1 mb-1"><IoMdInformationCircleOutline /> {errors.email.message}</p>}
-                              {errors.password && <p className="text-red-500 text-[13px] font-inter-regular inline-flex items-center gap-1 mb-1"><IoMdInformationCircleOutline /> {errors.password.message}</p>}
+                              {serverResponse && <ResponseCardComponent message={serverResponse} isError={isError} />}
+                              {errors.email && <ResponseCardComponent message={errors.email.message as string} isError={true} />}
+                              {errors.password && <ResponseCardComponent message={errors.password.message as string} isError={true} />}
                          </div>
 
                          <div className="space-y-3 mb-6 mt-2">

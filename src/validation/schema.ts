@@ -69,3 +69,28 @@ export const UserAddressRegisterSchema = z.object({
     .nonempty("Mobile number is required")
     .regex(/07[01245678]\d{7}/, "Invalid mobile number format"),
 });
+
+export const BrandManagementSchema = z.object({
+  brandName: z
+    .string()
+    .max(30, "Brand name must be at most 30 characters long")
+    .min(2, "Brand name must be at least 2 characters long")
+    .nonempty("Brand name is required"),
+  description: z
+    .string()
+    .max(50, "Description must be at most 200 characters long")
+    .optional(),
+  websiteURL: z.string().optional(),
+});
+
+export const CategoryManagementSchema = z.object({
+  categoryName: z
+    .string()
+    .max(30, "Category name must be at most 30 characters long")
+    .min(2, "Category name must be at least 2 characters long")
+    .nonempty("Category name is required"),
+  description: z
+    .string()
+    .max(50, "Description must be at most 200 characters long")
+    .optional(),
+});

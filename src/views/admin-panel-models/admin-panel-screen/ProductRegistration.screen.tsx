@@ -13,6 +13,8 @@ const ProductsRegistrationScreen: React.FC = () => {
      const [Isagree, setIsAgree] = useState<boolean>(false);
      const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
 
+     const [selectedFiles, setSelectedFiles] = useState<FileList[] | null>([]);
+
      const [productTitle, setProductTitle] = useState<string>("");
 
 
@@ -24,6 +26,22 @@ const ProductsRegistrationScreen: React.FC = () => {
           categoryList?: { id: number, value: string }[],
           brandList?: { id: number, value: string }[],
           conditionList?: { id: number, value: string }[]
+     }
+
+     const handleSelectedFiles = (files: FileList | null) => {
+          if (files && files.length > 0) {
+               setSelectedFiles(prev => {
+                    const combinedFiles = prev ? [...prev] : [];
+                    for (let i = 0; i < files.length; i++) {
+                         if (combinedFiles.length < 4) {
+                              combinedFiles.push(files);
+                         } else {
+                              break;
+                         }
+                    }
+                    return combinedFiles;
+               });
+          }
      }
 
      const MetaDataContent = ({ categoryList, brandList, conditionList }: MetaDataContentProps) => {
@@ -65,9 +83,9 @@ const ProductsRegistrationScreen: React.FC = () => {
      const SelectedProductImageComponent = ({ url, onClose }: SelectedProductImageComponentProps) => {
           return (
                <>
-                    <div className="w-[180px] h-[180px] bg-gray-100 border border-[#f6f6f6] rounded-lg relative">
-                         <IoCloseSharp className="text-xl absolute top-3 right-3" onClick={onClose} />
-                         <img src={url} className="object-fill w-full h-full" />
+                    <div className="w-[200px] h-[200px] border border-[#e4e4e4] rounded-lg relative">
+                         <IoCloseSharp className="text-xl absolute top-3 right-3 cursor-pointer" onClick={onClose} />
+                         <img src={url} className="object-contain w-full h-full p-4" />
                     </div>
                </>
           );
@@ -87,17 +105,27 @@ const ProductsRegistrationScreen: React.FC = () => {
 
                <div className="grid grid-cols-2 my-10">
                     <div className="col-span-1">
-                         <div className="flex gap-2 items-center flex-wrap">
 
-                              <SelectedProductImageComponent url="https://i.ibb.co/s92vjfvF/Group-8773.png" onClose={() => { }} />
-                              <SelectedProductImageComponent url="https://i.ibb.co/s92vjfvF/Group-8773.png" onClose={() => { }} />
-                              <SelectedProductImageComponent url="https://i.ibb.co/s92vjfvF/Group-8773.png" onClose={() => { }} />
-                              <SelectedProductImageComponent url="https://i.ibb.co/s92vjfvF/Group-8773.png" onClose={() => { }} />
+                         {selectedFiles && selectedFiles.length !== 0 && <span className="text-sm">Selected Images {selectedFiles.length}</span>}
 
-                              <div className="w-[180px] h-[180px] flex justify-center items-center rounded-lg border-1 border-dashed border-[#ccc9c9]">
-                                   <FiPlus className="text-4xl" />
-                              </div>
+                         <div className={`flex gap-2 items-center flex-wrap ${selectedFiles && selectedFiles.length > 0 && 'my-5'}`}>
 
+                              {selectedFiles && selectedFiles.map((fileList, index) => (
+                                   <SelectedProductImageComponent key={index} url={URL.createObjectURL(fileList[index])} onClose={() => {
+                                        setSelectedFiles(prev => prev?.filter((_, i) => i !== index) || null);
+                                   }} />
+                              ))}
+
+                              {selectedFiles && selectedFiles.length < 4 &&
+                                   <>
+                                        <label htmlFor="file-chooser" className="cursor-pointer">
+                                             <div className="w-[200px] h-[200px] flex justify-center hover:shadow-lg items-center rounded-lg border-1 border-dashed border-[#ccc9c9]">
+                                                  <FiPlus className="text-4xl" />
+                                             </div>
+                                        </label>
+                                        <input type="file" id="file-chooser" hidden multiple onChange={(e) => { handleSelectedFiles(e.target.files) }} />
+                                   </>
+                              }
                          </div>
 
                          <div>
@@ -188,4 +216,5 @@ const ProductsRegistrationScreen: React.FC = () => {
           </div >
      )
 }
+
 export default ProductsRegistrationScreen;

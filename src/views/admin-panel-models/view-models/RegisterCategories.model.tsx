@@ -1,22 +1,77 @@
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from "@headlessui/react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { MdSaveAlt } from "react-icons/md";
+import { CategoryManagementSchema } from "../../../validation/schema";
+import type z from "zod";
+import ResponseCardComponent from "../../../components/ResponseCard.component";
+import React from "react";
+import LoadingView from "../../Loading.view";
+import type { Category } from "../../../types/MetaInformation.type";
 
 interface RegisterCategoriesModelProps {
      open: boolean;
      setOpen: (open: boolean) => void;
+     categoryList?: Category[] | undefined;
 }
 
 const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open, setOpen }) => {
 
+     const [isLoading, setIsLoading] = React.useState<boolean>(false);
+     const [responseMessage, setResponseMessage] = React.useState<{ isError: boolean; message: string }>({ isError: false, message: "" });
+
+     const { register, handleSubmit, formState: { errors } } = useForm({
+          resolver: zodResolver(CategoryManagementSchema),
+     });
+
+     const registerCategory = async (data: z.infer<typeof CategoryManagementSchema>) => {
+
+          setIsLoading(true);
+
+          await fetch('/api/admin/categories/register', {
+               method: 'POST',
+               headers: { 'Content-Type': 'application/json' },
+               body: JSON.stringify({
+                    categoryName: data.categoryName,
+                    description: data.description
+               })
+          })
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         setResponseMessage({ isError: false, message: data.message });
+                         setIsLoading(false);
+                    } else {
+                         setResponseMessage({ isError: true, message: data.message });
+                         setIsLoading(false);
+                    }
+               })
+               .catch(() => {
+                    setResponseMessage({ isError: true, message: 'There was a problem registering the category.' });
+                    setIsLoading(false);
+               })
+     }
+
+     const handleFormSubmit = (e: React.FormEvent) => {
+          e.preventDefault();
+          handleSubmit((data) => registerCategory(data))(e);
+     };
+
      return (
           <Dialog open={open} onClose={setOpen} className="relative z-10">
+
+               {isLoading && <LoadingView />}
+
                <DialogBackdrop
                     transition
                     className="fixed inset-0 backdrop-blur-[3px] bg-black/10 transition-opacity data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in"
                />
 
                <div className="fixed inset-0 z-10 w-screen overflow-y-auto">
-                    <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                    <div className="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0" onSubmit={handleFormSubmit}>
                          <DialogPanel
                               transition
                               className="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all data-closed:translate-y-4 data-closed:opacity-0 data-enter:duration-300 data-enter:ease-out data-leave:duration-200 data-leave:ease-in sm:my-8 sm:w-full sm:max-w-lg data-closed:sm:translate-y-0 data-closed:sm:scale-95"
@@ -36,36 +91,40 @@ const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open,
                                                   </p>
                                              </div>
 
+                                             {responseMessage.message && (
+                                                  <ResponseCardComponent message={responseMessage.message} isError={responseMessage.isError} />
+                                             )}
+
                                              <div className="mt-4">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Category name <span className="text-red-500">*</span></label>
                                                   <input
+                                                       {...register("categoryName")}
                                                        type="text"
                                                        className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                        placeholder="e.g., Electronics, Audio, Accessories"
                                                   />
                                              </div>
+
+                                             {errors.categoryName?.message && <ResponseCardComponent message={errors.categoryName?.message} isError={true} />}
+
                                              <div className="mt-4">
-                                                  <label className="block text-sm font-inter-regular text-gray-700">Description <span className="text-red-500">*</span></label>
+                                                  <label className="block text-sm font-inter-regular text-gray-700">Description</label>
                                                   <input
+                                                       {...register("description")}
                                                        type="text"
                                                        className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                        placeholder="e.g., High-quality audio equipment"
                                                   />
                                              </div>
-                                             <div className="mt-4">
-                                                  <label className="block text-sm font-inter-regular text-gray-700">Satatus <span className="text-red-500">*</span></label>
-                                                  <select
-                                                       className="w-full border-b mt-2 font-inter-regular text-[13px] border-gray-200 py-2 text-gray-900 outline-none" >
-                                                       <option value={0}>Select Status</option>
-                                                  </select>
-                                             </div>
+
+                                             {errors.description?.message && <ResponseCardComponent message={errors.description?.message} isError={true} />}
                                         </div>
                                    </div>
                               </div>
-                              <div className="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 font-inter-regular">
+                              <div className="bg-gray-50 px-4 py-3 gap-3 sm:flex sm:flex-row-reverse sm:px-6 font-inter-regular">
                                    <button
                                         type="button"
-                                        onClick={() => setOpen(false)}
+                                        onClick={handleFormSubmit}
                                         className="inline-flex w-full justify-center rounded-md bg-[#212121] px-3 py-2 text-sm text-white shadow-xssm:ml-3 sm:w-auto"
                                    >
                                         Register
