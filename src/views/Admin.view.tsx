@@ -7,7 +7,7 @@ import LatestProductsScreen from "./admin-panel-models/admin-panel-screen/Latest
 import ProductMetaManagement from "./admin-panel-models/admin-panel-screen/ProductMetaManagement.screen";
 import ProductsRegistrationScreen from "./admin-panel-models/admin-panel-screen/ProductRegistration.screen";
 import LoadingView from "./Loading.view";
-import type { Brand, Category } from "../types/MetaInformation.type";
+import type { Brand, Category, Condition } from "../types/MetaInformation.type";
 
 
 const AdminPanelView = () => {
@@ -17,6 +17,7 @@ const AdminPanelView = () => {
 
      const [brands, setBrands] = React.useState<Brand[]>([]);
      const [categories, setCategories] = React.useState<Category[]>([]);
+     const [conditions, setConditions] = React.useState<Condition[]>([]);
 
      React.useEffect(() => {
           const fetchProductMetaInformation = async () => {
@@ -30,6 +31,7 @@ const AdminPanelView = () => {
                          if (data.status) {
                               if (data.brands) setBrands(data.brands);
                               if (data.categories) setCategories(data.categories);
+                              if (data.conditions) setConditions(data.conditions);
                               setIsLoading(false);
                               return;
                          } else {
@@ -56,9 +58,16 @@ const AdminPanelView = () => {
                case "Latest Products":
                     return <LatestProductsScreen />;
                case "Brand & Category Management":
-                    return <ProductMetaManagement brandList={brands} categoryList={categories} />;
+                    return <ProductMetaManagement
+                         brandList={brands}
+                         categoryList={categories}
+                    />;
                case "Products Registration":
-                    return <ProductsRegistrationScreen />;
+                    return <ProductsRegistrationScreen
+                         brandList={brands}
+                         categoryList={categories}
+                         conditionList={conditions}
+                    />;
                default:
                     return <DashboardScreen />;
           }

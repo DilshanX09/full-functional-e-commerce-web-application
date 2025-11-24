@@ -11,3 +11,8 @@ export interface Category {
      description: string;
      status: { id: number, value: string };
 }
+
+export interface Condition {
+     id: number;
+     value: string;
+}

@@ -94,3 +94,29 @@ export const CategoryManagementSchema = z.object({
     .max(50, "Description must be at most 200 characters long")
     .optional(),
 });
+
+export const ProductRegistrationSchema = z.object({
+  title: z
+    .string()
+    .max(100, "Product title must be at most 100 characters long")
+    .nonempty("Product title is required"),
+  model: z
+    .string()
+    .max(50, "Product model must be at most 50 characters long")
+    .min(2, "Product model must be at least 2 characters long")
+    .nonempty("Product model is required"),
+  sku: z
+    .string()
+    .max(30, "SKU must be at most 30 characters long")
+    .min(6, "SKU must be at least 6 characters long")
+    .nonempty("SKU is required"),
+  warrantyPeriod: z.string().nonempty("Warranty period is required"),
+  quantity: z.string().nonempty("Quantity is required"),
+  price: z.string().nonempty("Price is required"),
+  categoryId: z.number().int().positive("Category is required"),
+  brandId: z.number().int().positive("Brand is required"),
+  conditionId: z.number().int().positive("Condition is required"),
+  confirm: z.boolean().refine((val) => val === true, {
+    message: "Confirm Product Registration",
+  }),
+});
