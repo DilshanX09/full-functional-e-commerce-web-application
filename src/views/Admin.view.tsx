@@ -19,33 +19,33 @@ const AdminPanelView = () => {
      const [categories, setCategories] = React.useState<Category[]>([]);
      const [conditions, setConditions] = React.useState<Condition[]>([]);
 
-     React.useEffect(() => {
-          const fetchProductMetaInformation = async () => {
-               setIsLoading(true);
-               await fetch('/api/products/meta-information')
-                    .then(response => {
-                         if (response.ok) return response.json();
-                         else throw new Error('Network response was not ok.');
-                    })
-                    .then(data => {
-                         if (data.status) {
-                              if (data.brands) setBrands(data.brands);
-                              if (data.categories) setCategories(data.categories);
-                              if (data.conditions) setConditions(data.conditions);
-                              setIsLoading(false);
-                              return;
-                         } else {
-                              setIsLoading(false)
-                              return;
-                         }
-                    })
-                    .catch(error => {
-                         console.log(error);
+     const fetchProductMetaInformation = async () => {
+          setIsLoading(true);
+          await fetch('/api/products/meta-information')
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         if (data.brands) setBrands(data.brands);
+                         if (data.categories) setCategories(data.categories);
+                         if (data.conditions) setConditions(data.conditions);
                          setIsLoading(false);
                          return;
-                    });
-          }
+                    } else {
+                         setIsLoading(false)
+                         return;
+                    }
+               })
+               .catch(error => {
+                    console.log(error);
+                    setIsLoading(false);
+                    return;
+               });
+     }
 
+     React.useEffect(() => {
           fetchProductMetaInformation();
      }, []);
 
@@ -60,6 +60,7 @@ const AdminPanelView = () => {
                case "Brand & Category Management":
                     return <ProductMetaManagement
                          brandList={brands}
+                         fetchMetaData={fetchProductMetaInformation}
                          categoryList={categories}
                     />;
                case "Products Registration":

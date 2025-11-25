@@ -14,13 +14,14 @@ interface TableProps {
 
 const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) => {
      return (
-          <div className="border-l border-t border-r border-[#e4e4e4] rounded-tl-xl rounded-tr-xl">
-               <table className="min-w-full ">
+          <div className="">
+               <table className="min-w-full">
                     <thead>
                          <tr>
                               {headerList.map((item, index) => (
                                    <th key={index} className="px-6 py-4 border-b border-[#e4e4e4] text-left text-sm font-inter-regular text-gray-600 uppercase tracking-wider">{item.name}</th>
                               ))}
+                              <th className="px-8 py-4 border-b border-[#e4e4e4] text-left text-sm font-inter-regular text-gray-600 uppercase tracking-wider"></th>
                          </tr>
 
                     </thead>
@@ -28,7 +29,7 @@ const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) =>
                          {bodyList.map((row, rowIndex) => (
                               <tr key={rowIndex}>
                                    {headerList.map((header, colIndex) => (
-                                        <td key={colIndex} className="px-6 border-b border-[#e4e4e4] whitespace-nowrap text-gray-700 rounded-lg  font-inter-regular ">
+                                        <td key={colIndex} className="px-6 border-b border-[#e4e4e4] text-gray-700 rounded-lg  font-inter-regular ">
                                              {(() => {
                                                   const key = header.name as keyof (Brand | Category);
                                                   let value = (row as Brand | Category)[key];
@@ -45,7 +46,7 @@ const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) =>
 
                                                   if (header.name === 'status') {
                                                        return (
-                                                            <span className={`px-2 py-1 rounded-md text-xs ${value !== 'Active' ? 'bg-green-200 text-green-500' : 'bg-red-200 text-red-500'}`}>
+                                                            <span className={`px-2 py-1 rounded-md text-xs ${value !== 'Active' ? 'bg-green-100 text-green-500' : 'bg-red-100 text-red-500'}`}>
                                                                  {value}
                                                             </span>
                                                        );
@@ -55,11 +56,15 @@ const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) =>
                                                        return <span className="text-gray-500">..........</span>;
                                                   }
 
+                                                  if (String(value).length > 30) {
+                                                       return `${String(value).substring(0, 37)}...`;
+                                                  }
+
                                                   return value;
                                              })()}
                                         </td>
                                    ))}
-                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regula border border-[#e4e4e4]">
+                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regula border-b border-[#e4e4e4]">
                                         <div className="flex justify-center items-center gap-5">
                                              {actionButtons.editBtn && <button className="underline text-xl uppercase"><TbEditCircle /></button>}
                                              {actionButtons.deleteBtn && <button className="underline text-red-500 text-xl uppercase"><MdDeleteOutline /></button>}

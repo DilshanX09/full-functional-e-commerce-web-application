@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import { IoCloseSharp } from "react-icons/io5";
 import BreadcrumbsComponent from "../../../components/Breadcrumbs.component";
 
@@ -12,6 +12,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ProductRegistrationSchema } from "../../../validation/schema";
 import type z from "zod";
 import ResponseCardComponent from "../../../components/ResponseCard.component";
+import LoadingView from "../../Loading.view";
+import { toast, ToastContainer, Zoom } from "react-toastify";
 
 interface MetaInformationTypes {
      brandList?: Brand[];
@@ -29,8 +31,20 @@ interface PreviewItems {
      quantity?: string;
      sku?: string;
      price?: string;
-
 }
+
+
+const alertToastOptions = {
+     position: "bottom-right" as const,
+     autoClose: 2000,
+     hideProgressBar: true,
+     closeOnClick: true,
+     pauseOnHover: false,
+     draggable: true,
+     theme: "dark" as const,
+     transition: Zoom,
+     className: "font-inter-light text-[13px] bg-[#w] fixed bottom-[-15px] right-[-10px] p-0 m-0",
+};
 
 const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList, categoryList, conditionList }) => {
 
@@ -39,13 +53,18 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
      const [isEditorOpen, setIsEditorOpen] = useState<boolean>(false);
 
      const [editorError, setEditorError] = useState<string | null>(null);
+     const [isEditorErrorVisible, setIsEditorErrorVisible] = useState<boolean>(false);
      const [filesError, setFilesError] = useState<string | null>(null);
 
      const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
      const [previewItemsList, setPreviewItemsList] = useState<PreviewItems>();
 
-     const { register, handleSubmit, control, setValue, formState: { errors } } = useForm({
+     const [isLoading, setIsLoading] = useState<boolean>(false);
+
+     const [showProductPreview, setShowProductPreview] = useState<boolean>(false);
+
+     const { register, handleSubmit, control, setValue, reset, formState: { errors } } = useForm({
           resolver: zodResolver(ProductRegistrationSchema),
           mode: 'onTouched',
           defaultValues: {
@@ -53,28 +72,78 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
           }
      })
 
-     const registerProduct = (data: z.infer<typeof ProductRegistrationSchema>) => {
-          console.log(data);
+     const registerProduct = async (data: z.infer<typeof ProductRegistrationSchema>) => {
+
+          setIsLoading(true);
+
+          const payload = {
+               ...data,
+               specifications: editorContent,
+          }
+
+          const form = new FormData();
+          form.append('product', JSON.stringify(payload));
+
+          selectedFiles.forEach(file => {
+               form.append('images[]', file);
+          });
+
+          await fetch('/api/products/register', {
+               method: 'POST',
+               body: form
+          })
+               .then(response => {
+                    if (response.ok) return response.json();
+                    throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         setSelectedFiles([]);
+                         setPreviewItemsList(undefined);
+                         setIsLoading(false);
+                         reset();
+                         toast.success(data.message, alertToastOptions);
+                         return;
+                    } else {
+                         setIsLoading(false);
+                         toast.error(data.message, alertToastOptions);
+                         return;
+                    }
+               })
+               .catch(() => {
+                    setSelectedFiles([]);
+                    setPreviewItemsList(undefined);
+                    reset();
+                    setIsLoading(false);
+                    toast.error("An error occurred while registering the product", alertToastOptions);
+                    return;
+               })
      }
 
      const handleFormSubmit = (e: React.FormEvent) => {
           e.preventDefault();
 
-          if (editorContentIsEmpty) setEditorError("Product specifications cannot be empty");
-          if (selectedFiles.length === 0) setFilesError("At least one product image is required");
-
-          else {
-               setFilesError(null);
-               setEditorError(null);
-               setEditorContentIsEmpty(false);
+          if (editorContentIsEmpty) {
+               setEditorError("Product specifications cannot be empty");
+               setIsEditorErrorVisible(true);
+          } else {
+               setIsEditorErrorVisible(false);
           }
 
-          handleSubmit((data) => registerProduct(data))(e);
+          if (selectedFiles.length === 0) {
+               setFilesError("At least one product image is required");
+          } else {
+               setFilesError(null);
+               handleSubmit((data) => registerProduct(data))(e);
+          }
+
      }
 
      const handleContentChange = (contentData: EditorContentData) => {
-
           setEditorContentIsEmpty(contentData.isEmpty);
+          if (!contentData.isEmpty) {
+               setIsEditorErrorVisible(false);
+          }
           setEditorContent(contentData.html);
      }
 
@@ -84,7 +153,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                const newFiles = Array.from(files);
                setSelectedFiles(prev => {
                     const combined = [...prev, ...newFiles];
-                    return combined.slice(0, 4);
+                    return combined.slice(0, 5);
                });
           }
      }
@@ -92,6 +161,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
      const MetaDataContent = ({ categoryList, brandList, conditionList }: MetaInformationTypes) => {
           return (
                <div className="flex items-center gap-4 font-inter-regular text-[13px] mb-2">
+
                     <div className="bg-gray-50 p-3 rounded-md">
                          <select
                               {...register('categoryId', { valueAsNumber: true })}
@@ -147,14 +217,15 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
      type SelectedProductImageComponentProps = {
           url: string,
+          isPreview?: boolean,
           onClose: () => void
      }
 
-     const SelectedProductImageComponent = ({ url, onClose }: SelectedProductImageComponentProps) => {
+     const SelectedProductImageComponent = ({ url, onClose, isPreview }: SelectedProductImageComponentProps) => {
           return (
                <>
                     <div className="w-[200px] h-[200px] border border-[#e4e4e4] rounded-lg relative">
-                         <IoCloseSharp className="text-3xl absolute top-[-10px] right-[-10px] bg-[#212121] p-2 rounded-full text-white cursor-pointer" onClick={onClose} />
+                         {!isPreview && <IoCloseSharp className="text-3xl absolute top-[-10px] right-[-10px] bg-[#212121] p-2 rounded-full text-white cursor-pointer" onClick={onClose} />}
                          <img src={url} className="object-contain w-full h-full p-4" />
                     </div>
                </>
@@ -165,6 +236,71 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
           <div className="p-10 relative" onSubmit={handleFormSubmit}>
 
+               {isLoading && <LoadingView />}
+
+               <ToastContainer
+                    position="bottom-right"
+                    autoClose={2000}
+                    newestOnTop={true}
+                    closeOnClick
+                    rtl={false}
+                    pauseOnFocusLoss
+                    draggable
+                    pauseOnHover
+                    theme="dark"
+                    transition={Zoom}
+               />
+
+               {showProductPreview &&
+                    <div className="absolute top-0 left-0 right-0 bottom-0 z-100 bg-white">
+                         <IoCloseSharp onClick={() => setShowProductPreview(false)} className="text-2xl absolute top-3 right-5 z-100 cursor-pointer" />
+
+                         <div className="p-6">
+                              <p className="font-inter-regular uppercase text-sm my-4">Product preview</p>
+
+                              <div className="grid grid-cols-2">
+
+                                   <div>
+                                        <div className="flex gap-2 items-center flex-wrap">
+                                             {selectedFiles.map((file, index) => (
+                                                  <SelectedProductImageComponent key={index} url={URL.createObjectURL(file)} onClose={() => {
+                                                       setSelectedFiles(prev => prev.filter((_, i) => i !== index));
+                                                  }} isPreview={true} />
+                                             ))}
+                                        </div>
+                                   </div>
+
+                                   <div>
+                                        {previewItemsList?.categoryName && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.categoryName}</p>}
+                                        {previewItemsList?.brandName && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.brandName}</p>}
+                                        {previewItemsList?.conditionValue && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.conditionValue}</p>}
+
+                                        <div className="my-3">
+                                             {previewItemsList?.title && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.title}</p>}
+                                             {previewItemsList?.model && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.model}</p>}
+                                             {previewItemsList?.warrantyPeriod && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.warrantyPeriod}</p>}
+                                        </div>
+
+                                        <div className="my-3">
+                                             {previewItemsList?.quantity && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.quantity}</p>}
+                                             {previewItemsList?.sku && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.sku}</p>}
+                                             {previewItemsList?.price && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">LKR {previewItemsList.price}</p>}
+                                        </div>
+
+                                        {editorContent != " " && (
+                                             <div className="mt-5 p-3">
+                                                  <p className="font-inter-regular uppercase text-xs my-4">Specifications</p>
+                                                  <div dangerouslySetInnerHTML={{ __html: editorContent }} className="__html_content" />
+                                             </div>
+                                        )}
+                                   </div>
+
+                              </div>
+
+                         </div>
+                    </div>
+               }
+
                <div className="flex justify-between">
                     <div>
                          <h1 className="text-2xl font-inter-bold">Product Registration</h1>
@@ -173,8 +309,8 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                     <BreadcrumbsComponent list={[{ label: 'Product Registration' }]} />
                </div>
 
-               <div className="grid grid-cols-2 my-10">
-                    <div className="col-span-1">
+               <div className="grid md:grid-cols-1 xl:grid-cols-2 my-10">
+                    <div className="">
 
                          {selectedFiles && selectedFiles.length !== 0 && <span className="text-sm">Selected Images {selectedFiles.length}</span>}
 
@@ -186,7 +322,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                                    }} />
                               ))}
 
-                              {selectedFiles && selectedFiles.length < 4 &&
+                              {selectedFiles && selectedFiles.length < 5 &&
                                    <>
                                         <label htmlFor="file-chooser" className="cursor-pointer">
                                              <div className="w-[200px] h-[200px] flex justify-center hover:shadow-lg items-center rounded-lg border-1 border-dashed border-[#ccc9c9]">
@@ -200,38 +336,22 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
                          {filesError != null && <ResponseCardComponent isError={true} message={filesError} />}
 
-                         <div>
-
-                              <p className="font-inter-regular uppercase text-sm my-4">Product preview</p>
-
-                              {previewItemsList?.categoryName && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.categoryName}</p>}
-                              {previewItemsList?.brandName && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.brandName}</p>}
-                              {previewItemsList?.conditionValue && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.conditionValue}</p>}
-
-                              <div className="my-3">
-                                   {previewItemsList?.title && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.title}</p>}
-                                   {previewItemsList?.model && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.model}</p>}
-                                   {previewItemsList?.warrantyPeriod && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.warrantyPeriod}</p>}
-                              </div>
-
-                              <div className="my-3">
-                                   {previewItemsList?.quantity && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.quantity}</p>}
-                                   {previewItemsList?.sku && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.sku}</p>}
-                                   {previewItemsList?.price && <p className="bg-gray-100 mr-4 text-sm inline-flex px-3.5 py-1 rounded-md">LKR {previewItemsList.price}</p>}
-                              </div>
-
-                              {editorContent != " " && (
-                                   <div className="mt-5 p-3">
-                                        <p className="font-inter-regular uppercase text-sm my-4">Product preview</p>
-                                        <div dangerouslySetInnerHTML={{ __html: editorContent }} className="__html_content" />
-                                   </div>
-                              )}
+                         <div className="mt-10">
+                              <p className="text-black text-sm">
+                                   Use this button to generate a clear preview of the product details you have entered. Verify each field for accuracy before completing the registration to avoid errors and ensure proper data entry.
+                              </p>
+                              <button
+                                   onClick={() => setShowProductPreview(true)}
+                                   className="bg-[#212121] text-white text-sm px-3 mt-2 py-2 rounded-full">
+                                   Open Preview
+                              </button>
                          </div>
+
                     </div>
 
-                    <div className="flex justify-start px-20 items-start">
+                    <div className="flex xl:px-20">
 
-                         <div>
+                         <div className="">
 
                               <MetaDataContent brandList={brandList} categoryList={categoryList} conditionList={conditionList} />
 
@@ -259,7 +379,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                                              className="bg-[#212121] text-white text-sm px-3 py-2 rounded-full">
                                              Open Editor
                                         </button>
-                                        {editorContentIsEmpty && <ResponseCardComponent isError={editorContentIsEmpty} message={editorError || ""} />}
+                                        {isEditorErrorVisible && <ResponseCardComponent isError={true} message={editorError || ""} />}
                                    </div>
                               </div>
 

@@ -91,7 +91,7 @@ export const CategoryManagementSchema = z.object({
     .nonempty("Category name is required"),
   description: z
     .string()
-    .max(50, "Description must be at most 200 characters long")
+    .max(100, "Description must be at most 50 characters long")
     .optional(),
 });
 
