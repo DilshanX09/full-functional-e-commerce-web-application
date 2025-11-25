@@ -12,10 +12,11 @@ import type { Brand } from "../../../types/MetaInformation.type";
 interface RegisterBrandsModelProps {
      open: boolean;
      setOpen: (open: boolean) => void;
+     fetchMetaData: () => void;
      brandList?: Brand[] | undefined;
 }
 
-const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen }) => {
+const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen, fetchMetaData }) => {
 
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
      const [responseMessage, setResponseMessage] = React.useState<{ isError: boolean; message: string }>({
@@ -51,6 +52,7 @@ const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen
                })
                .then(data => {
                     if (data.status) {
+                         fetchMetaData();
                          setResponseMessage({ isError: false, message: data.message });
                          setIsLoading(false);
                          return;

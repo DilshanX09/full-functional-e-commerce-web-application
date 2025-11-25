@@ -13,9 +13,10 @@ interface RegisterCategoriesModelProps {
      open: boolean;
      setOpen: (open: boolean) => void;
      categoryList?: Category[] | undefined;
+     fetchMetaData: () => void;
 }
 
-const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open, setOpen }) => {
+const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open, setOpen, fetchMetaData }) => {
 
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
      const [responseMessage, setResponseMessage] = React.useState<{ isError: boolean; message: string }>({ isError: false, message: "" });
@@ -42,6 +43,7 @@ const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open,
                })
                .then(data => {
                     if (data.status) {
+                         fetchMetaData();
                          setResponseMessage({ isError: false, message: data.message });
                          setIsLoading(false);
                     } else {
@@ -107,14 +109,13 @@ const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open,
 
                                              {errors.categoryName?.message && <ResponseCardComponent message={errors.categoryName?.message} isError={true} />}
 
-                                             <div className="mt-4">
+                                             <div className="mt-4 mb-3">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Description</label>
-                                                  <input
+                                                  <textarea
                                                        {...register("description")}
-                                                       type="text"
-                                                       className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
+                                                       className="mt-1 block w-full min-h-[80px] border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                        placeholder="e.g., High-quality audio equipment"
-                                                  />
+                                                  ></textarea>
                                              </div>
 
                                              {errors.description?.message && <ResponseCardComponent message={errors.description?.message} isError={true} />}
