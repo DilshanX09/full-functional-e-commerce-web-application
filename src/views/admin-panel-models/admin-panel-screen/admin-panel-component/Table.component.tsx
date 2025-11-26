@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { MdDeleteOutline } from "react-icons/md";
-import { TbEditCircle } from "react-icons/tb";
 import type { Brand, Category } from "../../../../types/MetaInformation.type";
+import { BsThreeDotsVertical } from "react-icons/bs";
 
 interface TableProps {
      headerList: { name: string }[],
@@ -29,7 +28,7 @@ const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) =>
                          {bodyList.map((row, rowIndex) => (
                               <tr key={rowIndex}>
                                    {headerList.map((header, colIndex) => (
-                                        <td key={colIndex} className="px-6 border-b border-[#e4e4e4] text-gray-700 rounded-lg  font-inter-regular ">
+                                        <td key={colIndex} className="px-6 border-b border-[#e4e4e4] text-gray-700 rounded-lg font-inter-regular ">
                                              {(() => {
                                                   const key = header.name as keyof (Brand | Category);
                                                   let value = (row as Brand | Category)[key];
@@ -57,17 +56,18 @@ const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) =>
                                                   }
 
                                                   if (String(value).length > 30) {
-                                                       return `${String(value).substring(0, 37)}...`;
+                                                       return `${String(value).substring(0, 25)}...`;
                                                   }
 
                                                   return value;
                                              })()}
                                         </td>
                                    ))}
-                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regula border-b border-[#e4e4e4]">
+                                   <td className="px-8 py-4 whitespace-nowrap font-inter-regular border-b border-[#e4e4e4]">
                                         <div className="flex justify-center items-center gap-5">
-                                             {actionButtons.editBtn && <button className="underline text-xl uppercase"><TbEditCircle /></button>}
-                                             {actionButtons.deleteBtn && <button className="underline text-red-500 text-xl uppercase"><MdDeleteOutline /></button>}
+                                             <BsThreeDotsVertical className="cursor-pointer" />
+                                             {/* {actionButtons.editBtn && <button className="underline text-xl uppercase"><TbEditCircle /></button>}
+                                             {actionButtons.deleteBtn && <button className="underline text-red-500 text-xl uppercase"><MdDeleteOutline /></button>} */}
                                         </div>
                                    </td>
                               </tr>
@@ -75,7 +75,7 @@ const Table: React.FC<TableProps> = ({ headerList, bodyList, actionButtons }) =>
 
                          {bodyList.length === 0 && (
                               <tr>
-                                   <td colSpan={5} className=" text-center pt-10 text-gray-500 font-inter-regular">
+                                   <td colSpan={5} className=" text-center py-7 text-gray-500 font-inter-regular">
                                         No data available.
                                    </td>
                               </tr>

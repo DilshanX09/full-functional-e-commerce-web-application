@@ -43,7 +43,7 @@ const alertToastOptions = {
      draggable: true,
      theme: "dark" as const,
      transition: Zoom,
-     className: "font-inter-light text-[13px] bg-[#w] fixed bottom-[-15px] right-[-10px] p-0 m-0",
+     className: "font-inter-light text-[13px] bg-[#212121] fixed bottom-[-10px] right-[-10px] p-0 m-0",
 };
 
 const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList, categoryList, conditionList }) => {
@@ -134,8 +134,9 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                setFilesError("At least one product image is required");
           } else {
                setFilesError(null);
-               handleSubmit((data) => registerProduct(data))(e);
           }
+
+          handleSubmit((data) => registerProduct(data))(e);
 
      }
 

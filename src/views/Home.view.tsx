@@ -1,7 +1,6 @@
-import { useState } from "react";
+
 import CarouselComponent from "../components/Carousel.component";
 import HeaderComponent from "../components/Header.component";
-import LoadingView from "./Loading.view";
 import SubHeroSectionComponent from "../components/SubHeroSection.component";
 import CategoriesComponent from "../components/Categories.component";
 import SpecialDealsCarouselComponent from "../components/SpecialDealsCarousel.component";
@@ -14,15 +13,6 @@ import NewsLattersComponent from "../components/NewsLatters.component";
 import FooterComponent from "../components/Footer.component";
 
 const HomeView = () => {
-
-     const [isLoading, setIsLoading] = useState<boolean>(true);
-
-     setTimeout(() => {
-          setIsLoading(false);
-          return () => clearTimeout(0);
-     }, 500);
-
-     if (isLoading) return <LoadingView />;
 
      return (
           <div className="overflow-hidden">
