@@ -3,12 +3,12 @@
 import { useState } from 'react';
 import { IoIosStar } from 'react-icons/io';
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-import type { ProductUI } from '../types/Product.type';
+import type { Product } from '../types/Product.type';
 import { BiChevronRight } from 'react-icons/bi';
 import PaymentOptionsImage from '../assets/images/payment-options.svg';
 
 interface ProductDetailModalProps {
-     product: ProductUI & { images?: string[] };
+     product: Product;
      isOpen: boolean;
      onClose: () => void;
 }
@@ -19,11 +19,12 @@ const ProductDetailModalComponent = ({
      onClose,
 }: ProductDetailModalProps) => {
 
+
      const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-     const images = product.images && product.images.length > 1
-          ? product.images
-          : [product.image, product.image, product.image];
+     const images = product.imageUrls && product.imageUrls.length > 1
+          ? product.imageUrls
+          : product.imageUrls;
 
      const handlePrevImage = () => {
           setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -50,31 +51,31 @@ const ProductDetailModalComponent = ({
 
                          <div className="flex flex-col items-center justify-center">
 
-                              <div className="relative w-full bg-[#f8f8f8] rounded-xl p-8 flex items-center justify-center min-h-[400px]">
+                              <div className="relative w-full p-8 flex items-center justify-center min-h-[400px]">
 
                                    <button
                                         onClick={handlePrevImage}
-                                        className="absolute left-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
+                                        className="absolute left-[-17px] z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
                                         aria-label="Previous image"
                                    >
                                         <FiChevronLeft className="text-2xl" />
                                    </button>
 
                                    <img
-                                        src={images[currentImageIndex]}
-                                        alt={`${product.name} slide ${currentImageIndex + 1}`}
+                                        src={'http://localhost:5000/sound-crafters/api/v1/' + images[currentImageIndex]}
+                                        alt={`${product.title} slide ${currentImageIndex + 1}`}
                                         className="max-h-96 max-w-full  object-contain"
                                    />
 
                                    {images.length > 1 && (
-                                        <div className="text-sm absolute bottom-5 bg-white px-4 py-1 rounded-full font-inter-medium border border-[#e4e4e4] text-gray-600">
+                                        <div className="text-sm absolute bottom-2 bg-[#212121] px-4 py-1 rounded-full font-inter-medium text-white">
                                              {currentImageIndex + 1} / {images.length}
                                         </div>
                                    )}
 
                                    <button
                                         onClick={handleNextImage}
-                                        className="absolute right-4 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
+                                        className="absolute right-[-17px] z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
                                         aria-label="Next image"
                                    >
                                         <FiChevronRight className="text-2xl" />
@@ -84,37 +85,37 @@ const ProductDetailModalComponent = ({
 
                          </div>
 
-                         <div className="flex flex-col justify-start">
+                         <div className="flex flex-col justify-start pl-5">
 
                               <div className="flex items-start justify-between gap-4">
                                    <div>
-                                        <h2 className="text-3xl font-inter-bold flex gap-4 items-center text-gray-900">{product.name} <p className='text-[15px] uppercase'>( {product.category} )</p> </h2>
+                                        <h2 className="text-3xl font-inter-bold flex gap-4 items-center text-gray-900">{product.title} <p className='text-[15px] uppercase'>( {product.categoryName} )</p> </h2>
                                    </div>
 
                               </div>
 
-                              <p className="text-md font-inter-regular text-gray-700 leading-relaxed">{product.description}</p>
-
-                              <div className='font-inter-regular flex gap-3 pt-4'>
-                                   <p className='text-[13px] bg-[#f6f6f6] font-inter-medium px-3 py-1 rounded-md'>{product.stock == 'in_stock' ? 'IN STOCK' : 'OUT OF STOCK'}</p>
-                                   <p className='text-[13px] bg-[#f6f6f6] font-inter-medium px-3 py-1 rounded-md uppercase'>{product.condition}</p>
+                              <div className='font-inter-regular flex gap-1 pt-4'>
+                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.brandName}</p>
+                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.categoryName}</p>
+                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md'>{product.stockDTOList?.[0]?.quantity > 0 ? 'IN STOCK' : 'OUT OF STOCK'}</p>
+                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.conditionName}</p>
                               </div>
 
-                              <div>
-                                   <p className='font-inter-regular text-[15px] py-4 text-gray-500'>"Professional 2500W active subwoofer delivers thunderous, deep bass with built-in amplifier. High-power driver produces room-shaking low frequencies. Perfect for home theaters, DJ setups, and audiophile sound systems demanding superior performance."</p>
-                              </div>
+                              <p className="text-md font-inter-regular text-gray-700 leading-relaxed mt-5">{product.description}</p>
 
-                              <div className=" bg-white border max-w-[90px] border-[#e4e4e4] rounded-full px-2 py-1 flex items-center justify-center gap-1">
-                                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 14 14">
-                                        <IoIosStar className="text-[#F4E32C]" />
-                                   </svg>
-                                   <span className="font-inter-regular text-[14px]">{product.rating}</span>
-                                   <div className="w-[2px] h-3 bg-[#828282]" />
-                                   <span className="font-inter-regular text-[14px]">{product.reviews}</span>
+                              <p className='text-gray-800 mt-2 font-inter-regular'>you can click here to visible more information about our product</p>
+
+                              <div className=" bg-white border max-w-[90px] mt-5 border-[#e4e4e4] rounded-full p-1 flex items-center justify-center gap-4">
+                                   <IoIosStar className="text-[#F4E32C]" />
+                                   <div className='flex items-center gap-1'>
+                                        <span className="font-inter-regular text-[14px]">{product.averageRating}.0</span>
+                                        <div className="w-[2px] h-3 mx-1 bg-[#82828257]" />
+                                        <span className="font-inter-regular text-[14px]">{product.totalReviews}</span>
+                                   </div>
                               </div>
 
                               <div className='pt-5 flex gap-11'>
-                                   <h1 className='font-inter-bold text-xl'>LKR 87,000 . 00</h1>
+                                   <h1 className='font-inter-bold text-xl'>LKR {product.stockDTOList?.[0].price.toLocaleString()} . 00</h1>
                                    <button className="inline-flex items-center gap-2 underline hover:gap-3 transition-all duration-300">
                                         <span className="font-inter-regular text-md">View Product</span>
                                         <BiChevronRight className="w-4 h-4" />

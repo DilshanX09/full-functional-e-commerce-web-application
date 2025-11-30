@@ -46,13 +46,17 @@ const MiniProductCardComponent = ({ setIsOpen, panelRef, query, setQuery, onSubm
                               <div className="mt-6 divide-y divide-neutral-100">
                                    {filtered.slice(0, 5).map((p) => (
                                         <div key={p.id} className="py-4 flex items-start gap-4">
-                                             <div className="w-20 h-20 bg-neutral-100 rounded flex items-center justify-center">
-                                                  <div className="text-xs text-neutral-500">image</div>
+                                             <div className="w-25 h-25 rounded flex items-center justify-center">
+                                                  <img src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + p.imageUrls[0]} alt={p.title} className="w-full h-full object-cover" />
                                              </div>
                                              <div className="flex-1">
                                                   <div className="font-inter-medium text-base text-neutral-900">{p.title}</div>
-                                                  <div className="text-sm font-inter-regular text-neutral-500">{p.category}</div>
-                                                  <div className="text-sm font-inter-regular text-neutral-900 mt-2">{p.price}</div>
+                                                  <div className="font-inter-regular text-[13px] mb-1 text-base text-neutral-500 uppercase">{p.description}</div>
+                                                  <div className="flex items-center gap-1">
+                                                       <div className="text-xs bg-[#212121] font-inter-regular text-white inline-flex px-2 py-1 rounded-md uppercase">{p.brandName}</div>
+                                                       <div className="text-xs bg-[#212121] font-inter-regular text-white inline-flex px-2 py-1 rounded-md uppercase">{p.categoryName}</div>
+                                                  </div>
+                                                  <div className="text-sm font-inter-regular text-neutral-900 mt-2">LKR {p.stockDTOList?.[0]?.price.toLocaleString()}</div>
                                              </div>
                                         </div>
                                    ))}

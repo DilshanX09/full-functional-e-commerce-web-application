@@ -78,7 +78,7 @@ export const BrandManagementSchema = z.object({
     .nonempty("Brand name is required"),
   description: z
     .string()
-    .max(50, "Description must be at most 200 characters long")
+    .max(200, "Description must be at most 200 characters long")
     .optional(),
   websiteURL: z.string().optional(),
 });
@@ -110,6 +110,10 @@ export const ProductRegistrationSchema = z.object({
     .max(30, "SKU must be at most 30 characters long")
     .min(6, "SKU must be at least 6 characters long")
     .nonempty("SKU is required"),
+  description: z
+    .string()
+    .nonempty("Product description is required")
+    .max(1000, "Product description must be at most 1000 characters long"),
   warrantyPeriod: z.string().nonempty("Warranty period is required"),
   quantity: z.string().nonempty("Quantity is required"),
   price: z.string().nonempty("Price is required"),
@@ -119,4 +123,18 @@ export const ProductRegistrationSchema = z.object({
   confirm: z.boolean().refine((val) => val === true, {
     message: "Confirm Product Registration",
   }),
+});
+
+export const AdminAuthenticationSchema = z.object({
+  username: z
+    .string()
+    .nonempty("Username is required")
+    .min(5, "Username must be at least 5 characters long")
+    .max(20, "Username must be at most 20 characters long"),
+
+  password: z
+    .string()
+    .nonempty("Password is required")
+    .min(8, "Password must be at least 8 characters long")
+    .max(16, "Password must be at most 16 characters long"),
 });

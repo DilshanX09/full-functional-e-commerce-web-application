@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
 import HeaderComponent from "./admin-panel-models/admin-panel-screen/admin-panel-component/Header.component";
 import SidebarComponent from "./admin-panel-models/admin-panel-screen/admin-panel-component/Sidebar.component"
@@ -8,22 +9,54 @@ import ProductMetaManagement from "./admin-panel-models/admin-panel-screen/Produ
 import ProductsRegistrationScreen from "./admin-panel-models/admin-panel-screen/ProductRegistration.screen";
 import LoadingView from "./Loading.view";
 import type { Brand, Category, Condition } from "../types/MetaInformation.type";
+import { useNavigate } from "react-router-dom";
 
 
 const AdminPanelView = () => {
 
+     const navigate = useNavigate();
+
      const [activeTab, setActiveTab] = React.useState<string>("Dashboard");
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
+
+     const [checkAdminSession, setCheckAdminSession] = React.useState<boolean>(false);
 
      const [brands, setBrands] = React.useState<Brand[]>([]);
      const [categories, setCategories] = React.useState<Category[]>([]);
      const [conditions, setConditions] = React.useState<Condition[]>([]);
+
+
+     React.useEffect(() => {
+          setCheckAdminSession(true);
+          fetch("/api/admin/session", {
+               credentials: "include"
+          })
+               .then(res => res.json())
+               .then(data => {
+                    if (!data.loggedIn) {
+                         navigate("/admins/authenticate");
+                    } else {
+                         setCheckAdminSession(false);
+                         fetchProductMetaInformation();
+                         return;
+                    }
+               })
+               .catch(() => {
+                    navigate("/admins/authenticate");
+               });
+     }, []);
 
      const fetchProductMetaInformation = async () => {
           setIsLoading(true);
           await fetch('/api/products/meta-information')
                .then(response => {
                     if (response.ok) return response.json();
+                    else if (response.status === 401) {
+                         // Handle unauthorized access
+                         navigate('/admins/authenticate');
+                         setIsLoading(false);
+                         return;
+                    }
                     else throw new Error('Network response was not ok.');
                })
                .then(data => {
@@ -45,11 +78,7 @@ const AdminPanelView = () => {
                });
      }
 
-     React.useEffect(() => {
-          fetchProductMetaInformation();
-     }, []);
-
-     const renderContent = () => {
+     function renderContent() {
           switch (activeTab) {
                case "Dashboard":
                     return <DashboardScreen />;
@@ -61,18 +90,18 @@ const AdminPanelView = () => {
                     return <ProductMetaManagement
                          brandList={brands}
                          fetchMetaData={fetchProductMetaInformation}
-                         categoryList={categories}
-                    />;
+                         categoryList={categories} />;
                case "Products Registration":
                     return <ProductsRegistrationScreen
                          brandList={brands}
                          categoryList={categories}
-                         conditionList={conditions}
-                    />;
+                         conditionList={conditions} />;
                default:
                     return <DashboardScreen />;
           }
      }
+
+     if (checkAdminSession) return <LoadingView />;
 
      return (
           <>

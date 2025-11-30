@@ -5,8 +5,9 @@ import { FaArrowRightLong } from 'react-icons/fa6';
 import { HiOutlineBars3BottomRight } from 'react-icons/hi2';
 import { IoClose } from 'react-icons/io5';
 import { useNavigate } from 'react-router-dom';
+import type { Brand, Category } from '../types/MetaInformation.type';
 
-const HeaderNavigationLinksComponent = () => {
+const HeaderNavigationLinksComponent = ({ products }: { products: Product[] }) => {
 
      const navigate = useNavigate();
      const navScrollRef = React.useRef<HTMLDivElement | null>(null);
@@ -22,28 +23,33 @@ const HeaderNavigationLinksComponent = () => {
      const productsButtonRef = React.useRef<HTMLAnchorElement | null>(null);
      const [openMenu, setOpenMenu] = React.useState<string | null>(null);
 
-     const categoriesData = [
-          {
-               name: 'Mixers & Consoles',
-               subs: ['Digital Mixers', 'Analog Mixers', 'Stage Mixers', 'Accessories']
-          },
-          { name: 'Headphones', subs: ['Studio Headphones', 'Wireless', 'In-ear', 'Accessories'] },
-          { name: 'Speakers', subs: ['Studio Monitors', 'PA Speakers', 'Subwoofers'] },
-          { name: 'Microphones', subs: ['Dynamic', 'Condenser', 'USB', 'Wireless'] },
-     ];
+     const [isLoading, setIsLoading] = React.useState<boolean>(false);
+     const [brands, setBrands] = React.useState<Brand[]>([]);
+     const [categories, setCategories] = React.useState<Category[]>([]);
 
-     const sampleProducts: Product[] = [
-          { id: 1, title: 'Yamaha DM7 Digital Mixing Console', category: 'Mixers, Consoles', price: 'Rs. 450,000.00' },
-          { id: 2, title: 'Behringer X32 Compact Mixer', category: 'Mixers, Consoles', price: 'Rs. 220,000.00' },
-          { id: 3, title: 'Shure SM7B Microphone', category: 'Microphones', price: 'Rs. 75,000.00' },
-          { id: 4, title: 'JBL Studio Monitor Speakers', category: 'Speakers', price: 'Rs. 120,000.00' },
-          { id: 5, title: 'Audio-Technica ATH-M50x Headphones', category: 'Headphones', price: 'Rs. 35,000.00' },
-          { id: 6, title: 'Focusrite Scarlett 2i2 Interface', category: 'Audio Interfaces', price: 'Rs. 55,000.00' },
-          { id: 7, title: 'Native Instruments Komplete Audio 6', category: 'Audio Interfaces', price: 'Rs. 65,000.00' },
-          { id: 8, title: 'AKG K371 Studio Headphones', category: 'Headphones', price: 'Rs. 28,000.00' },
-          { id: 9, title: 'Sennheiser e835 Microphone', category: 'Microphones', price: 'Rs. 14,000.00' },
-          { id: 10, title: 'KRK Rokit 5 Studio Monitor', category: 'Speakers', price: 'Rs. 48,000.00' },
-     ];
+     React.useEffect(() => {
+          fetchProductMetaInformation();
+     }, []);
+
+     const fetchProductMetaInformation = async () => {
+          setIsLoading(true);
+          await fetch('/api/products/meta-information')
+               .then(response => {
+                    if (response.ok) return response.json();
+                    else throw new Error('Network response was not ok.');
+               })
+               .then(data => {
+                    if (data.status) {
+                         if (data.brands) setBrands(data.brands);
+                         if (data.categories) setCategories(data.categories);
+                         return;
+                    }
+               })
+               .catch(error => {
+                    console.log(error);
+                    return;
+               }).finally(() => setIsLoading(false));
+     }
 
      const onMouseDownNav = (e: React.MouseEvent) => {
           if (!navScrollRef.current) return;
@@ -135,7 +141,7 @@ const HeaderNavigationLinksComponent = () => {
 
                                              <option className="text-left">SHOP BY CATEGORY</option>
 
-                                             {categoriesData.map((c, index) => (
+                                             {categories.map((c, index) => (
                                                   <option key={index} className="text-left">{c.name}</option>
                                              ))}
 
@@ -163,7 +169,14 @@ const HeaderNavigationLinksComponent = () => {
                                                        <div className='mt-4 md:mt-0 ml-4 md:ml-0'>
                                                             <h4 className="text-lg font-inter-bold mb-6 uppercase">Shop by category</h4>
                                                             <ul className="text-sm text-neutral-700 space-y-2">
-                                                                 {categoriesData.map((c) => (
+
+                                                                 {isLoading && (
+                                                                      Array.from({ length: 6 }).map((_, index) => (
+                                                                           <li key={index} className="h-7 bg-gray-200 animate-pulse rounded-md w-[200px]" />
+                                                                      ))
+                                                                 )}
+
+                                                                 {!isLoading && categories.map((c) => (
                                                                       <li key={c.name}>
                                                                            <a
                                                                                 href="#"
@@ -188,12 +201,18 @@ const HeaderNavigationLinksComponent = () => {
 
                                                        <div className='mt-4 md:mt-0 ml-4 md:ml-0 pb-4'>
                                                             <h4 className="text-sm font-inter-medium mb-3 uppercase">Top Brands</h4>
-                                                            <div className="flex flex-wrap font-inter-regular gap-2 mb-3">
-                                                                 <a href="#" className="px-3 py-2 bg-neutral-100 rounded">Yamaha</a>
-                                                                 <a href="#" className="px-3 py-2 bg-neutral-100 rounded">Behringer</a>
-                                                                 <a href="#" className="px-3 py-2 bg-neutral-100 rounded">Shure</a>
-                                                                 <a href="#" className="px-3 py-2 bg-neutral-100 rounded">JBL</a>
-                                                                 <a href="#" className="px-3 py-2 bg-neutral-100 rounded">Sennheiser</a>
+                                                            <div className="flex flex-wrap font-inter-medium gap-1 mb-3">
+
+                                                                 {isLoading && (
+                                                                      Array.from({ length: 6 }).map((_, index) => (
+                                                                           <div key={index} className="h-8 bg-gray-200 animate-pulse rounded-md w-18" />
+                                                                      ))
+                                                                 )}
+
+                                                                 {!isLoading && brands.map((item, index) => (
+                                                                      <a key={index} href="#" className="px-3 py-2 bg-neutral-100 rounded uppercase">{item.name}</a>
+                                                                 ))}
+
                                                             </div>
                                                        </div>
 
@@ -215,36 +234,40 @@ const HeaderNavigationLinksComponent = () => {
 
                                                   <div className='flex items-center gap-16 overflow-x-auto' onMouseLeave={() => { }}>
 
-                                                       <div className="lg:hidden space-y-3">
-                                                            {sampleProducts.slice(0, 4).reverse().map(p => (
+                                                       <div className="hidden lg:block space-y-3">
+
+                                                            {isLoading && (
+                                                                 Array.from({ length: 4 }).map((_, index) => (
+                                                                      <div className='flex gap-2' key={index}>
+                                                                           <div className="w-40 h-40 bg-gray-200 animate-pulse rounded-md" />
+                                                                           <div>
+                                                                                <div className="h-5 bg-gray-200 animate-pulse rounded-md w-[100px] mt-2" />
+                                                                                <div className="h-6 bg-gray-200 animate-pulse rounded-md w-[200px] mt-1" />
+                                                                                <div className='flex items-center gap-1 mt-2'>
+                                                                                     <div className="h-5 bg-gray-200 animate-pulse rounded-md w-[45px]" />
+                                                                                     <div className="h-5 bg-gray-200 animate-pulse rounded-md w-[45px]" />
+                                                                                </div>
+                                                                                <div className="h-6 bg-gray-200 animate-pulse rounded-md w-[150px] mt-4" />
+                                                                           </div>
+                                                                      </div>
+                                                                 ))
+                                                            )}
+
+                                                            {!isLoading && products.map(p => (
                                                                  <a key={p.id} href="#" className="flex items-center gap-3">
-                                                                      <div className="w-24 rounded-md h-24 bg-neutral-100 flex items-center justify-center text-xs text-neutral-500">img</div>
+                                                                      <img className="w-40 h-40 object-cover p-2" src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + p.imageUrls?.[0]} alt={p.title} />
                                                                       <div className="text-sm">
-                                                                           <div className="text-neutral-900">{p.title}</div>
-                                                                           <div className="text-neutral-500 font-inter-regular">{p.category}</div>
-                                                                           <div className="text-[14px] mt-2 text-neutral-800 font-inter-regular">{p.price}</div>
+                                                                           <div className="text-neutral-900 font-inter-bold text-lg">{p.title}</div>
+                                                                           <div className="text-neutral-600 uppercase text-[14px]">{p.description}</div>
+                                                                           <div className='flex gap-1 items-center'>
+                                                                                <div className="text-[13px] inline-flex px-2 py-1 rounded-md mt-1 font-inter-regular uppercase bg-[#212121] text-white">{p.brandName}</div>
+                                                                                <div className="text-[13px] inline-flex px-2 py-1 rounded-md mt-1 font-inter-regular uppercase bg-[#212121] text-white">{p.categoryName}</div>
+                                                                           </div>
+                                                                           <div className="text-[15px] mt-2 text-neutral-800 font-inter-bold">LKR {p.stockDTOList?.[0]?.price.toLocaleString()} .00</div>
                                                                       </div>
                                                                  </a>
                                                             ))}
                                                        </div>
-
-                                                       {Array.from({ length: 4 }).map((_, index) => {
-                                                            return (
-                                                                 <div className="hidden lg:block space-y-3" key={index}>
-                                                                      {sampleProducts.slice(0, 4).reverse().map(p => (
-                                                                           <a key={p.id} href="#" className="flex items-center gap-3">
-                                                                                <div className="w-24 rounded-md h-24 bg-neutral-100 flex items-center justify-center text-xs text-neutral-500">img</div>
-                                                                                <div className="text-sm">
-                                                                                     <div className="text-neutral-900">{p.title}</div>
-                                                                                     <div className="text-neutral-500 font-inter-regular">{p.category}</div>
-                                                                                     <div className="text-[14px] mt-2 text-neutral-800 font-inter-regular">{p.price}</div>
-                                                                                </div>
-                                                                           </a>
-                                                                      ))}
-                                                                 </div>
-                                                            );
-
-                                                       })}
 
                                                   </div>
 
@@ -262,8 +285,8 @@ const HeaderNavigationLinksComponent = () => {
                                    <span>Weekly Deal</span>
                               </a>
                          </div>
-                    </div>
-               </div>
+                    </div >
+               </div >
           </>
      );
 }

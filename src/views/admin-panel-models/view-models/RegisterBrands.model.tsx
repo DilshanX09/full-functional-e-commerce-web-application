@@ -121,12 +121,11 @@ const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen
 
                                              <div className="mt-4">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Description</label>
-                                                  <input
-                                                       {...register('description')}
-                                                       type="text"
-                                                       className="mt-1 block w-full border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
+                                                  <textarea
+                                                       {...register("description")}
+                                                       className="mt-1 block w-full min-h-[80px] border-b border-gray-200 py-1 text-[14px] font-inter-regular outline-none sm:text-sm"
                                                        placeholder="e.g., High-quality audio equipment"
-                                                  />
+                                                  ></textarea>
                                              </div>
 
                                              {errors.description?.message && <ResponseCardComponent message={errors.description?.message} isError={true} />}

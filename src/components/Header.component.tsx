@@ -12,20 +12,7 @@ import UserInformationDropdownComponent from './html-tag-component/UserInformati
 import { useUser } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 
-const sampleProducts: Product[] = [
-     { id: 1, title: 'Yamaha DM7 Digital Mixing Console', category: 'Mixers, Consoles', price: 'Rs. 450,000.00' },
-     { id: 2, title: 'Behringer X32 Compact Mixer', category: 'Mixers, Consoles', price: 'Rs. 220,000.00' },
-     { id: 3, title: 'Shure SM7B Microphone', category: 'Microphones', price: 'Rs. 75,000.00' },
-     { id: 4, title: 'JBL Studio Monitor Speakers', category: 'Speakers', price: 'Rs. 120,000.00' },
-     { id: 5, title: 'Audio-Technica ATH-M50x Headphones', category: 'Headphones', price: 'Rs. 35,000.00' },
-     { id: 6, title: 'Focusrite Scarlett 2i2 Interface', category: 'Audio Interfaces', price: 'Rs. 55,000.00' },
-     { id: 6, title: 'Focusrite Scarlett 2i2 Interface', category: 'Audio Interfaces', price: 'Rs. 55,000.00' },
-     { id: 6, title: 'Focusrite Scarlett 2i2 Interface', category: 'Audio Interfaces', price: 'Rs. 55,000.00' },
-     { id: 6, title: 'Focusrite Scarlett 2i2 Interface', category: 'Audio Interfaces', price: 'Rs. 55,000.00' },
-     { id: 6, title: 'Focusrite Scarlett 2i2 Interface', category: 'Audio Interfaces', price: 'Rs. 55,000.00' },
-];
-
-const HeaderComponent = () => {
+const HeaderComponent = ({ products }: { products: Product[] }) => {
 
      const { isLoggedIn } = useUser();
      const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -47,8 +34,8 @@ const HeaderComponent = () => {
 
 
      const filtered = query
-          ? sampleProducts.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.category.toLowerCase().includes(query.toLowerCase()))
-          : sampleProducts;
+          ? products.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.categoryName.toLowerCase().includes(query.toLowerCase()))
+          : products;
 
 
      const onSubmit = (e: React.FormEvent) => {
@@ -163,7 +150,7 @@ const HeaderComponent = () => {
                     </div>
                </div>
 
-               <HeaderNavigationLinksComponent />
+               <HeaderNavigationLinksComponent products={products} />
 
                <CartModel cartIsOpen={cartIsOpen} setCartIsOpen={setCartIsOpen} />
 
