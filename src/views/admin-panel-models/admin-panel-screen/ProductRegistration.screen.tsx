@@ -25,6 +25,7 @@ interface PreviewItems {
      categoryName?: string;
      brandName?: string;
      conditionValue?: string;
+     description?: string;
      title?: string;
      model?: string;
      warrantyPeriod?: string;
@@ -278,6 +279,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
                                         <div className="my-3">
                                              {previewItemsList?.title && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.title}</p>}
+                                             {previewItemsList?.description && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.description}</p>}
                                              {previewItemsList?.model && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.model}</p>}
                                              {previewItemsList?.warrantyPeriod && <p className="bg-gray-100 mr-2 text-sm inline-flex px-3.5 py-1 rounded-md">{previewItemsList.warrantyPeriod}</p>}
                                         </div>
@@ -370,9 +372,16 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
                               {errors?.title && <ResponseCardComponent isError={true} message={errors.title.message} />}
 
+
+                              <div className="font-inter-regular text-[13px] my-3">
+                                   <textarea {...register('description')} className="p-3 w-full bg-gray-50 rounded-md outline-none" onChange={(e) => setPreviewItemsList(prev => ({ ...prev, description: e.target.value }))} placeholder="Product short description" ></textarea>
+                              </div>
+
+                              {errors?.description && <ResponseCardComponent isError={true} message={errors.description.message} />}
+
                               <div className="flex flex-col items-start gap-3 font-inter-regular my-4">
                                    <p className="text-sm">
-                                        Open the text editor to add comprehensive product information. Write descriptions, specifications, and details with full formatting capabilities for admins.
+                                        Open the text editor to add comprehensive product information. Write specifications, and details with full formatting capabilities for admins.
                                    </p>
                                    <div className="flex gap-4">
                                         <button

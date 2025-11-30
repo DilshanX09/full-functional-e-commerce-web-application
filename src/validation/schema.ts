@@ -110,6 +110,10 @@ export const ProductRegistrationSchema = z.object({
     .max(30, "SKU must be at most 30 characters long")
     .min(6, "SKU must be at least 6 characters long")
     .nonempty("SKU is required"),
+  description: z
+    .string()
+    .nonempty("Product description is required")
+    .max(1000, "Product description must be at most 1000 characters long"),
   warrantyPeriod: z.string().nonempty("Warranty period is required"),
   quantity: z.string().nonempty("Quantity is required"),
   price: z.string().nonempty("Price is required"),
