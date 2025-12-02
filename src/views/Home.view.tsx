@@ -67,7 +67,7 @@ const HomeView = () => {
                     transition={Zoom}
                />
 
-               <HeaderComponent products={products} />
+               <HeaderComponent />
                <CarouselComponent />
                <SubHeroSectionComponent />
                <CategoriesComponent />

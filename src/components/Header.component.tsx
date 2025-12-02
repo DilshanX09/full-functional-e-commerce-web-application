@@ -11,8 +11,22 @@ import HeaderNavigationLinksComponent from './HeaderNavigationLinks.component';
 import UserInformationDropdownComponent from './html-tag-component/UserInformationDropdown.component';
 import { useUser } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
+import { toast, Zoom } from 'react-toastify';
+import LoadingView from '../views/Loading.view';
 
-const HeaderComponent = ({ products }: { products: Product[] }) => {
+const alertToastOptions = {
+     position: "bottom-right" as const,
+     autoClose: 2000,
+     hideProgressBar: true,
+     closeOnClick: true,
+     pauseOnHover: false,
+     draggable: true,
+     theme: "dark" as const,
+     transition: Zoom,
+     className: "font-inter-regular text-[13px]",
+};
+
+const HeaderComponent = () => {
 
      const { isLoggedIn } = useUser();
      const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -21,6 +35,10 @@ const HeaderComponent = ({ products }: { products: Product[] }) => {
      const [cartIsOpen, setCartIsOpen] = useState<boolean>(false);
 
      const navigate = useNavigate();
+
+     const [productsIsLoading, setProductsIsLoading] = React.useState<boolean>(false);
+     const [products, setProducts] = React.useState<Product[]>([]);
+
 
      useEffect(() => {
           const onKey = (e: KeyboardEvent) => {
@@ -33,6 +51,26 @@ const HeaderComponent = ({ products }: { products: Product[] }) => {
      }, []);
 
 
+     React.useEffect(() => {
+          setProductsIsLoading(true);
+          const loadProducts = async () => {
+               await fetch('/api/products/get-all-products')
+                    .then(response => {
+                         if (response.ok) return response.json();
+                         throw new Error('Failed to fetch products');
+                    })
+                    .then(data => {
+                         if (data.status) setProducts(data.products);
+                         return;
+                    })
+                    .catch(() => toast.error('Failed to load products', alertToastOptions))
+                    .finally(() => setProductsIsLoading(false));
+          }
+
+          loadProducts();
+     }, []);
+
+
      const filtered = query
           ? products.filter(p => p.title.toLowerCase().includes(query.toLowerCase()) || p.categoryName.toLowerCase().includes(query.toLowerCase()))
           : products;
@@ -42,6 +80,8 @@ const HeaderComponent = ({ products }: { products: Product[] }) => {
           e.preventDefault();
           setIsOpen(true);
      };
+
+     if (productsIsLoading) return <LoadingView />
 
      const SearchInputComponent = () => {
           return (

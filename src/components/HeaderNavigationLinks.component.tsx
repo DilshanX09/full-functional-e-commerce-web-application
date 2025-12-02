@@ -80,7 +80,6 @@ const HeaderNavigationLinksComponent = ({ products }: { products: Product[] }) =
           isDown.current = false;
           setDragging(false);
           if (navScrollRef.current) navScrollRef.current.classList.remove('cursor-grabbing');
-          // leave isDraggingRef true for a tick to allow click suppression, then reset
           setTimeout(() => { isDraggingRef.current = false; }, 0);
      };
 
