@@ -199,3 +199,12 @@ summary {
   padding: 3px 4px;
   border-radius: 4px;
 }
+
+.__html_content ul li p {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.__html_content p {
+  font-size: 15px;
+}

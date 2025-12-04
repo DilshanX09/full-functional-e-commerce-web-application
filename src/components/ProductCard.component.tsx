@@ -3,21 +3,23 @@ import { IoIosStar } from "react-icons/io";
 import { FiShoppingCart, FiHeart, FiEye, FiShare2 } from "react-icons/fi";
 import type { Product } from "../types/Product.type";
 import ProductDetailModalComponent from "./ProductDetailModal.component";
+import { useNavigate } from "react-router-dom";
 
 const ProductCardComponent = ({ product }: { product: Product }) => {
 
+    const navigate = useNavigate();
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
-    const imageUrl = product.imageUrls[0] || '';
-    console.log('http://localhost:5000/sound-crafters/api/v1/' + imageUrl)
+    const goToPreview = () => navigate(`/product/${product.id}/${product.categoryName}/${product.title.replace(/\s+/g, '-')}`);
 
     return (
         <>
             <div className="group relative bg-white rounded-lg overflow-hidden">
 
-                <div className="rounded-[7px] p-3 relative aspect-square mb-2">
+                <div className="rounded-[7px] p-3 cursor-pointer relative aspect-square mb-2" onClick={goToPreview}>
+
                     <img
-                        src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + imageUrl}
+                        src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + product.imageUrls[0]}
                         alt={product.title}
                         className="w-full h-full p-5 object-contain"
                     />
@@ -28,9 +30,10 @@ const ProductCardComponent = ({ product }: { product: Product }) => {
                         <div className="w-px h-2 bg-[#727272]" />
                         <span className="font-inter-regular text-[12px] text-[#727272]">{product.totalReviews}</span>
                     </div>
+
                 </div>
 
-                <div className="pb-2">
+                <div className="pb-2 cursor-pointer" onClick={goToPreview}>
                     <div className="flex gap-1 my-2">
                         <p className="bg-[#212121] text-white inline-flex px-2 py-0.5 rounded text-[12px] uppercase">{product.brandName}</p>
                         <p className="bg-[#212121] text-white inline-flex px-2 py-0.5 rounded text-[12px] uppercase">{product.categoryName}</p>

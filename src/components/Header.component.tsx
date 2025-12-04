@@ -12,7 +12,6 @@ import UserInformationDropdownComponent from './html-tag-component/UserInformati
 import { useUser } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 import { toast, Zoom } from 'react-toastify';
-import LoadingView from '../views/Loading.view';
 
 const alertToastOptions = {
      position: "bottom-right" as const,
@@ -36,7 +35,6 @@ const HeaderComponent = () => {
 
      const navigate = useNavigate();
 
-     const [productsIsLoading, setProductsIsLoading] = React.useState<boolean>(false);
      const [products, setProducts] = React.useState<Product[]>([]);
 
 
@@ -52,7 +50,7 @@ const HeaderComponent = () => {
 
 
      React.useEffect(() => {
-          setProductsIsLoading(true);
+
           const loadProducts = async () => {
                await fetch('/api/products/get-all-products')
                     .then(response => {
@@ -63,8 +61,7 @@ const HeaderComponent = () => {
                          if (data.status) setProducts(data.products);
                          return;
                     })
-                    .catch(() => toast.error('Failed to load products', alertToastOptions))
-                    .finally(() => setProductsIsLoading(false));
+                    .catch(() => toast.error('Failed to load products', alertToastOptions));
           }
 
           loadProducts();
@@ -80,8 +77,6 @@ const HeaderComponent = () => {
           e.preventDefault();
           setIsOpen(true);
      };
-
-     if (productsIsLoading) return <LoadingView />
 
      const SearchInputComponent = () => {
           return (

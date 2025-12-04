@@ -219,18 +219,16 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
      type SelectedProductImageComponentProps = {
           url: string,
-          isPreview?: boolean,
+          isRemoveEnable?: boolean,
           onClose: () => void
      }
 
-     const SelectedProductImageComponent = ({ url, onClose, isPreview }: SelectedProductImageComponentProps) => {
+     const SelectedProductImageComponent = ({ url, onClose, isRemoveEnable }: SelectedProductImageComponentProps) => {
           return (
-               <>
-                    <div className="w-[200px] h-[200px] border border-[#e4e4e4] rounded-lg relative">
-                         {!isPreview && <IoCloseSharp className="text-3xl absolute top-[-10px] right-[-10px] bg-[#212121] p-2 rounded-full text-white cursor-pointer" onClick={onClose} />}
-                         <img src={url} className="object-contain w-full h-full p-4" />
-                    </div>
-               </>
+               <div className="w-[200px] h-[200px] border border-[#e4e4e4] rounded-lg relative">
+                    {!isRemoveEnable && <IoCloseSharp className="text-3xl absolute top-[-10px] right-[-10px] bg-[#212121] p-2 rounded-full text-white cursor-pointer" onClick={onClose} />}
+                    <img src={url} className="object-contain w-full h-full p-4" />
+               </div>
           );
      }
 
@@ -267,7 +265,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                                              {selectedFiles.map((file, index) => (
                                                   <SelectedProductImageComponent key={index} url={URL.createObjectURL(file)} onClose={() => {
                                                        setSelectedFiles(prev => prev.filter((_, i) => i !== index));
-                                                  }} isPreview={true} />
+                                                  }} isRemoveEnable={true} />
                                              ))}
                                         </div>
                                    </div>
@@ -430,9 +428,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                                                   {...register('confirm')}
                                                   onClick={() => field.onChange(!field.value)}
                                              >
-                                                  <div
-                                                       className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${field.value ? 'translate-x-4' : ''}`}
-                                                  />
+                                                  <div className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${field.value ? 'translate-x-4' : ''}`} />
                                              </div>
                                              <span className="mr-3 text-black font-inter-regular text-sm">I confirm that the added information has been reviewed and verified before registering</span>
                                         </div>
@@ -456,8 +452,6 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                          <IoCloseSharp onClick={() => setIsEditorOpen(false)} className="text-2xl absolute top-3 right-5 z-100 cursor-pointer" />
                     </div>
                }
-
-
 
           </div >
      )

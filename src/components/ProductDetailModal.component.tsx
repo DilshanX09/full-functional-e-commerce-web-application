@@ -5,7 +5,7 @@ import { IoIosStar } from 'react-icons/io';
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import type { Product } from '../types/Product.type';
 import { BiChevronRight } from 'react-icons/bi';
-import PaymentOptionsImage from '../assets/images/payment-options.svg';
+import PaymentOptionsComponent from './PaymentOptions.component';
 
 interface ProductDetailModalProps {
      product: Product;
@@ -70,7 +70,7 @@ const ProductDetailModalComponent = ({
                                    />
 
                                    {images.length > 1 && (
-                                        <div className="text-sm absolute bottom-2 bg-[#212121] px-4 py-1 rounded-full font-inter-medium text-white">
+                                        <div className="text-sm absolute bottom-0 bg-[#212121] px-4 py-1 rounded-full font-inter-medium text-white">
                                              {currentImageIndex + 1} / {images.length}
                                         </div>
                                    )}
@@ -87,7 +87,7 @@ const ProductDetailModalComponent = ({
 
                          </div>
 
-                         <div className="flex flex-col justify-start pl-5">
+                         <div className="flex flex-col justify-start pl-5 mt-7">
 
                               <div className="flex items-start justify-between gap-4">
                                    <div>
@@ -122,8 +122,18 @@ const ProductDetailModalComponent = ({
                                    </button>
                               </div>
 
+                              <div className='flex items-center gap-2 mt-5'>
+                                   <button className="w-full cursor-pointer bg-[#212121] text-white font-inter-medium py-3 rounded-md transition-colors">
+                                        Add to Cart
+                                   </button>
+                                   <button className="w-full border-2 cursor-pointer hover:text-white border-[#212121] hover:border-transparent hover:bg-[#212121] font-inter-medium py-2.5 rounded-md transition-colors">
+                                        Buy Now
+                                   </button>
+                              </div>
+
                               <div className='mt-7 mx-0'>
-                                   <img src={PaymentOptionsImage} className='h-7' />
+                                   <p className='text-sm underline'>Secure payment options available</p>
+                                   <PaymentOptionsComponent className='mt-3' />
                               </div>
 
                          </div>
