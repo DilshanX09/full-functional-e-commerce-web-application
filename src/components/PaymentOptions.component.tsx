@@ -7,9 +7,9 @@ import Stripe from '../assets/payment-methods/Stripe.jpg';
 import Visa from '../assets/payment-methods/Visa.jpg';
 
 
-const PaymentOptionsComponent = () => {
+const PaymentOptionsComponent = ({ className = "" }: { className?: string }) => {
      return (
-          <div className="flex flex-wrap gap-3 justify-start items-center mt-5">
+          <div className={`flex flex-wrap gap-3 justify-start items-center mt-2 ${className}`}>
                <img src={Visa} alt="Visa" className="h-8 object-contain" />
                <img src={Mastercard} alt="Mastercard" className="h-8 object-contain" />
                <img src={PayPal} alt="PayPal" className="h-8 object-contain" />

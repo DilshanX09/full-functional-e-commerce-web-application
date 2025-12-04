@@ -3,8 +3,19 @@ export type Review = {
      rating: number;
      comment: string;
      customerName: string;
-     productId: number;
+     productId?: number;
+     verifiedPurchase?: boolean;
      createdAt: string;
+}
+
+export type ReviewSummary = {
+     stars5: number;
+     stars4: number;
+     stars3: number;
+     stars2: number;
+     stars1: number;
+     totalReviews: number;
+     averageRating: number;
 }
 
 export type Stock = {
@@ -19,14 +30,16 @@ export type Product = {
      title: string;
      model: string;
      sku: string;
-     specification: string;
+     specifications: string;
      description: string;
      warrantyPeriod: string;
      categoryName: string;
      brandName: string;
      conditionName: string;
      totalReviews: number;
-     averageRating: number;
+     averageRating?: number;
+     price?: number;
+     quantity?: number;
      imageUrls: string[];
      reviewDTOList: Review[];
      stockDTOList: Stock[];

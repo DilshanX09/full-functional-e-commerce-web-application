@@ -23,7 +23,7 @@ const App = () => {
           <Route path="/admins/authenticate" element={<AdminAuthenticationView />} />
           <Route path="/admins/verification" element={<VerificationScreen />} />
 
-          <Route path="/product" element={<ProductView />} />
+          <Route path="/product/:id/:category/:title" element={<ProductView />} />
         </Routes>
       </UserProvider>
     </BrowserRouter>
