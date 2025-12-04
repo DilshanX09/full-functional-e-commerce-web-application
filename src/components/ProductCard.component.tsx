@@ -15,18 +15,18 @@ const ProductCardComponent = ({ product }: { product: Product }) => {
         <>
             <div className="group relative bg-white rounded-lg overflow-hidden">
 
-                <div className="rounded-[7px] p-2 relative aspect-square mb-2">
+                <div className="rounded-[7px] p-3 relative aspect-square mb-2">
                     <img
                         src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + imageUrl}
                         alt={product.title}
                         className="w-full h-full p-5 object-contain"
                     />
 
-                    <div className="absolute bottom-2 left-0 bg-[#212121] rounded-full px-2.5 py-1 flex items-center gap-1">
+                    <div className="absolute bottom-2 left-0 bg-gray-50 rounded-full px-2.5 py-1 flex items-center gap-1">
                         <IoIosStar className="text-[#F4E32C] mb-0.5" />
-                        <span className="font-inter-regular text-[12px] text-[#b9b8b8]">{product.averageRating}</span>
-                        <div className="w-px h-2 bg-[#b9b8b8]" />
-                        <span className="font-inter-regular text-[12px] text-[#b9b8b8]">{product.totalReviews}</span>
+                        <span className="font-inter-regular text-[12px] text-[#727272]">{product.averageRating}</span>
+                        <div className="w-px h-2 bg-[#727272]" />
+                        <span className="font-inter-regular text-[12px] text-[#727272]">{product.totalReviews}</span>
                     </div>
                 </div>
 

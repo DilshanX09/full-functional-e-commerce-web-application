@@ -36,6 +36,8 @@ const ProductDetailModalComponent = ({
 
      if (!isOpen) return null;
 
+     console.log(product)
+
      return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-[5px] p-4">
                <div className="relative w-full max-w-5xl rounded-2xl bg-white shadow-2xl">
@@ -101,9 +103,7 @@ const ProductDetailModalComponent = ({
                                    <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.conditionName}</p>
                               </div>
 
-                              <p className="text-md font-inter-regular text-gray-700 leading-relaxed mt-5">{product.description}</p>
-
-                              <p className='text-gray-800 mt-2 font-inter-regular'>you can click here to visible more information about our product</p>
+                              <p className="text-md font-inter-regular text-gray-700 leading-relaxed mt-5 uppercase">{product.description}</p>
 
                               <div className=" bg-white border max-w-[90px] mt-5 border-[#e4e4e4] rounded-full p-1 flex items-center justify-center gap-4">
                                    <IoIosStar className="text-[#F4E32C]" />

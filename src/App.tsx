@@ -8,6 +8,7 @@ import ProfileView from './views/Profile.view';
 import AdminPanelView from './views/Admin.view';
 import AdminAuthenticationView from './views/AdminAuthentication.view';
 import VerificationScreen from './views/admin-panel-models/admin-panel-auth-models/Verification.screen';
+import ProductView from './views/Product.view';
 
 const App = () => {
   return (
@@ -21,6 +22,8 @@ const App = () => {
           <Route path="/admin-panel" element={<AdminPanelView />} />
           <Route path="/admins/authenticate" element={<AdminAuthenticationView />} />
           <Route path="/admins/verification" element={<VerificationScreen />} />
+
+          <Route path="/product" element={<ProductView />} />
         </Routes>
       </UserProvider>
     </BrowserRouter>
