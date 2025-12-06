@@ -80,3 +80,35 @@ body,
     padding: 1rem 1.5rem 30vh;
   }
 }
+
+/* Fix for space preservation - CRITICAL */
+.tiptap.ProseMirror.simple-editor {
+  white-space: pre-wrap !important;
+}
+
+.tiptap.ProseMirror.simple-editor p,
+.tiptap.ProseMirror.simple-editor h1,
+.tiptap.ProseMirror.simple-editor h2,
+.tiptap.ProseMirror.simple-editor h3,
+.tiptap.ProseMirror.simple-editor h4,
+.tiptap.ProseMirror.simple-editor h5,
+.tiptap.ProseMirror.simple-editor h6,
+.tiptap.ProseMirror.simple-editor li,
+.tiptap.ProseMirror.simple-editor blockquote,
+.tiptap.ProseMirror.simple-editor div {
+  white-space: pre-wrap !important;
+}
+
+/* Editor paragraph styling */
+.editor-paragraph {
+  white-space: pre-wrap !important;
+}
+
+/* Fix for code elements */
+.tiptap.ProseMirror.simple-editor code {
+  white-space: pre-wrap !important;
+}
+
+.tiptap.ProseMirror.simple-editor pre code {
+  white-space: pre !important;
+}

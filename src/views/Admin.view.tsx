@@ -46,13 +46,14 @@ const AdminPanelView = () => {
                });
      }, []);
 
+
+
      const fetchProductMetaInformation = async () => {
           setIsLoading(true);
           await fetch('/api/products/meta-information')
                .then(response => {
                     if (response.ok) return response.json();
                     else if (response.status === 401) {
-                         // Handle unauthorized access
                          navigate('/admins/authenticate');
                          setIsLoading(false);
                          return;
