@@ -9,6 +9,7 @@ import AdminPanelView from './views/Admin.view';
 import AdminAuthenticationView from './views/AdminAuthentication.view';
 import VerificationScreen from './views/admin-panel-models/admin-panel-auth-models/Verification.screen';
 import ProductView from './views/Product.view';
+import ChangePasswordView from './views/ChangePassword.view';
 
 const App = () => {
   return (
@@ -19,11 +20,14 @@ const App = () => {
           <Route path="/users/authenticate" element={<AuthenticationView />} />
           <Route path="/users/account-verification" element={<AccountVerificationView />} />
           <Route path="/users/profile" element={<ProfileView />} />
+          <Route path="/users/change-password" element={<ChangePasswordView />} />
+          
           <Route path="/admin-panel" element={<AdminPanelView />} />
           <Route path="/admins/authenticate" element={<AdminAuthenticationView />} />
           <Route path="/admins/verification" element={<VerificationScreen />} />
 
           <Route path="/product/:id/:category/:title" element={<ProductView />} />
+
         </Routes>
       </UserProvider>
     </BrowserRouter>

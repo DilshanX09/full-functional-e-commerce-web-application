@@ -51,22 +51,22 @@ const ProductDetailModalComponent = ({
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
 
-                         <div className="flex flex-col items-center justify-center">
+                         <div className="flex flex-col p-3 items-center justify-center">
 
-                              <div className="relative w-full p-8 flex items-center justify-center min-h-[400px]">
+                              <div className="relative w-full flex p-2 items-center justify-center min-h-[400px]">
 
                                    <button
                                         onClick={handlePrevImage}
-                                        className="absolute left-[-17px] z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
+                                        className="absolute left-[-17px] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
                                         aria-label="Previous image"
                                    >
-                                        <FiChevronLeft className="text-2xl" />
+                                        <FiChevronLeft className="text-xl" />
                                    </button>
 
                                    <img
                                         src={'http://localhost:5000/sound-crafters/api/v1/' + images[currentImageIndex]}
                                         alt={`${product.title} slide ${currentImageIndex + 1}`}
-                                        className="max-h-96 max-w-full  object-contain"
+                                        className="max-h-full max-w-full object-cover"
                                    />
 
                                    {images.length > 1 && (
@@ -77,10 +77,10 @@ const ProductDetailModalComponent = ({
 
                                    <button
                                         onClick={handleNextImage}
-                                        className="absolute right-[-17px] z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
+                                        className="absolute right-[-17px] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition-all hover:bg-gray-800 hover:scale-110"
                                         aria-label="Next image"
                                    >
-                                        <FiChevronRight className="text-2xl" />
+                                        <FiChevronRight className="text-xl" />
                                    </button>
                               </div>
 
@@ -97,25 +97,25 @@ const ProductDetailModalComponent = ({
                               </div>
 
                               <div className='font-inter-regular flex gap-1 pt-4'>
-                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.brandName}</p>
-                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.categoryName}</p>
-                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md'>{product.stockDTOList?.[0]?.quantity > 0 ? 'IN STOCK' : 'OUT OF STOCK'}</p>
-                                   <p className='text-[13px] bg-[#212121] text-white font-inter-regular px-3 py-1 rounded-md uppercase'>{product.conditionName}</p>
+                                   <p className='text-[12px] bg-gray-100 font-inter-regular px-3 py-1 rounded-md uppercase'>{product.brandName}</p>
+                                   <p className='text-[12px] bg-gray-100 font-inter-regular px-3 py-1 rounded-md uppercase'>{product.categoryName}</p>
+                                   <p className='text-[12px] bg-gray-100 font-inter-regular px-3 py-1 rounded-md'>{product.quantity > 0 ? 'IN STOCK' : 'OUT OF STOCK'}</p>
+                                   <p className='text-[12px] bg-gray-100 font-inter-regular px-3 py-1 rounded-md uppercase'>{product.conditionName}</p>
                               </div>
 
                               <p className="text-md font-inter-regular text-gray-700 leading-relaxed mt-5 uppercase">{product.description}</p>
 
-                              <div className=" bg-white border max-w-[90px] mt-5 border-[#e4e4e4] rounded-full p-1 flex items-center justify-center gap-4">
+                              <div className="border border-[#e4e4e4] px-2 py-1 rounded-full max-w-[90px] mt-5 flex items-center justify-center gap-2">
                                    <IoIosStar className="text-[#F4E32C]" />
                                    <div className='flex items-center gap-1'>
-                                        <span className="font-inter-regular text-[14px]">{product.averageRating}.0</span>
+                                        <span className="font-inter-regular text-[14px]">{product.averageRating}</span>
                                         <div className="w-[2px] h-3 mx-1 bg-[#82828257]" />
                                         <span className="font-inter-regular text-[14px]">{product.totalReviews}</span>
                                    </div>
                               </div>
 
                               <div className='pt-5 flex gap-11'>
-                                   <h1 className='font-inter-bold text-xl'>LKR {product.stockDTOList?.[0].price.toLocaleString()} . 00</h1>
+                                   <h1 className='font-inter-bold text-xl'>LKR {product.price?.toLocaleString()} . 00</h1>
                                    <button className="inline-flex items-center gap-2 underline hover:gap-3 transition-all duration-300">
                                         <span className="font-inter-regular text-md">View Product</span>
                                         <BiChevronRight className="w-4 h-4" />

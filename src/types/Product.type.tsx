@@ -39,7 +39,7 @@ export type Product = {
      totalReviews: number;
      averageRating?: number;
      price?: number;
-     quantity?: number;
+     quantity: number;
      imageUrls: string[];
      imageUrl?: string;
      reviewDTOList: Review[];

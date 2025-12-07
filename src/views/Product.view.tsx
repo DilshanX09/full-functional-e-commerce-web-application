@@ -45,8 +45,8 @@ const ProductView = () => {
           setIsLoading(true);
           setReviewsIsLoading(true);
           fetchProductInformation();
-          fetchRelatedProducts();
           fetchProductReviews();
+          fetchRelatedProducts();
           return;
      }, []);
 
