@@ -3,15 +3,12 @@ import { IoIosStar } from "react-icons/io";
 import { FiShoppingCart, FiHeart, FiEye, FiShare2 } from "react-icons/fi";
 import type { Product } from "../types/Product.type";
 import ProductDetailModalComponent from "./ProductDetailModal.component";
-import { useNavigate } from "react-router-dom";
 
 const ProductCardComponent = ({ product }: { product: Product }) => {
 
-    const navigate = useNavigate();
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
-    const goToPreview = () => navigate(`/product/${product.id}/${product.categoryName}/${product.title.replace(/\s+/g, '-')}`);
-
+    const goToPreview = () => window.location.href = `/product/${product.id}/${product.categoryName.replace(/\s+/g, '-')}/${product.title.replace(/\s+/g, '-')}`;
     return (
         <>
             <div className="group relative bg-white rounded-lg overflow-hidden">
@@ -19,9 +16,9 @@ const ProductCardComponent = ({ product }: { product: Product }) => {
                 <div className="rounded-[7px] p-3 cursor-pointer relative aspect-square mb-2" onClick={goToPreview}>
 
                     <img
-                        src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + product.imageUrls[0]}
+                        src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + product.imageUrl}
                         alt={product.title}
-                        className="w-full h-full p-5 object-contain"
+                        className="w-full h-full p-2 object-contain"
                     />
 
                     <div className="absolute bottom-2 left-0 bg-gray-50 rounded-full px-2.5 py-1 flex items-center gap-1">
@@ -40,7 +37,7 @@ const ProductCardComponent = ({ product }: { product: Product }) => {
                     </div>
                     <h3 className="font-inter-medium text-[17px] text-black mt-1">{product.title}</h3>
                     <p className="font-inter-regular text-[13px] text-[#8e8e8e] mb-2 uppercase">{product.description}</p>
-                    <p className="font-inter-medium text-[14px] text-black">Rs. {product.stockDTOList?.[0]?.price.toLocaleString()} .00</p>
+                    <p className="font-inter-medium text-[14px] text-black">Rs. {product?.price?.toLocaleString()} .00</p>
                 </div>
 
                 <div className="pointer-events-none absolute top-4 right-4 flex flex-col gap-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">

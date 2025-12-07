@@ -252,8 +252,8 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                />
 
                {showProductPreview &&
-                    <div className="absolute top-0 left-0 right-0 bottom-0 z-100 bg-white">
-                         <IoCloseSharp onClick={() => setShowProductPreview(false)} className="text-2xl absolute top-3 right-5 z-100 cursor-pointer" />
+                    <div className="fixed overflow-auto top-0 left-0 right-0 bottom-0 z-200 bg-white">
+                         <IoCloseSharp onClick={() => setShowProductPreview(false)} className="text-2xl fixed top-3 right-5 z-100 cursor-pointer" />
 
                          <div className="p-6">
                               <p className="font-inter-regular uppercase text-sm my-4">Product preview</p>
@@ -450,6 +450,11 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                     <div className="w-[100%] h-[100%] bg-white fixed top-0 z-100 left-0 right-0">
                          <SimpleEditor onContentChange={handleContentChange} initialContent={editorContent} />
                          <IoCloseSharp onClick={() => setIsEditorOpen(false)} className="text-2xl absolute top-3 right-5 z-100 cursor-pointer" />
+                         <button
+                              onClick={() => setShowProductPreview(true)}
+                              className="bg-[#212121] text-white text-xs px-3 mt-2 py-2 absolute left-90 top-20 z-50 rounded-full">
+                              Open Preview
+                         </button>
                     </div>
                }
 

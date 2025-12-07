@@ -3,20 +3,17 @@
 
 import { useEffect, useRef, useState } from "react"
 import { EditorContent, EditorContext, useEditor, Editor } from "@tiptap/react"
-import { Extension } from '@tiptap/core'
 
 // --- Tiptap Core Extensions ---
 import { StarterKit } from "@tiptap/starter-kit"
 import { Image } from "@tiptap/extension-image"
 import { TaskItem, TaskList } from "@tiptap/extension-list"
 import { TextAlign } from "@tiptap/extension-text-align"
-import { Typography } from "@tiptap/extension-typography"
 import { Highlight } from "@tiptap/extension-highlight"
 import { Subscript } from "@tiptap/extension-subscript"
 import { Superscript } from "@tiptap/extension-superscript"
 import { Selection } from "@tiptap/extensions"
 import { HardBreak } from "@tiptap/extension-hard-break"
-import { LineHeight } from "@tiptap/extension-text-style"
 
 // --- UI Primitives ---
 import { Button } from "../../tiptap-ui-primitive/button"
@@ -241,14 +238,58 @@ export function SimpleEditor({
         autocapitalize: "off",
         "aria-label": "Main content area, start typing to enter text.",
         class: "simple-editor",
+        spellcheck: "false",
+      },
+      handleKeyDown: (view, event) => {
+        // Handle Shift+Enter for hard breaks (only inserts <br> tag)
+        if (event.key === 'Enter' && event.shiftKey) {
+          const { state, dispatch } = view;
+          const { schema, tr } = state;
+
+          // Insert a hard break node
+          const hardBreak = schema.nodes.hardBreak.create();
+          dispatch(tr.replaceSelectionWith(hardBreak).scrollIntoView());
+
+          return true; // Prevent default behavior
+        }
+
+        return false; // Let other keys work normally
+      },
+      // Ensure transformPastedText doesn't strip spaces
+      transformPastedText: (text) => {
+        return text; // Return text as-is without modifications
       },
     },
     extensions: [
       StarterKit.configure({
         horizontalRule: false,
-        link: {
-          openOnClick: false,
-          enableClickSelection: true,
+        hardBreak: false, // Disable default hardBreak to use custom one
+        paragraph: {
+          HTMLAttributes: {
+            class: 'editor-paragraph',
+          },
+        },
+        // Disable dropcursor to prevent issues
+        dropcursor: {
+          width: 2,
+          class: 'ProseMirror-dropcursor',
+        },
+      }),
+      // Configure HardBreak to only insert <br> tags
+      HardBreak.extend({
+        addKeyboardShortcuts() {
+          return {
+            'Shift-Enter': () => this.editor.commands.setHardBreak(),
+          }
+        },
+        // Ensure proper parsing and rendering
+        parseHTML() {
+          return [
+            { tag: 'br' },
+          ]
+        },
+        renderHTML() {
+          return ['br']
         },
       }),
       HorizontalRule,
@@ -257,7 +298,6 @@ export function SimpleEditor({
       TaskItem.configure({ nested: true }),
       Highlight.configure({ multicolor: true }),
       Image,
-      Typography,
       Superscript,
       Subscript,
       Selection,

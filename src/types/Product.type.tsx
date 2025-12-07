@@ -41,6 +41,7 @@ export type Product = {
      price?: number;
      quantity?: number;
      imageUrls: string[];
+     imageUrl?: string;
      reviewDTOList: Review[];
      stockDTOList: Stock[];
 

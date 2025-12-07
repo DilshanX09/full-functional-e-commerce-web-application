@@ -12,6 +12,7 @@ import { useParams } from 'react-router-dom';
 import type { Product, Review, ReviewSummary } from '../types/Product.type';
 import { toast, Zoom } from 'react-toastify';
 import ToastComponent from '../components/Toast.component';
+import ProductListComponent from '../components/ProductsList.component';
 
 const alertToastOptions = {
      position: "bottom-right" as const,
@@ -29,11 +30,13 @@ const ProductView = () => {
 
      const [selectedImage, setSelectedImage] = useState(0);
      const [activeTab, setActiveTab] = useState('specifications');
+     const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
 
      const { category, title, id } = useParams();
 
      const [isLoading, setIsLoading] = useState<boolean>(false);
      const [reviewsIsLoading, setReviewsIsLoading] = useState<boolean>(false);
+     const [relatedProductsIsLoading, setRelatedProductsIsLoading] = useState<boolean>(false);
      const [product, setProduct] = useState<Product>();
      const [reviewList, setReviewList] = useState<Review[]>([]);
      const [reviewSummary, setReviewSummary] = useState<ReviewSummary>({} as ReviewSummary);
@@ -42,6 +45,7 @@ const ProductView = () => {
           setIsLoading(true);
           setReviewsIsLoading(true);
           fetchProductInformation();
+          fetchRelatedProducts();
           fetchProductReviews();
           return;
      }, []);
@@ -79,6 +83,23 @@ const ProductView = () => {
                })
                .catch(() => toast.error('Failed to fetch product reviews', alertToastOptions))
                .finally(() => setReviewsIsLoading(false));
+     }
+
+     const fetchRelatedProducts = async (): Promise<void> => {
+          setRelatedProductsIsLoading(true);
+          console.log('[LOG]: fetching related products: ' + id);
+          await fetch(`/api/products/related-products/${id}`)
+               .then(response => {
+                    if (response.ok) return response.json();
+                    throw new Error('Failed to fetch related products');
+               })
+               .then(data => {
+                    if(data.status) setRelatedProducts(data.products);
+                    else toast.error(data.message, alertToastOptions);
+                    return;
+               })
+               .catch(() => toast.error('Failed to fetch related products', alertToastOptions))
+               .finally(() => setRelatedProductsIsLoading(false));
      }
 
      const ReviewRangeComponent = ({ starsCount, percentage }: { starsCount: number; percentage: number }) => {
@@ -128,7 +149,7 @@ const ProductView = () => {
                          )}
 
                          {!isLoading && (
-                              <BreadcrumbsComponent list={[{ label: 'Home', href: '/' }, { label: 'Product' }, { label: category || '' }, { label: title?.replaceAll('-', ' ') || '' }]} />
+                              <BreadcrumbsComponent list={[{ label: 'Home', href: '/' }, { label: 'Product' }, { label: category?.replaceAll('-', ' ') || '' }, { label: title?.replaceAll('-', ' ') || '' }]} />
                          )}
 
                     </div>
@@ -171,11 +192,11 @@ const ProductView = () => {
                                                        <Heart className="w-5 h-5" />
                                                   </button>
                                              </div>
-                                             <div className="relative rounded-2xl overflow-hidden h-full">
+                                             <div className="relative rounded-2xl overflow-hidden h-full transition-all flex justify-center items-center">
                                                   <img
                                                        src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + product?.imageUrls[selectedImage]}
                                                        alt={product?.title}
-                                                       className="w-[800px] h-[700px] object-contain p-30"
+                                                       className="w-[800px] h-[700px] object-contain px-10"
                                                   />
                                                   <button
                                                        onClick={prevImage}
@@ -302,6 +323,7 @@ const ProductView = () => {
                          </div>
 
                          <div className="mt-16">
+
                               <div className="border-b border-gray-200">
                                    <div className="flex gap-8 text-[15px]">
                                         <button
@@ -478,6 +500,9 @@ const ProductView = () => {
                               </div>
                          </div>
                     </div>
+
+                    <ProductListComponent title="You may also like" isLoading={relatedProductsIsLoading} products={relatedProducts} />
+
                </div >
 
                <FooterComponent />
