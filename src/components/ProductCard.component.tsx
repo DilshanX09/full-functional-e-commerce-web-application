@@ -9,9 +9,10 @@ const ProductCardComponent = ({ product }: { product: Product }) => {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
     const goToPreview = () => window.location.href = `/product/${product.id}/${product.categoryName.replace(/\s+/g, '-')}/${product.title.replace(/\s+/g, '-')}`;
+    
     return (
         <>
-            <div className="group relative bg-white rounded-lg overflow-hidden">
+            <div className="group relative px-2 bg-white rounded-lg overflow-hidden hover:border hover:border-[#e4e4e4]">
 
                 <div className="rounded-[7px] p-3 cursor-pointer relative aspect-square mb-2" onClick={goToPreview}>
 
@@ -32,8 +33,8 @@ const ProductCardComponent = ({ product }: { product: Product }) => {
 
                 <div className="pb-2 cursor-pointer" onClick={goToPreview}>
                     <div className="flex gap-1 my-2">
-                        <p className="bg-[#212121] text-white inline-flex px-2 py-0.5 rounded text-[12px] uppercase">{product.brandName}</p>
-                        <p className="bg-[#212121] text-white inline-flex px-2 py-0.5 rounded text-[12px] uppercase">{product.categoryName}</p>
+                        <p className="bg-gray-50 text-gray-500 inline-flex px-2 py-0.5 rounded text-[12px] uppercase">{product.brandName}</p>
+                        <p className="bg-gray-50 text-gray-500 inline-flex px-2 py-0.5 rounded text-[12px] uppercase">{product.categoryName}</p>
                     </div>
                     <h3 className="font-inter-medium text-[17px] text-black mt-1">{product.title}</h3>
                     <p className="font-inter-regular text-[13px] text-[#8e8e8e] mb-2 uppercase">{product.description}</p>

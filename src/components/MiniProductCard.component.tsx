@@ -14,6 +14,9 @@ type MiniProductCardProps = {
 }
 
 const MiniProductCardComponent = ({ setIsOpen, panelRef, query, setQuery, onSubmit, filtered }: MiniProductCardProps) => {
+
+     const searchHandler = () => window.location.href = `/search?query=${query.replaceAll('-', ' ')}`;
+
      return (
           <>
                <div className="fixed inset-0 z-50 flex items-start justify-center md:pt-14" aria-modal="true" role="dialog">
@@ -29,7 +32,7 @@ const MiniProductCardComponent = ({ setIsOpen, panelRef, query, setQuery, onSubm
                                    </div>
                                    <div className="w-px h-6 bg-neutral-300 mx-3"></div>
                                    <input value={query} onChange={(e) => setQuery(e.target.value)} className="flex-grow font-inter-regular pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500" placeholder="Search product here..." type="search" />
-                                   <button className="p-2.5 text-neutral-500 hover:text-primary transition-colors" type="submit">
+                                   <button onClick={searchHandler} className="p-2.5 text-neutral-500 cursor-pointer hover:text-primary transition-colors" type="submit">
                                         <FiSearch className='text-xl mr-2' />
                                    </button>
                               </form>
@@ -38,7 +41,7 @@ const MiniProductCardComponent = ({ setIsOpen, panelRef, query, setQuery, onSubm
                                    <h4 className="text-black font-inter-medium">Popular search terms</h4>
                                    <div className="flex flex-wrap gap-2 mt-3 font-inter-regular">
                                         <button onClick={() => setQuery('Mixers')} className="px-3 py-1 bg-neutral-100 rounded text-sm">Mixers</button>
-                                        <button onClick={() => setQuery('Diagrams')} className="px-3 py-1 bg-neutral-100 rounded text-sm">Diagrams</button>
+                                        <button onClick={() => setQuery('Speakers')} className="px-3 py-1 bg-neutral-100 rounded text-sm">Speakers</button>
                                         <button onClick={() => setQuery('Amplifiers')} className="px-3 py-1 bg-neutral-100 rounded text-sm">Amplifiers</button>
                                    </div>
                               </div>

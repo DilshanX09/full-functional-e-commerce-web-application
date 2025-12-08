@@ -39,6 +39,7 @@ export type Product = {
      totalReviews: number;
      averageRating?: number;
      price?: number;
+     stock?: string;
      quantity: number;
      imageUrls: string[];
      imageUrl?: string;

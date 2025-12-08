@@ -9,11 +9,11 @@ import ServicesComponent from "../components/Services.component";
 import EventComponent from "../components/Events.component";
 import CustomerFeedbackCardComponent from "../components/CustomerFeedbackCard.component";
 import BrandsComponent from "../components/Brands.component";
-import NewsLattersComponent from "../components/NewsLatters.component";
 import FooterComponent from "../components/Footer.component";
 import React from "react";
 import type { Product } from "../types/Product.type";
 import { toast, ToastContainer, Zoom } from "react-toastify";
+import NewslettersComponent from "../components/Newsletters.component";
 
 const alertToastOptions = {
      position: "bottom-right" as const,
@@ -82,7 +82,7 @@ const HomeView = () => {
                <CustomerFeedbackCardComponent />
                <EventComponent />
                <BrandsComponent />
-               <NewsLattersComponent />
+               <NewslettersComponent />
                <FooterComponent />
           </div>
      );

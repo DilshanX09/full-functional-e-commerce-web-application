@@ -37,8 +37,14 @@ const HeaderComponent = () => {
 
      const [products, setProducts] = React.useState<Product[]>([]);
 
+     const urlParams = new URLSearchParams(window.location.search);
+     const initialQuery = urlParams.get('query') || '';
 
-     useEffect(() => {
+     React.useEffect(() => {
+          setQuery(initialQuery.replaceAll('-', ' '));
+     }, [initialQuery]);
+
+     React.useEffect(() => {
           const onKey = (e: KeyboardEvent) => {
                if (e.key === 'Escape') {
                     setIsOpen(false);
