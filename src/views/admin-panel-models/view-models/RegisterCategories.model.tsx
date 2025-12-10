@@ -93,11 +93,13 @@ const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open,
                                                   </p>
                                              </div>
 
-                                             {responseMessage.message && (
-                                                  <ResponseCardComponent message={responseMessage.message} isError={responseMessage.isError} />
-                                             )}
+                                             <div className="mt-3">
+                                                  {responseMessage.message && (
+                                                       <ResponseCardComponent message={responseMessage.message} isError={responseMessage.isError} />
+                                                  )}
+                                             </div>
 
-                                             <div className="mt-4">
+                                             <div className="mt-4 mb-3">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Category name <span className="text-red-500">*</span></label>
                                                   <input
                                                        {...register("categoryName")}

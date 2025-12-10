@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import './App.css';
 import HomeView from './views/Home.view';
 import AuthenticationView from './views/Authentication.view';
 import AccountVerificationView from './views/AccountVerification.view';
@@ -11,6 +10,9 @@ import VerificationScreen from './views/admin-panel-models/admin-panel-auth-mode
 import ProductView from './views/Product.view';
 import ChangePasswordView from './views/ChangePassword.view';
 import SearchView from './views/Search.view';
+import CartView from './views/Cart.view';
+
+import './App.css';
 
 const App = () => {
   return (
@@ -22,14 +24,16 @@ const App = () => {
           <Route path="/users/account-verification" element={<AccountVerificationView />} />
           <Route path="/users/profile" element={<ProfileView />} />
           <Route path="/users/change-password" element={<ChangePasswordView />} />
-          
+
           <Route path="/admin-panel" element={<AdminPanelView />} />
           <Route path="/admins/authenticate" element={<AdminAuthenticationView />} />
           <Route path="/admins/verification" element={<VerificationScreen />} />
 
           <Route path="/product/:id/:category/:title" element={<ProductView />} />
 
-          <Route path="/search" element={<SearchView />} />
+          <Route path="/products/search/:page" element={<SearchView />} />
+          
+          <Route path="/users/cart" element={<CartView />} />
 
         </Routes>
       </UserProvider>

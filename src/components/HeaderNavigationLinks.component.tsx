@@ -1,4 +1,3 @@
-import { BsGift } from 'react-icons/bs';
 import React from 'react';
 import type { Product } from '../types/Product.type';
 import { FaArrowRightLong } from 'react-icons/fa6';
@@ -279,10 +278,9 @@ const HeaderNavigationLinksComponent = ({ products }: { products: Product[] }) =
 
                                    </nav>
                               </div>
-                              <a className="items-center md:hidden font-inter-medium space-x-2 hidden lg:flex" href="#">
-                                   <BsGift className='text-xl' />
-                                   <span>Weekly Deal</span>
-                              </a>
+                              <div className="items-center md:hidden text-gray-500 cursor-pointer underline font-inter-medium space-x-2 hidden lg:flex">
+                                   <span onClick={() => { window.location.href = "/products/search/1" }}>Deep Search</span>
+                              </div>
                          </div>
                     </div >
                </div >

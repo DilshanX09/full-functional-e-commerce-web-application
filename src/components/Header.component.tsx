@@ -2,7 +2,7 @@ import { FiSearch } from 'react-icons/fi';
 import Logo from '../assets/images/Text-Logo.svg';
 import { CiBookmark } from 'react-icons/ci';
 import { LiaShoppingBagSolid } from 'react-icons/lia';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import MiniProductCardComponent from './MiniProductCard.component';
 import CartModel from '../models/Cart.model';
 import DropdownComponent from './html-tag-component/Dropdown.component';

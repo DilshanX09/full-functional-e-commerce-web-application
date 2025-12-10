@@ -15,7 +15,7 @@ type MiniProductCardProps = {
 
 const MiniProductCardComponent = ({ setIsOpen, panelRef, query, setQuery, onSubmit, filtered }: MiniProductCardProps) => {
 
-     const searchHandler = () => window.location.href = `/search?query=${query.replaceAll('-', ' ')}`;
+     const searchHandler = () => window.location.href = `/products/search/1/?query=${query.replaceAll('-', ' ')}`;
 
      return (
           <>

@@ -36,8 +36,6 @@ const ProductDetailModalComponent = ({
 
      if (!isOpen) return null;
 
-     console.log(product)
-
      return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-[5px] p-4">
                <div className="relative w-full max-w-5xl rounded-2xl bg-white shadow-2xl">

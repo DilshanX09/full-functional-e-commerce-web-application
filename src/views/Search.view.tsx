@@ -9,12 +9,17 @@ import ProductCardComponent from '../components/ProductCard.component';
 import type { Product } from '../types/Product.type';
 import type { Brand, Category, Condition } from '../types/MetaInformation.type';
 import FilterCheckbox from '../components/html-tag-component/FilterCheckbox.component';
+import { useNavigate, useParams } from 'react-router-dom';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 
 const formatPrice = (price: number) => {
      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
 const SearchView: React.FC = () => {
+
+     const navigate = useNavigate();
+     const { page } = useParams<{ page: string }>();
 
      const [selectedCategories, setSelectedCategories] = React.useState<string[]>([]);
      const [selectedStock, setSelectedStock] = React.useState<string[]>([]);
@@ -30,6 +35,11 @@ const SearchView: React.FC = () => {
      const [productsIsLoading, setProductsIsLoading] = React.useState<boolean>(false);
      const [metaInformationIsLoading, setMetaInformationIsLoading] = React.useState<boolean>(false);
      const [products, setProducts] = React.useState<Product[]>([]);
+
+     React.useEffect(() => {
+          if (page) setCurrentPage(Number(page));
+          return () => setCurrentPage(1);
+     }, [page]);
 
      const fetchProducts = async () => {
           setProductsIsLoading(true);
@@ -103,6 +113,18 @@ const SearchView: React.FC = () => {
 
      }
 
+     const itemsPerpage: number = 25;
+     const [currentPage, setCurrentPage] = React.useState<number>(1);
+     const totalPages: number = Math.ceil(products.length / itemsPerpage);
+     const start: number = (currentPage - 1) * itemsPerpage;
+     const paginatedProducts: Product[] = products.slice(start, start + itemsPerpage);
+
+     const handlePageChange = (page: number) => {
+          setCurrentPage(page);
+          window.scrollTo(280, 280);
+          const params = new URLSearchParams(window.location.search);
+          navigate('/products/search/' + page + '/?' + params.toString());
+     }
 
      const [expandedSections, setExpandedSections] = React.useState<{
           categories: boolean;
@@ -426,7 +448,7 @@ const SearchView: React.FC = () => {
                                                        key={index}
                                                        className="bg-[#33363F] text-white px-3 py-1.5 rounded-full flex items-center gap-2 group hover:bg-[#4a4d57] transition-colors"
                                                   >
-                                                       <span className="font-inter-regular text-[14px] pb-1 pl-1">{filter.label}</span>
+                                                       <span className="font-inter-regular text-[14px] pl-1">{filter.label}</span>
                                                        <button
                                                             onClick={() => removeFilter(filter.type, filter.value)}
                                                             className="hover:bg-white/20 rounded-full p-0.5 transition-colors"
@@ -496,12 +518,14 @@ const SearchView: React.FC = () => {
                               )}
 
                               {!productsIsLoading && (
-                                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                                        {products.map((product) => (
+                                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+                                        {paginatedProducts.map((product) => (
                                              <ProductCardComponent key={product.id} product={product} />
                                         ))}
                                    </div>
                               )}
+
+                              <Pagination totalPages={totalPages} currentPage={currentPage} onPageChange={(page) => handlePageChange(page)} />
 
                          </div>
                     </div>
@@ -512,9 +536,49 @@ const SearchView: React.FC = () => {
                <NewsLattersComponent />
 
                <FooterComponent />
-               
+
           </div>
      );
 }
 
+interface PaginationProps {
+     currentPage: number;
+     totalPages: number;
+     onPageChange: (page: number) => void;
+}
+
+const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) => {
+     return (
+          <div className="flex items-center justify-center gap-2 mt-4">
+               <button
+                    className="p-3 border border-gray-200 rounded-full"
+                    disabled={currentPage === 1}
+                    onClick={() => onPageChange(currentPage - 1)}
+               >
+                    <FiArrowLeft className={`${currentPage === 1 && 'text-gray-400'}`} />
+               </button>
+
+               {[...Array(totalPages)].map((_, index) => {
+                    const page = index + 1;
+                    return (
+                         <button
+                              key={page}
+                              className={`border px-4 py-2 rounded-full border-gray-200 ${currentPage === page && "bg-[#212121] text-white"}`}
+                              onClick={() => onPageChange(page)}
+                         >
+                              {page}
+                         </button>
+                    );
+               })}
+
+               <button
+                    className="p-3 border border-y border-r border-gray-200 rounded-full"
+                    disabled={currentPage === totalPages}
+                    onClick={() => onPageChange(currentPage + 1)}
+               >
+                    <FiArrowRight className={`${currentPage === totalPages && 'text-gray-400'}`} />
+               </button>
+          </div>
+     );
+};
 export default SearchView;
