@@ -13,6 +13,8 @@ import type { Product, Review, ReviewSummary } from '../types/Product.type';
 import { toast, Zoom } from 'react-toastify';
 import ToastComponent from '../components/Toast.component';
 import ProductListComponent from '../components/ProductsList.component';
+import LinkPreviewComponent from '../components/LinkPreview.component';
+import { useCart } from '../context/CartContext';
 
 const alertToastOptions = {
      position: "bottom-right" as const,
@@ -31,8 +33,11 @@ const ProductView = () => {
      const [selectedImage, setSelectedImage] = useState(0);
      const [activeTab, setActiveTab] = useState('specifications');
      const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
+     const [quantity, setQuantity] = useState<number>(1);
 
      const { category, title, id } = useParams();
+
+     const { productAddToCart, productIsAdding } = useCart();
 
      const [isLoading, setIsLoading] = useState<boolean>(false);
      const [reviewsIsLoading, setReviewsIsLoading] = useState<boolean>(false);
@@ -40,6 +45,10 @@ const ProductView = () => {
      const [product, setProduct] = useState<Product>();
      const [reviewList, setReviewList] = useState<Review[]>([]);
      const [reviewSummary, setReviewSummary] = useState<ReviewSummary>({} as ReviewSummary);
+     const [showMoveButtons, setShowMoveButtons] = useState<boolean>(false);
+
+     const [generateModalIsOpen, setGenerateModalIsOpen] = React.useState<boolean>(false);
+     const [productLink, setProductsLink] = React.useState<string>("");
 
      React.useEffect(() => {
           setIsLoading(true);
@@ -94,12 +103,17 @@ const ProductView = () => {
                     throw new Error('Failed to fetch related products');
                })
                .then(data => {
-                    if(data.status) setRelatedProducts(data.products);
+                    if (data.status) setRelatedProducts(data.products);
                     else toast.error(data.message, alertToastOptions);
                     return;
                })
                .catch(() => toast.error('Failed to fetch related products', alertToastOptions))
                .finally(() => setRelatedProductsIsLoading(false));
+     }
+
+     const generateLink = (): void => {
+          setGenerateModalIsOpen(true);
+          setProductsLink(window.location.href);
      }
 
      const ReviewRangeComponent = ({ starsCount, percentage }: { starsCount: number; percentage: number }) => {
@@ -133,7 +147,16 @@ const ProductView = () => {
      return (
           <>
                <HeaderComponent />
+
                <ToastComponent />
+
+               {generateModalIsOpen && (
+                    <LinkPreviewComponent
+                         generateModalIsOpen={generateModalIsOpen}
+                         setGenerateModalIsOpen={setGenerateModalIsOpen}
+                         productLink={productLink}
+                    />
+               )}
 
                <div className="min-h-screen bg-white container mx-auto text-xs py-4">
 
@@ -185,14 +208,14 @@ const ProductView = () => {
                                    {!isLoading && (
                                         <div className="flex-1 relative md:min-h-[300px] xl:min-h-[600px]">
                                              <div className="absolute top-4 right-4 z-10 flex flex-col gap-3 ">
-                                                  <button className="w-10 h-10 xl:w-12 xl:h-12 bg-[#212121] cursor-pointer text-white rounded-full shadow-lg flex items-center justify-center  transition">
+                                                  <button onClick={generateLink} className="w-10 h-10 xl:w-12 xl:h-12 bg-[#212121] cursor-pointer text-white rounded-full flex items-center justify-center  transition">
                                                        <Share2 className="w-5 h-5" />
                                                   </button>
-                                                  <button className="w-10 h-10 xl:w-12 xl:h-12 bg-[#212121] cursor-pointer text-white rounded-full shadow-lg flex items-center justify-center transition">
+                                                  <button className="w-10 h-10 xl:w-12 xl:h-12 bg-[#212121] cursor-pointer text-white rounded-full flex items-center justify-center transition">
                                                        <Heart className="w-5 h-5" />
                                                   </button>
                                              </div>
-                                             <div className="relative rounded-2xl overflow-hidden h-full transition-all flex justify-center items-center">
+                                             <div className="relative rounded-2xl overflow-hidden h-full transition-all flex justify-center items-center" onMouseEnter={() => setShowMoveButtons(true)} onMouseLeave={() => setShowMoveButtons(false)}>
                                                   <img
                                                        src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + product?.imageUrls[selectedImage]}
                                                        alt={product?.title}
@@ -200,13 +223,13 @@ const ProductView = () => {
                                                   />
                                                   <button
                                                        onClick={prevImage}
-                                                       className="absolute left-3 xl:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#212121] cursor-pointer text-white rounded-full shadow-lg flex items-center justify-center transition"
+                                                       className={`absolute left-3 xl:left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#212121] cursor-pointer text-white rounded-full shadow-lg flex items-center justify-center transition ${showMoveButtons ? 'block' : 'hidden'}`}
                                                   >
                                                        <ChevronLeft className="w-5 h-5" />
                                                   </button>
                                                   <button
                                                        onClick={nextImage}
-                                                       className="absolute right-3 xl:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#212121] text-white rounded-full shadow-lg flex items-center justify-center cursor-pointer transition"
+                                                       className={`absolute right-3 xl:right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-[#212121] text-white rounded-full shadow-lg flex items-center justify-center cursor-pointer transition ${showMoveButtons ? 'block' : 'hidden'}`}
                                                   >
                                                        <ChevronRight className="w-5 h-5" />
                                                   </button>
@@ -276,13 +299,28 @@ const ProductView = () => {
                                              </div>
 
                                              <div className="mb-6">
-                                                  <h3 className="font-semibold text-gray-900 mb-3 text-sm xl:text-base">Description:</h3>
                                                   <p className="text-gray-600 leading-relaxed text-sm xl:text-base">{product?.description}</p>
                                              </div>
 
-                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:gap-4 mb-6">
-                                                  <button className="bg-[#212121] text-white py-3 xl:py-4 rounded-lg cursor-pointer font-semibold transition text-base xl:text-lg">
-                                                       Add to Cart
+                                             <div>
+                                                  <label htmlFor="quantity" className="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
+                                                  <div className='flex items-center'>
+                                                       <button onClick={() => { if (quantity > 1) setQuantity(quantity - 1) }} className="w-10 h-10 border border-gray-200 text-[15px] rounded-l-lg flex items-center justify-center cursor-pointer">-</button>
+                                                       <input
+                                                            id="quantity"
+                                                            name="quantity"
+                                                            min="1"
+                                                            value={quantity}
+                                                            disabled
+                                                            className="w-10 h-10 text-[14px] border-t border-b border-gray-200 text-center focus:outline-none"
+                                                       />
+                                                       <button onClick={() => setQuantity(quantity + 1)} className="w-10 h-10 border border-gray-200 text-[15px] rounded-r-lg flex items-center justify-center cursor-pointer">+</button>
+                                                  </div>
+                                             </div>
+
+                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:gap-4 mb-6 mt-5">
+                                                  <button className="bg-[#212121] text-white py-3 xl:py-4 rounded-lg cursor-pointer font-semibold transition text-base xl:text-lg" onClick={() => productAddToCart(id || '', quantity)}>
+                                                       {productIsAdding ? 'Adding...' : 'Add to Cart'}
                                                   </button>
                                                   <button className="border-2 border-gray-900 hover:bg-[#212121] hover:text-white cursor-pointer text-gray-900 py-3 xl:py-4 rounded-lg font-semibold transition text-base xl:text-lg">
                                                        Buy Now
