@@ -1,4 +1,4 @@
-const NewsLattersComponent = () => {
+const NewslettersComponent = () => {
      return (
           <div className="container mx-auto flex flex-col lg:flex-row justify-between items-center mb-20 mt-10 rounded-2xl p-4 lg:p-0">
                <div className="mb-4 md:mb-0 text-center md:text-left">
@@ -18,4 +18,4 @@ const NewsLattersComponent = () => {
           </div>
      );
 }
-export default NewsLattersComponent;
+export default NewslettersComponent;

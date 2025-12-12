@@ -101,13 +101,13 @@ const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen
                                                   </p>
                                              </div>
 
-                                             <div>
+                                             <div className="mt-3">
                                                   {responseMessage.message && (
                                                        <ResponseCardComponent message={responseMessage.message} isError={responseMessage.isError} />
                                                   )}
                                              </div>
 
-                                             <div className="mt-4">
+                                             <div className="mt-4 mb-2">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Brand name <span className="text-red-500">*</span></label>
                                                   <input
                                                        {...register('brandName')}
@@ -119,7 +119,7 @@ const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen
 
                                              {errors.brandName?.message && <ResponseCardComponent message={errors.brandName?.message} isError={true} />}
 
-                                             <div className="mt-4">
+                                             <div className="mt-4 mb-2">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Description</label>
                                                   <textarea
                                                        {...register("description")}
@@ -130,7 +130,7 @@ const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen
 
                                              {errors.description?.message && <ResponseCardComponent message={errors.description?.message} isError={true} />}
 
-                                             <div className="mt-4">
+                                             <div className="mt-4 mb-2">
                                                   <label className="block text-sm font-inter-regular text-gray-700">Website</label>
                                                   <input
                                                        {...register('websiteURL')}

@@ -69,6 +69,16 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
           resolver: zodResolver(ProductRegistrationSchema),
           mode: 'onTouched',
           defaultValues: {
+               title: '',
+               description: '',
+               categoryId: 0,
+               brandId: 0,
+               conditionId: 0,
+               price: '',
+               quantity: '',
+               sku: '',
+               model: '',
+               warrantyPeriod: '',
                confirm: false
           }
      })
@@ -101,6 +111,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                     if (data.status) {
                          setSelectedFiles([]);
                          setPreviewItemsList(undefined);
+                         setEditorContent("");
                          setIsLoading(false);
                          reset();
                          toast.success(data.message, alertToastOptions);
@@ -114,6 +125,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                .catch(() => {
                     setSelectedFiles([]);
                     setPreviewItemsList(undefined);
+                    setEditorContent("");
                     reset();
                     setIsLoading(false);
                     toast.error("An error occurred while registering the product", alertToastOptions);

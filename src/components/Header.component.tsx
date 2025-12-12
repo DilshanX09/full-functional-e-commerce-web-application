@@ -1,8 +1,9 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { FiSearch } from 'react-icons/fi';
 import Logo from '../assets/images/Text-Logo.svg';
 import { CiBookmark } from 'react-icons/ci';
 import { LiaShoppingBagSolid } from 'react-icons/lia';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import MiniProductCardComponent from './MiniProductCard.component';
 import CartModel from '../models/Cart.model';
 import DropdownComponent from './html-tag-component/Dropdown.component';
@@ -12,6 +13,7 @@ import UserInformationDropdownComponent from './html-tag-component/UserInformati
 import { useUser } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
 import { toast, Zoom } from 'react-toastify';
+import { useCart } from '../context/CartContext';
 
 const alertToastOptions = {
      position: "bottom-right" as const,
@@ -35,10 +37,17 @@ const HeaderComponent = () => {
 
      const navigate = useNavigate();
 
+     const { loadCartItems, cartItemCount, total, cartItemsIsLoading } = useCart();
+
      const [products, setProducts] = React.useState<Product[]>([]);
+     const urlParams = new URLSearchParams(window.location.search);
+     const initialQuery = urlParams.get('query') || '';
 
+     React.useEffect(() => {
+          setQuery(initialQuery.replaceAll('-', ' '));
+     }, [initialQuery]);
 
-     useEffect(() => {
+     React.useEffect(() => {
           const onKey = (e: KeyboardEvent) => {
                if (e.key === 'Escape') {
                     setIsOpen(false);
@@ -65,6 +74,11 @@ const HeaderComponent = () => {
           }
 
           loadProducts();
+
+     }, []);
+
+     React.useEffect(() => {
+          loadCartItems();
      }, []);
 
 
@@ -165,20 +179,32 @@ const HeaderComponent = () => {
 
                               <a className="relative text-neutral-600" href="#">
                                    <CiBookmark className='text-[25px]' />
-                                   <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-inter-medium bg-[#181818] w-5 h-5 rounded-full flex items-center justify-center">2</span>
+                                   <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-inter-medium bg-[#181818] w-5 h-5 rounded-full flex items-center justify-center">0</span>
                               </a>
 
-                              <div className="flex items-center space-x-5 text-neutral-600 cursor-pointer" onClick={() => setCartIsOpen(true)}>
-                                   <div className="relative">
-                                        <LiaShoppingBagSolid className='text-[25px]' />
-                                        <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-inter-medium bg-[#181818] w-5 h-5 rounded-full flex items-center justify-center">2</span>
+                              {cartItemsIsLoading && (
+                                   <div className='animate-pulse flex items-center gap-1'>
+                                        <div className='w-9 h-9 bg-gray-100 rounded-lg' />
+                                        <div>
+                                             <div className='w-14 h-3 bg-gray-100 rounded-md' />
+                                             <div className='w-20 h-4 bg-gray-100 rounded-md mt-1' />
+                                        </div>
                                    </div>
+                              )}
 
-                                   <div className="font-inter-medium" style={{ lineHeight: '18px' }}>
-                                        <span className="text-black">My Cart</span>
-                                        <div className="text-[14px] text-neutral-500">Rs. 5600.00</div>
+                              {!cartItemsIsLoading && (
+                                   <div className="flex items-center space-x-5 text-neutral-600 cursor-pointer" onClick={() => setCartIsOpen(true)}>
+                                        <div className="relative">
+                                             <LiaShoppingBagSolid className='text-[25px]' />
+                                             <span className="absolute -top-1.5 -right-1.5 bg-primary text-white text-[10px] font-inter-medium bg-[#181818] w-5 h-5 rounded-full flex items-center justify-center">{cartItemCount}</span>
+                                        </div>
+
+                                        <div className="font-inter-medium" style={{ lineHeight: '18px' }}>
+                                             <span className="text-black">My Cart</span>
+                                             <div className="text-[14px] text-neutral-500">Rs. {total.toLocaleString()}</div>
+                                        </div>
                                    </div>
-                              </div>
+                              )}
 
                          </div>
 

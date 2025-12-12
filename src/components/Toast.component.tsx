@@ -12,6 +12,7 @@ const ToastComponent = () => {
           pauseOnHover
           theme="dark"
           transition={Zoom}
+          className={"fixed bottom-0 right-2"}
      />;
 }
 

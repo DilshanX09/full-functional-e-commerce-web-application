@@ -44,10 +44,10 @@ const CategoriesComponent = () => {
      return (
           <div className="container mx-auto px-4 lg:px-8">
                <h1 className="text-lg font-inter-medium uppercase my-8">Categories</h1>
-               <div className="uppercase font-inter-medium flex items-center gap-2 my-4 cursor-pointer flex-wrap gap-y-2">
+               <div className="font-inter-regular max-w-[800px] flex items-center gap-2 my-4 cursor-pointer flex-wrap gap-y-2">
                     {isLoading && loadingAnimation()}
                     {!isLoading && categories.map((category) => (
-                         <div key={category.id} className="px-4 py-1.5 text-[15px] bg-gray-50  rounded-xl hover:bg-gray-100 transition">
+                         <div key={category.id} className="px-4 py-1.5 text-[15px] bg-gray-50 border border-gray-100 rounded-full hover:bg-gray-100 transition">
                               {category.name}
                          </div>
                     ))}

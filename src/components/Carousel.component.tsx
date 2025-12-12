@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
+import { BiChevronRight } from "react-icons/bi";
 
 import Mixer from '../assets/images/Mixer.png';
 import Moniter from '../assets/images/Moniters.png';
 import Speacker from '../assets/images/Speacker-boxes.png';
 import Bin from '../assets/images/bin.png';
 import type { SlideData } from "../types/Slidebar.type";
+import { GoArrowLeft, GoArrowRight } from "react-icons/go";
 
 const slides: SlideData[] = [
      {
@@ -35,7 +36,7 @@ const slides: SlideData[] = [
 ];
 
 const CarouselComponent = () => {
-     const [currentSlide, setCurrentSlide] = useState(0);
+     const [currentSlide, setCurrentSlide] = useState(3);
      const [isAnimating, setIsAnimating] = useState(false);
      const slidesContainerRef = useRef(null);
      const animationTimeoutRef = useRef<number | null>(null);
@@ -90,7 +91,7 @@ const CarouselComponent = () => {
      }, []);
 
      return (
-          <div className="relative w-full h-screen min-h-[550px] bg-[#212121] overflow-hidden">
+          <div className="relative w-full h-screen min-h-[550px] bg-[#151515] overflow-hidden">
                <div className="relative w-full h-full flex items-center justify-center">
                     <div className="relative w-full h-full max-w-[1440px] mx-auto">
                          <div className="absolute inset-0 flex flex-col lg:flex-row items-center justify-between px-6 py-12 lg:py-0">
@@ -100,33 +101,33 @@ const CarouselComponent = () => {
                                    <div className="space-y-4">
                                         <h1
                                              key={`title-${currentSlide}`}
-                                             className="text-white text-3xl md:text-3xl flex items-center gap-3 font-bold lg:text-[40px] max-w-full mx-auto lg:mx-0 animate-fadeIn"
+                                             className="text-white text-3xl md:text-3xl gap-3 font-inter-extra-bold lg:text-[46px] max-w-full mx-auto lg:mx-0 animate-fadeIn"
                                         >
-                                             <div className="h-8 w-1 bg-white" />
-                                             <p>{slides[currentSlide].title}</p>
+
+                                             {slides[currentSlide].title}
                                         </h1>
 
                                         <svg width="120" height="8" viewBox="0 0 120 8" fill="none" className="animate-fadeIn">
-                                             <path d="M2 6C20 2 40 2 60 4C80 6 100 6 118 4" stroke="white" strokeWidth="2" strokeLinecap="round" />
+                                             <path d="M2 6C20 2 40 2 60 4C80 6 100 6 118 4" stroke="white" strokeWidth="5" strokeLinecap="round" />
                                         </svg>
                                    </div>
 
                                    {/* Description */}
                                    <p
                                         key={`desc-${currentSlide}`}
-                                        className="text-[#b3adad] md:text-lg max-w-full mx-auto lg:mx-0 leading-relaxed animate-fadeIn"
+                                        className="text-[#b3adad] md:text-xl max-w-full mx-auto lg:mx-0 leading-relaxed animate-fadeIn"
                                    >
                                         {slides[currentSlide].description}
                                    </p>
 
                                    {/* Buttons */}
                                    <div className="flex gap-3 justify-center lg:justify-start">
-                                        <button className="inline-flex items-center gap-2 text-white text-sm hover:gap-3 transition-all duration-300">
+                                        <button className="inline-flex items-center gap-2 text-white text-[15px] hover:gap-3 transition-all duration-300">
                                              <span>Explore</span>
                                              <BiChevronRight className="w-4 h-4" />
                                         </button>
 
-                                        <button className="inline-flex items-center gap-2 text-white text-sm hover:gap-3 transition-all duration-300">
+                                        <button className="inline-flex items-center gap-2 text-white text-[15px] hover:gap-3 transition-all duration-300">
                                              <span>Shop now</span>
                                              <BiChevronRight className="w-4 h-4" />
                                         </button>
@@ -140,10 +141,10 @@ const CarouselComponent = () => {
                                                   goToSlide(prevIndex);
                                              }}
                                              disabled={isAnimating}
-                                             className="w-9 h-9 rounded-full bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                             className="w-11 h-11 rounded-full bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                              aria-label="Previous slide"
                                         >
-                                             <BiChevronLeft className="w-5 h-5 text-white" />
+                                             <GoArrowLeft className="w-5 h-5 text-white" />
                                         </button>
                                         <button
                                              onClick={() => {
@@ -151,10 +152,10 @@ const CarouselComponent = () => {
                                                   goToSlide(nextIndex);
                                              }}
                                              disabled={isAnimating}
-                                             className="w-9 h-9 rounded-full bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                             className="w-11 h-11 rounded-full bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                              aria-label="Next slide"
                                         >
-                                             <BiChevronRight className="w-5 h-5 text-white" />
+                                             <GoArrowRight className="w-5 h-5 text-white" />
                                         </button>
                                    </div>
 
