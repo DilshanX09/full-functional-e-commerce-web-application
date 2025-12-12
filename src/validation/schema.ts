@@ -50,8 +50,14 @@ export const userLoginSchema = z.object({
 });
 
 export const UserProfileUpdateSchema = z.object({
-  firstName: z.string().nonempty("First name is required"),
-  lastName: z.string().nonempty("Last name is required"),
+  firstName: z
+    .string()
+    .min(0, "First name cannot be empty")
+    .nonempty("First name is required"),
+  lastName: z
+    .string()
+    .min(0, "Last name cannot be empty")
+    .nonempty("Last name is required"),
 });
 
 export const UserAddressRegisterSchema = z.object({

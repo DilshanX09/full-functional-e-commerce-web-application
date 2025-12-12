@@ -50,7 +50,7 @@ const CartModel = ({ cartIsOpen, setCartIsOpen }: { cartIsOpen: boolean, setCart
                                                   {cartItemCount === 0 && (
                                                        <div className="col-span-full flex flex-col items-center py-10">
                                                             <img src={EmptyCartImage} className="w-70 mb-5" />
-                                                            <h2 className="text-lg font-inter-medium">Your cart is currently empty.</h2>
+                                                            <h2 className="text-xl font-inter-bold">Your cart is currently empty.</h2>
                                                             <p className="text-gray-600 mt-1 text-center">You may check out all the available products and buy some in the shop.</p>
                                                             <button className="bg-[#212121] text-white text-xs px-4 py-2 rounded-full mt-2">RETURN TO SHOP</button>
                                                        </div>
@@ -82,7 +82,7 @@ const CartModel = ({ cartIsOpen, setCartIsOpen }: { cartIsOpen: boolean, setCart
                                                   <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
                                                        <button
                                                             type="button"
-                                                            onClick={() => { navigate('/users/cart'); setCartIsOpen(false); }}
+                                                            onClick={() => { navigate('/users/cart') }}
                                                             className="cursor-pointer font-inter-regular text-[13px] text-black" >
                                                             Continue Shopping
                                                             <span aria-hidden="true"> &rarr;</span>

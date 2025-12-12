@@ -14,7 +14,7 @@ interface CartContextType {
      loadCartItems: () => Promise<void>;
      removeItem?: (id: string) => Promise<void>;
      refreshCart: () => Promise<void>;
-     removeProductInCart: (id: string) => Promise<void>;
+     removeProductInCart: (id: number) => Promise<void>;
 }
 
 const alertToastOptions = {
@@ -44,7 +44,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
      const [cartItemCount, setCartItemCount] = React.useState<number>(0);
      const [total, setTotal] = React.useState<number>(0);
 
-     const loadCartItems = React.useCallback(async () => {
+     const loadCartItems = async () => {
           setCartItemsIsLoading(true);
           await fetch('/api/cart/get', {
                method: 'POST',
@@ -62,11 +62,15 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                          setCartItemCount(data.cartList.length);
                          setTotal(data.cartList.reduce((acc: number, item: CartItem) => acc + item.price * item.quantity, 0));
                          return;
+                    } else {
+                         setCartItems([]);
+                         setCartItemCount(0);
+                         setTotal(0);
                     }
                })
                .catch(error => console.error('Error fetching cart items:', error))
                .finally(() => setCartItemsIsLoading(false));
-     }, [userId]);
+     }
 
      const productAddToCart = React.useCallback(async (productId: string, quantity: number) => {
           setProductisAdding(true);
@@ -91,8 +95,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
      }, [userId]);
 
-     const removeProductInCart = React.useCallback(async (id: string) => {
-
+     const removeProductInCart = async (id: number) => {
           await fetch(`/api/cart/delete`, {
                method: 'DELETE',
                headers: { 'Content-Type': 'application/json' },
@@ -103,11 +106,17 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                     if (response.ok) return response.json();
                     else throw new Error('Failed to remove item from cart');
                })
-               .then(data => console.log(data))
-               .catch(error => console.error('Error removing item from cart:', error));
-
-          await refreshCart();
-     }, []);
+               .then(data => {
+                    if (data.status) {
+                         toast.success(data.message, alertToastOptions);
+                    } else {
+                         toast.error(data.message, alertToastOptions);
+                    }
+                    return;
+               })
+               .catch(error => console.error('Error removing item from cart:', error))
+               .finally(() => loadCartItems());
+     }
 
      const refreshCart = React.useCallback(async () => {
           await loadCartItems();

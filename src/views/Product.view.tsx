@@ -539,7 +539,16 @@ const ProductView = () => {
                          </div>
                     </div>
 
-                    <ProductListComponent title="You may also like" isLoading={relatedProductsIsLoading} products={relatedProducts} />
+                    {relatedProducts.length > 0 && (
+                         <ProductListComponent title="You may also like" isLoading={relatedProductsIsLoading} products={relatedProducts} />
+                    )}
+
+                    {relatedProducts.length === 0 && (
+                         <div className='my-10'>
+                              <h1 className='text-lg text-inter-medium text-center'>Related products not found</h1>
+                         </div>
+                    )}
+
 
                </div >
 

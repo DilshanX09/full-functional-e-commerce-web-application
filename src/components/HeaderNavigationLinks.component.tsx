@@ -222,7 +222,7 @@ const HeaderNavigationLinksComponent = ({ products }: { products: Product[] }) =
                                              <a ref={productsButtonRef} href="#" onClick={(e) => { if (isDraggingRef.current) { e.preventDefault(); return; } e.preventDefault(); setOpenMenu(openMenu === 'products' ? null : 'products'); }} className="inline-flex items-center cursor-pointer">
                                                   PRODUCTS
                                              </a>
-                                             <div ref={productsMenuRef} className={`fixed cursor-pointer m-0 left-0 top-0 w-full border-b border-[#e4e4e4] h-screen bg-white p-6 z-50 transition-all duration-200 ease-out ${openMenu === 'products' ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'}`}>
+                                             <div ref={productsMenuRef} className={`fixed cursor-pointer overflow-y-scroll m-0 left-0 top-0 w-full border-b border-[#e4e4e4] h-screen bg-white p-6 z-50 transition-all duration-200 ease-out ${openMenu === 'products' ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'}`}>
 
                                                   <IoClose className='text-2xl absolute right-5 top-5'
                                                        onClick={(e) => { if (isDraggingRef.current) { e.preventDefault(); return; } e.preventDefault(); setOpenMenu(openMenu === 'products' ? null : 'products'); }}
@@ -232,7 +232,7 @@ const HeaderNavigationLinksComponent = ({ products }: { products: Product[] }) =
 
                                                   <div className='flex items-center gap-16 overflow-x-auto' onMouseLeave={() => { }}>
 
-                                                       <div className="hidden lg:block space-y-3">
+                                                       <div className="hidden space-y-3 lg:grid lg:grid-cols-4 lg:gap-2 lg:space-y-0">
 
                                                             {isLoading && (
                                                                  Array.from({ length: 4 }).map((_, index) => (
@@ -252,24 +252,24 @@ const HeaderNavigationLinksComponent = ({ products }: { products: Product[] }) =
                                                             )}
 
                                                             {!isLoading && products.map(p => (
-                                                                 <a key={p.id} href="#" className="flex items-center gap-3">
+                                                                 <a key={p.id} href="#" className="flex items-center border border-gray-200 rounded-lg">
                                                                       <img className="w-40 h-40 object-cover p-2" src={'http://localhost:5000\\sound-crafters\\api\\v1\\' + p.imageUrls?.[0]} alt={p.title} />
                                                                       <div className="text-sm">
-                                                                           <div className="text-neutral-900 font-inter-bold text-lg">{p.title}</div>
-                                                                           <div className="text-neutral-600 uppercase text-[14px]">{p.description}</div>
+                                                                           <div className="text-neutral-900 font-inter-medium text-lg">{p.title}</div>
+                                                                           <div className="text-neutral-600 uppercase text-[13px] mt-1">{p.description}</div>
                                                                            <div className='flex gap-1 items-center'>
-                                                                                <div className="text-[13px] inline-flex px-2 py-1 rounded-md mt-1 font-inter-regular uppercase bg-[#212121] text-white">{p.brandName}</div>
-                                                                                <div className="text-[13px] inline-flex px-2 py-1 rounded-md mt-1 font-inter-regular uppercase bg-[#212121] text-white">{p.categoryName}</div>
+                                                                                <div className="text-xs inline-flex px-2 py-1 rounded-md mt-1 font-inter-regular uppercase bg-gray-50 text-gray-600 border border-gray-100">{p.brandName}</div>
+                                                                                <div className="text-xs inline-flex px-2 py-1 rounded-md mt-1 font-inter-regular uppercase bg-gray-50 text-gray-600 border border-gray-100">{p.categoryName}</div>
                                                                            </div>
-                                                                           <div className="text-[15px] mt-2 text-neutral-800 font-inter-bold">LKR {p.stockDTOList?.[0]?.price.toLocaleString()} .00</div>
+                                                                           <div className="text-[15px] mt-2 text-neutral-800 font-inter-bold">LKR {p.price?.toLocaleString()}</div>
                                                                       </div>
                                                                  </a>
                                                             ))}
                                                        </div>
-
+                                                            
                                                   </div>
 
-                                                  <p className='font-inter-medium mt-4 underline inline-flex gap-3 items-center'>Continue Shopping <FaArrowRightLong /></p>
+                                                  <p className='font-inter-medium mt-4 underline text-lg inline-flex gap-3 items-center'>Continue Shopping <FaArrowRightLong /></p>
 
                                              </div>
                                         </div>

@@ -11,6 +11,7 @@ import type { Brand, Category, Condition } from '../types/MetaInformation.type';
 import FilterCheckbox from '../components/html-tag-component/FilterCheckbox.component';
 import { useNavigate, useParams } from 'react-router-dom';
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import ToastComponent from '../components/Toast.component';
 
 const formatPrice = (price: number) => {
      return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -234,6 +235,8 @@ const SearchView: React.FC = () => {
 
                <HeaderComponent />
 
+               <ToastComponent />
+
                <div className="bg-[#f9f9f9] py-6">
                     <div className="container mx-auto px-4 lg:px-8">
                          <div className="flex items-center justify-between">
@@ -448,7 +451,7 @@ const SearchView: React.FC = () => {
                                                        key={index}
                                                        className="bg-[#33363F] text-white px-3 py-1.5 rounded-full flex items-center gap-2 group hover:bg-[#4a4d57] transition-colors"
                                                   >
-                                                       <span className="font-inter-regular text-[14px] pl-1">{filter.label}</span>
+                                                       <span className="font-inter-regular text-[14px] pl-1 pb-1">{filter.label}</span>
                                                        <button
                                                             onClick={() => removeFilter(filter.type, filter.value)}
                                                             className="hover:bg-white/20 rounded-full p-0.5 transition-colors"
