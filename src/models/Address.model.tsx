@@ -7,8 +7,10 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import type { UserAddress } from "../types/User.type";
 import { useUser } from "../context/UserContext";
 import React from "react";
-import { toast, ToastContainer, Zoom } from "react-toastify";
+import { toast } from "react-toastify";
 import LoadingView from "../views/Loading.view";
+import ToastComponent from "../components/Toast.component";
+import { toastComponentOptions } from "../util/Toast.options";
 
 interface AddressModelProps {
      isOpen: boolean,
@@ -19,18 +21,6 @@ interface AddressModelProps {
      provinceList?: { id: number, name: string }[] | undefined,
      setAddress: React.Dispatch<React.SetStateAction<UserAddress[]>>
 }
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-light text-[13px] bg-[#w] fixed bottom-[-15px] right-[-15px] p-0 m-0",
-};
 
 const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, selectedAddress, mode }: AddressModelProps) => {
 
@@ -81,17 +71,17 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, sel
                          if (isPrimary) return prevAddresses.map(addr => ({ ...addr, isPrimary: false })).concat(newAddress);
                          else return prevAddresses.concat(newAddress);
                     });
-                    toast.success(data.message, alertToastOptions);
+                    toast.success(data.message, toastComponentOptions);
                     onClose();
                     setIsLoading(false);
                } else {
-                    toast.error(data.message, alertToastOptions);
+                    toast.error(data.message, toastComponentOptions);
                     onClose();
                     setIsLoading(false);
                }
           }).catch(() => {
                setIsLoading(false);
-               toast.warning('Something went wrong. Please try again.', alertToastOptions);
+               toast.warning('Something went wrong. Please try again.', toastComponentOptions);
           });
      }
 
@@ -136,19 +126,19 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, sel
                })
                .then(data => {
                     if (data.status) {
-                         toast.success(data.message, alertToastOptions);
+                         toast.success(data.message, toastComponentOptions);
                          renderUpdatedAddress(editedAddress);
                          setIsLoading(false);
                          onClose();
                     } else {
-                         toast.error(data.message, alertToastOptions);
+                         toast.error(data.message, toastComponentOptions);
                          setIsLoading(false);
                          onClose();
                     }
                })
                .catch(() => {
                     setIsLoading(false);
-                    toast.error('Something went wrong. Please try again.', alertToastOptions);
+                    toast.error('Something went wrong. Please try again.', toastComponentOptions);
                });
      }
 
@@ -170,18 +160,7 @@ const AddressModel = ({ isOpen, onClose, cityList, provinceList, setAddress, sel
 
                {isLoading && <LoadingView />}
 
-               <ToastContainer
-                    position="bottom-right"
-                    autoClose={2000}
-                    newestOnTop={true}
-                    closeOnClick
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="dark"
-                    transition={Zoom}
-               />
+               <ToastComponent />
 
                <DialogBackdrop
                     transition

@@ -12,20 +12,9 @@ import HeaderNavigationLinksComponent from './HeaderNavigationLinks.component';
 import UserInformationDropdownComponent from './html-tag-component/UserInformationDropdown.component';
 import { useUser } from '../context/UserContext';
 import { useNavigate } from 'react-router-dom';
-import { toast, Zoom } from 'react-toastify';
+import { toast } from 'react-toastify';
 import { useCart } from '../context/CartContext';
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-regular text-[13px]",
-};
+import { toastComponentOptions } from '../util/Toast.options';
 
 const HeaderComponent = () => {
 
@@ -70,7 +59,7 @@ const HeaderComponent = () => {
                          if (data.status) setProducts(data.products);
                          return;
                     })
-                    .catch(() => toast.error('Failed to load products', alertToastOptions));
+                    .catch(() => toast.error('Failed to load products', toastComponentOptions));
           }
 
           loadProducts();
@@ -143,6 +132,7 @@ const HeaderComponent = () => {
                     </div>
 
                     <SearchInputComponent />
+
                </div>
 
                <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-6">

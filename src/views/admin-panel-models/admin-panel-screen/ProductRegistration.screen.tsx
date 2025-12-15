@@ -13,7 +13,9 @@ import { ProductRegistrationSchema } from "../../../validation/schema";
 import type z from "zod";
 import ResponseCardComponent from "../../../components/ResponseCard.component";
 import LoadingView from "../../Loading.view";
-import { toast, ToastContainer, Zoom } from "react-toastify";
+import { toast } from "react-toastify";
+import ToastComponent from "../../../components/Toast.component";
+import { toastComponentOptions } from "../../../util/Toast.options";
 
 interface MetaInformationTypes {
      brandList?: Brand[];
@@ -33,19 +35,6 @@ interface PreviewItems {
      sku?: string;
      price?: string;
 }
-
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-light text-[13px] bg-[#212121] fixed bottom-[-10px] right-[-10px] p-0 m-0",
-};
 
 const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList, categoryList, conditionList }) => {
 
@@ -114,11 +103,11 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                          setEditorContent("");
                          setIsLoading(false);
                          reset();
-                         toast.success(data.message, alertToastOptions);
+                         toast.success(data.message, toastComponentOptions);
                          return;
                     } else {
                          setIsLoading(false);
-                         toast.error(data.message, alertToastOptions);
+                         toast.error(data.message, toastComponentOptions);
                          return;
                     }
                })
@@ -128,7 +117,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
                     setEditorContent("");
                     reset();
                     setIsLoading(false);
-                    toast.error("An error occurred while registering the product", alertToastOptions);
+                    toast.error("An error occurred while registering the product", toastComponentOptions);
                     return;
                })
      }
@@ -250,18 +239,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({ brandList,
 
                {isLoading && <LoadingView />}
 
-               <ToastContainer
-                    position="bottom-right"
-                    autoClose={2000}
-                    newestOnTop={true}
-                    closeOnClick
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="dark"
-                    transition={Zoom}
-               />
+               <ToastComponent />
 
                {showProductPreview &&
                     <div className="fixed overflow-auto top-0 left-0 right-0 bottom-0 z-200 bg-white">

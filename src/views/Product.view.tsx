@@ -10,23 +10,13 @@ import BreadcrumbsComponent from '../components/Breadcrumbs.component';
 import { VscVerified } from 'react-icons/vsc';
 import { useParams } from 'react-router-dom';
 import type { Product, Review, ReviewSummary } from '../types/Product.type';
-import { toast, Zoom } from 'react-toastify';
+import { toast } from 'react-toastify';
 import ToastComponent from '../components/Toast.component';
 import ProductListComponent from '../components/ProductsList.component';
 import LinkPreviewComponent from '../components/LinkPreview.component';
 import { useCart } from '../context/CartContext';
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-regular text-[13px]",
-};
+import { toastComponentOptions } from '../util/Toast.options';
+import QuantityComponent from '../components/html-tag-component/Quantity.component';
 
 const ProductView = () => {
 
@@ -69,10 +59,10 @@ const ProductView = () => {
                })
                .then(data => {
                     if (data.status) setProduct(data.product);
-                    else toast.error(data.message, alertToastOptions);
+                    else toast.error(data.message, toastComponentOptions);
                     return;
                })
-               .catch(() => toast.error('Failed to fetch product information', alertToastOptions))
+               .catch(() => toast.error('Failed to fetch product information', toastComponentOptions))
                .finally(() => setIsLoading(false));
      }
 
@@ -87,10 +77,10 @@ const ProductView = () => {
                     if (data.status) {
                          setReviewList(data.reviews);
                          setReviewSummary(JSON.parse(data.summery));
-                    } else toast.error(data.message, alertToastOptions);
+                    } else toast.error(data.message, toastComponentOptions);
                     return;
                })
-               .catch(() => toast.error('Failed to fetch product reviews', alertToastOptions))
+               .catch(() => toast.error('Failed to fetch product reviews', toastComponentOptions))
                .finally(() => setReviewsIsLoading(false));
      }
 
@@ -104,10 +94,10 @@ const ProductView = () => {
                })
                .then(data => {
                     if (data.status) setRelatedProducts(data.products);
-                    else toast.error(data.message, alertToastOptions);
+                    else toast.error(data.message, toastComponentOptions);
                     return;
                })
-               .catch(() => toast.error('Failed to fetch related products', alertToastOptions))
+               .catch(() => toast.error('Failed to fetch related products', toastComponentOptions))
                .finally(() => setRelatedProductsIsLoading(false));
      }
 
@@ -303,19 +293,15 @@ const ProductView = () => {
                                              </div>
 
                                              <div>
+
                                                   <label htmlFor="quantity" className="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
-                                                  <div className='flex items-center'>
-                                                       <button onClick={() => { if (quantity > 1) setQuantity(quantity - 1) }} className="w-10 h-10 border border-gray-200 text-[15px] rounded-l-lg flex items-center justify-center cursor-pointer">-</button>
-                                                       <input
-                                                            id="quantity"
-                                                            name="quantity"
-                                                            min="1"
-                                                            value={quantity}
-                                                            disabled
-                                                            className="w-10 h-10 text-[14px] border-t border-b border-gray-200 text-center focus:outline-none"
-                                                       />
-                                                       <button onClick={() => setQuantity(quantity + 1)} className="w-10 h-10 border border-gray-200 text-[15px] rounded-r-lg flex items-center justify-center cursor-pointer">+</button>
-                                                  </div>
+
+                                                  <QuantityComponent
+                                                       quantity={quantity}
+                                                       onIncrease={() => setQuantity(quantity + 1)}
+                                                       onDecrease={() => { if (quantity > 1) setQuantity(quantity - 1) }}
+                                                  />
+
                                              </div>
 
                                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 xl:gap-4 mb-6 mt-5">

@@ -17,10 +17,12 @@ import { PaymentContent } from "./profile-models/Payment.content";
 import LoadingView from "./Loading.view";
 import { useUser } from "../context/UserContext";
 import type { User, UserAddress, UserProfile } from "../types/User.type";
-import { toast, ToastContainer, Zoom } from "react-toastify";
+import { toast } from "react-toastify";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 
 import UserLogo from '../assets/images/user.svg';
+import ToastComponent from "../components/Toast.component";
+import { toastComponentOptions } from "../util/Toast.options";
 
 const navigationItems: { id: string, label: string, icon: React.ElementType, badge?: string }[] = [
      { id: 'dashboard', label: 'Dashboard', icon: BiUser },
@@ -32,18 +34,6 @@ const navigationItems: { id: string, label: string, icon: React.ElementType, bad
      { id: 'security', label: 'Security', icon: BiShield },
      { id: 'support', label: 'Help & Support', icon: BiHelpCircle },
 ];
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-light text-[13px] bg-[#w] fixed bottom-[-15px] right-[-15px] p-0 m-0",
-};
 
 const ProfileView = () => {
 
@@ -92,7 +82,7 @@ const ProfileView = () => {
                     if (data.provinces) {
                          setProvinces(data.provinces);
                     } else {
-                         toast.error('Failed to loading provinces...', alertToastOptions);
+                         toast.error('Failed to loading provinces...', toastComponentOptions);
                          setResponseMessage(data.message);
                     }
                })
@@ -114,7 +104,7 @@ const ProfileView = () => {
                          setCities(data.cities);
                     }
                     else {
-                         toast.error('Failed to loading cities...', alertToastOptions);
+                         toast.error('Failed to loading cities...', toastComponentOptions);
                          setResponseMessage(data.message);
                     }
                })
@@ -215,18 +205,7 @@ const ProfileView = () => {
 
                {isLoading && <LoadingView />}
 
-               <ToastContainer
-                    position="bottom-right"
-                    autoClose={2000}
-                    newestOnTop={true}
-                    closeOnClick
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="dark"
-                    transition={Zoom}
-               />
+               <ToastComponent />
 
                <div className="min-h-screen">
 
