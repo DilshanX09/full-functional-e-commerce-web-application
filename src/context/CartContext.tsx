@@ -2,7 +2,8 @@
 import React, { createContext, useContext, type ReactNode } from 'react';
 import type { CartItem } from '../types/Cart.type';
 import { useUser } from './UserContext';
-import { toast, Zoom } from 'react-toastify';
+import { toast } from 'react-toastify';
+import { toastComponentOptions } from '../util/Toast.options';
 
 interface CartContextType {
      cartItems: CartItem[];
@@ -16,19 +17,6 @@ interface CartContextType {
      refreshCart: () => Promise<void>;
      removeProductInCart: (id: number) => Promise<void>;
 }
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-regular text-[13px]",
-};
-
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -46,7 +34,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
      const loadCartItems = async () => {
           setCartItemsIsLoading(true);
-          await fetch('/api/cart/get', {
+          await fetch('/api/cart/get-products', {
                method: 'POST',
                credentials: 'include',
                headers: { 'Content-Type': 'application/json' },
@@ -74,7 +62,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
      const productAddToCart = React.useCallback(async (productId: string, quantity: number) => {
           setProductisAdding(true);
-          await fetch(`/api/cart/add`, {
+          await fetch(`/api/cart/add-product`, {
                method: 'POST',
                headers: { 'Content-Type': 'application/json' },
                credentials: 'include',
@@ -86,17 +74,16 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                })
                .then(data => {
                     if (data.status) {
-                         refreshCart();
-                         toast.success('User cart updated successfully.', alertToastOptions);
-                    } else toast.error(data.message, alertToastOptions);
+                         toast.success('User cart updated successfully.', toastComponentOptions);
+                    } else toast.error(data.message, toastComponentOptions);
                     return;
                })
-               .finally(() => setProductisAdding(false));
+               .finally(() => { setProductisAdding(false); loadCartItems(); });
 
      }, [userId]);
 
      const removeProductInCart = async (id: number) => {
-          await fetch(`/api/cart/delete`, {
+          await fetch(`/api/cart/delete-product`, {
                method: 'DELETE',
                headers: { 'Content-Type': 'application/json' },
                credentials: 'include',
@@ -108,9 +95,9 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
                })
                .then(data => {
                     if (data.status) {
-                         toast.success(data.message, alertToastOptions);
+                         toast.success(data.message, toastComponentOptions);
                     } else {
-                         toast.error(data.message, alertToastOptions);
+                         toast.error(data.message, toastComponentOptions);
                     }
                     return;
                })

@@ -6,9 +6,11 @@ import type z from "zod";
 import { useForm } from "react-hook-form";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 import LoadingView from "../Loading.view";
-import { toast, ToastContainer, Zoom, type ToastOptions } from 'react-toastify'
+import { toast } from 'react-toastify'
 
 import User from '../../assets/images/user.svg';
+import ToastComponent from "../../components/Toast.component";
+import { toastComponentOptions } from "../../util/Toast.options";
 
 interface ProfileContentProps {
      user: UserProfile | null,
@@ -16,17 +18,6 @@ interface ProfileContentProps {
      provinces: { id: number, name: string }[] | undefined,
      loadUserProfile: () => void,
 }
-
-const alertToastOptions: ToastOptions = {
-     position: "bottom-right",
-     autoClose: 1000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: true,
-     draggable: true,
-     theme: "dark",
-     transition: Zoom,
-};
 
 export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: ProfileContentProps) => {
 
@@ -58,15 +49,15 @@ export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: Pro
                const result = await response.json();
 
                if (result.status) {
-                    toast.success(result.message, alertToastOptions);
+                    toast.success(result.message, toastComponentOptions);
                     loadUserProfile();
                } else {
-                    toast.error(result.message, alertToastOptions);
+                    toast.error(result.message, toastComponentOptions);
                }
 
           } catch (error) {
                console.log(error);
-               toast.error('An error occurred while updating profile.', alertToastOptions);
+               toast.error('An error occurred while updating profile.', toastComponentOptions);
           } finally {
                setIsLoading(false);
           }
@@ -83,19 +74,7 @@ export const ProfileContent = ({ user, cities, provinces, loadUserProfile }: Pro
 
                {isLoading && <LoadingView />}
 
-               <ToastContainer
-                    position="bottom-right"
-                    autoClose={1000}
-                    hideProgressBar
-                    newestOnTop={true}
-                    closeOnClick={true}
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="dark"
-                    transition={Zoom}
-               />
+               <ToastComponent />
 
                <div className="px-10 py-5 border-b border-gray-200">
                     <h2 className="text-xl font-inter-medium text-gray-900">Profile Information</h2>

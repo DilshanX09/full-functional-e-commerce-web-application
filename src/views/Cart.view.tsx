@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
 import HeaderComponent from "../components/Header.component";
 import { useCart } from "../context/CartContext";
@@ -7,25 +6,30 @@ import { IoCloseOutline } from "react-icons/io5";
 
 import EmptyCartImage from '../assets/images/empty-image.png';
 import ToastComponent from "../components/Toast.component";
+import { Link } from "react-router-dom";
+import QuantityComponent from "../components/html-tag-component/Quantity.component";
+import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 
 const CartView: React.FC = () => {
 
-     const { loadCartItems, removeProductInCart, cartItemCount, cartItems, cartItemsIsLoading, total } = useCart();
-
-     const [quantity, setQuantity] = React.useState<number>(1);
-
-     React.useEffect(() => {
-          loadCartItems();
-     }, []);
+     const { removeProductInCart, cartItemCount, cartItems, cartItemsIsLoading, total } = useCart();
 
      return (
           <>
                <HeaderComponent />
+
                <ToastComponent />
 
                <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-                    <h1 className="text-2xl font-inter-medium">Shopping cart</h1>
+                    <BreadcrumbsComponent
+                         list={[
+                              { label: "Home", href: '/' },
+                              { label: "Cart", href: '/users/cart' }
+                         ]}
+                    />
+
+                    <h1 className="text-2xl font-inter-medium mt-10">Shopping cart</h1>
                     <p className="text-sm text-gray-600">Take a moment to review products in your cart.</p>
 
                     {cartItemCount !== 0 && !cartItemsIsLoading && (
@@ -86,18 +90,7 @@ const CartView: React.FC = () => {
 
                                                        <div className='mt-3 flex items-end justify-between'>
 
-                                                            <div className='flex items-center'>
-                                                                 <button onClick={() => { if (item.quantity > 1) setQuantity(item.quantity - 1) }} className="w-10 h-10 border border-gray-200 text-[15px] rounded-l-lg flex items-center justify-center cursor-pointer">-</button>
-                                                                 <input
-                                                                      id="quantity"
-                                                                      name="quantity"
-                                                                      min="1"
-                                                                      value={item.quantity}
-                                                                      disabled
-                                                                      className="w-10 h-10 text-[14px] border-t border-b border-gray-200 text-center focus:outline-none"
-                                                                 />
-                                                                 <button onClick={() => setQuantity(item.quantity + 1)} className="w-10 h-10 border border-gray-200 text-[15px] rounded-r-lg flex items-center justify-center cursor-pointer">+</button>
-                                                            </div>
+                                                            <QuantityComponent quantity={item.quantity} />
 
                                                             <p className="font-inter-medium text-[15px]">LKR {item.price.toLocaleString()}</p>
 
@@ -180,9 +173,9 @@ const CartView: React.FC = () => {
                                              </span>
                                         </div>
                                         <div className="mt-3 flex justify-between items-center">
-                                             <span className="font-inter-medium">Tax (5%)</span>
+                                             <span className="font-inter-medium">Tax (2%)</span>
                                              <span className="font-inter-medium">
-                                                  LKR {(total * 0.05).toLocaleString()}
+                                                  LKR {(total * 0.02).toLocaleString()}
                                              </span>
                                         </div>
 
@@ -191,19 +184,20 @@ const CartView: React.FC = () => {
                                         <div className="mt-3 flex justify-between items-center">
                                              <span className="font-inter-medium">Subtotal</span>
                                              <span className="font-inter-medium">
-                                                  LKR {(total * 1.05 + 2500).toLocaleString()}
+                                                  LKR {(total * 1.02 + 2500).toLocaleString()}
                                              </span>
                                         </div>
 
-                                        <button className="absolute bottom-5 left-5 right-5 bg-[#212121] text-white py-3 rounded-full text-sm font-inter-medium">
-                                             Proceed to Checkout
-                                        </button>
-                                   </div>
+                                        <Link to="/users/cart/checkout?_frm=cart">
+                                             <button className="absolute cursor-pointer bottom-5 left-5 right-5 bg-[#212121] text-white py-3 rounded-full text-sm font-inter-medium">
+                                                  Proceed to Checkout
+                                             </button>
+                                        </Link>
 
+                                   </div>
                               )}
 
                          </div>
-
                     </div>
                </div>
           </>

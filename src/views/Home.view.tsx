@@ -12,20 +12,10 @@ import BrandsComponent from "../components/Brands.component";
 import FooterComponent from "../components/Footer.component";
 import React from "react";
 import type { Product } from "../types/Product.type";
-import { toast, ToastContainer, Zoom } from "react-toastify";
+import { toast } from "react-toastify";
 import NewslettersComponent from "../components/Newsletters.component";
-
-const alertToastOptions = {
-     position: "bottom-right" as const,
-     autoClose: 2000,
-     hideProgressBar: true,
-     closeOnClick: true,
-     pauseOnHover: false,
-     draggable: true,
-     theme: "dark" as const,
-     transition: Zoom,
-     className: "font-inter-regular text-[13px]",
-};
+import ToastComponent from "../components/Toast.component";
+import { toastComponentOptions } from "../util/Toast.options";
 
 const HomeView = () => {
 
@@ -44,7 +34,7 @@ const HomeView = () => {
                          if (data.status) setProducts(data.products);
                          return;
                     })
-                    .catch(() => toast.error('Failed to load products', alertToastOptions))
+                    .catch(() => toast.error('Failed to load products', toastComponentOptions))
                     .finally(() => setProductsIsLoading(false));
           }
 
@@ -54,18 +44,7 @@ const HomeView = () => {
      return (
           <div className="overflow-hidden">
 
-               <ToastContainer
-                    position="bottom-right"
-                    autoClose={2000}
-                    newestOnTop={true}
-                    closeOnClick
-                    rtl={false}
-                    pauseOnFocusLoss
-                    draggable
-                    pauseOnHover
-                    theme="dark"
-                    transition={Zoom}
-               />
+               <ToastComponent />
 
                <HeaderComponent />
                <CarouselComponent />
