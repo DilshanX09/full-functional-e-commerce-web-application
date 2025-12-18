@@ -173,9 +173,9 @@ const CartView: React.FC = () => {
                                              </span>
                                         </div>
                                         <div className="mt-3 flex justify-between items-center">
-                                             <span className="font-inter-medium">Tax (2%)</span>
+                                             <span className="font-inter-medium">Discount </span>
                                              <span className="font-inter-medium">
-                                                  LKR {(total * 0.02).toLocaleString()}
+                                                  LKR 0
                                              </span>
                                         </div>
 
@@ -184,7 +184,7 @@ const CartView: React.FC = () => {
                                         <div className="mt-3 flex justify-between items-center">
                                              <span className="font-inter-medium">Subtotal</span>
                                              <span className="font-inter-medium">
-                                                  LKR {(total * 1.02 + 2500).toLocaleString()}
+                                                  LKR {(total + 2500).toLocaleString()}
                                              </span>
                                         </div>
 

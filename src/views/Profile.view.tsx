@@ -40,6 +40,8 @@ const ProfileView = () => {
      const { user, userId, isLoggedIn, setUser } = useUser();
      const navigate = useNavigate();
 
+     const urlParams = new URLSearchParams(window.location.search);
+
      const [activeSection, setActiveSection] = React.useState<string>('dashboard');
      const [response, setResponseMessage] = React.useState<string>("");
      const [provinces, setProvinces] = React.useState<{ id: number, name: string }[]>();
@@ -70,6 +72,8 @@ const ProfileView = () => {
 
      React.useEffect(() => {
           fetchData();
+          const selectedTab = urlParams.get('tab');
+          if (selectedTab) setActiveSection(selectedTab || 'dashboard');
      }, []);
 
      const loadProvinces = async () => {
@@ -213,16 +217,18 @@ const ProfileView = () => {
                          <div className="mx-auto flex items-center justify-between">
                               <h1 className="text-2xl font-inter-bold text-gray-900">My Account</h1>
                               <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                                   <BreadcrumbsComponent list={[{ label: 'My Account' }]} />
+                                   <BreadcrumbsComponent list={[{ label: 'Home', href: '/' }, { label: 'My Account' }]} />
                               </button>
                          </div>
                     </header>
 
-                    <div className="container mx-auto px-4 lg:px-8 py-4">
-                         {isError && <p className="font-inter-regular text-[14px] inline-flex items-center gap-2 text-red-500"><IoMdInformationCircleOutline />{response}</p>}
-                    </div>
+                    {isError && response && (
+                         <div className="container mx-auto px-4 lg:px-8 py-4">
+                              {isError && <p className="font-inter-regular text-[14px] inline-flex items-center gap-2 text-red-500"><IoMdInformationCircleOutline />{response}</p>}
+                         </div>
+                    )}
 
-                    <div className="container mx-auto px-4 lg:px-8 text-end pb-2">
+                    <div className="container mx-auto px-4 lg:px-8 text-end">
                          <p className="font-inter-regular text-[13px] mt-2 text-gray-700 underline">Member since at {new Date(String(user?.createdAt)).toLocaleString('en-US', {
                               year: 'numeric',
                               month: 'long',
@@ -239,7 +245,6 @@ const ProfileView = () => {
                               <aside className="w-60 hidden lg:block shrink-0">
 
                                    <div>
-
 
                                         {isLoading &&
                                              <>
