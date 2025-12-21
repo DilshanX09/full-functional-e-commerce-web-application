@@ -1,4 +1,4 @@
 const EventCardComponent = () => {
-    return <div>Event Card Component</div>;
-}
+  return <div>Event Card Component</div>;
+};
 export default EventCardComponent;

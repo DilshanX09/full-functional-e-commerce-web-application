@@ -2,7 +2,16 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
-import { BiBell, BiCreditCard, BiHeart, BiHelpCircle, BiMapPin, BiShield, BiShoppingBag, BiUser } from "react-icons/bi";
+import {
+  BiBell,
+  BiCreditCard,
+  BiHeart,
+  BiHelpCircle,
+  BiMapPin,
+  BiShield,
+  BiShoppingBag,
+  BiUser,
+} from "react-icons/bi";
 
 import FooterComponent from "../components/Footer.component";
 import HeaderComponent from "../components/Header.component";
@@ -18,268 +27,303 @@ import { useUser } from "../context/UserContext";
 import type { User, UserAddress, UserProfile } from "../types/User.type";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 
-import UserLogo from '../assets/images/user.svg';
+import UserLogo from "../assets/images/user.svg";
 import ToastComponent from "../components/Toast.component";
 import { useMetaInformation } from "../context/MetaInformationContext";
 import { isAuthorize } from "../util/Authorize.util";
 
-const navigationItems: { id: string, label: string, icon: React.ElementType, badge?: string }[] = [
-     { id: 'dashboard', label: 'Dashboard', icon: BiUser },
-     { id: 'orders', label: 'My Orders', icon: BiShoppingBag, badge: '3' },
-     { id: 'addresses', label: 'Addresses', icon: BiMapPin },
-     { id: 'wishlist', label: 'Wishlist', icon: BiHeart, badge: '12' },
-     { id: 'payment', label: 'Payment Methods', icon: BiCreditCard },
-     { id: 'notifications', label: 'Notifications', icon: BiBell },
-     { id: 'security', label: 'Security', icon: BiShield },
-     { id: 'support', label: 'Help & Support', icon: BiHelpCircle },
+const navigationItems: {
+  id: string;
+  label: string;
+  icon: React.ElementType;
+  badge?: string;
+}[] = [
+  { id: "dashboard", label: "Dashboard", icon: BiUser },
+  { id: "orders", label: "My Orders", icon: BiShoppingBag, badge: "3" },
+  { id: "addresses", label: "Addresses", icon: BiMapPin },
+  { id: "wishlist", label: "Wishlist", icon: BiHeart, badge: "12" },
+  { id: "payment", label: "Payment Methods", icon: BiCreditCard },
+  { id: "notifications", label: "Notifications", icon: BiBell },
+  { id: "security", label: "Security", icon: BiShield },
+  { id: "support", label: "Help & Support", icon: BiHelpCircle },
 ];
 
 const ProfileView = () => {
+  const navigate = useNavigate();
 
-     const navigate = useNavigate();
+  const { user, userId, setUser } = useUser();
+  const { cities, provinces } = useMetaInformation();
 
-     const { user, userId, setUser } = useUser();
-     const { cities, provinces } = useMetaInformation();
+  const urlParams = new URLSearchParams(window.location.search);
 
-     const urlParams = new URLSearchParams(window.location.search);
+  const [activeSection, setActiveSection] = React.useState<string>("dashboard");
+  const [response, setResponseMessage] = React.useState<string>("");
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
+  const [isError, setIsError] = React.useState<boolean>(false);
 
-     const [activeSection, setActiveSection] = React.useState<string>('dashboard');
-     const [response, setResponseMessage] = React.useState<string>("");
-     const [isLoading, setIsLoading] = React.useState<boolean>(false);
-     const [isError, setIsError] = React.useState<boolean>(false);
+  const [userProfile, setUserProfile] = React.useState<UserProfile | null>(
+    null
+  );
+  const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
 
-     const [userProfile, setUserProfile] = React.useState<UserProfile | null>(null);
-     const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
+  const fetchData = async () => {
+    if (isAuthorize()) {
+      setIsLoading(true);
+      await loadUserProfile();
+      await loadUserAddresses();
+      return;
+    } else {
+      navigate("/users/authenticate");
+    }
+  };
 
-     const fetchData = async () => {
-          if (isAuthorize()) {
-               setIsLoading(true);
-               await loadUserProfile();
-               await loadUserAddresses();
-               return;
-          } else {
-               navigate('/users/authenticate');
-          }
-     }
+  React.useEffect(() => {
+    fetchData();
+    const selectedTab = urlParams.get("tab");
+    if (selectedTab) setActiveSection(selectedTab || "dashboard");
+  }, []);
 
-     React.useEffect(() => {
-          fetchData();
-          const selectedTab = urlParams.get('tab');
-          if (selectedTab) setActiveSection(selectedTab || 'dashboard');
-     }, []);
+  const loadUserProfile = async () => {
+    await fetch(`/api/users/profile/${userId}`)
+      .then((response) => {
+        if (response.ok) return response.json();
+        else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        if (data.status) {
+          const jsonData = JSON.parse(data.user) as UserProfile;
+          setUserProfile(jsonData);
 
+          const localJsonData: User = {
+            id: jsonData.id,
+            email: jsonData.email,
+            firstName: jsonData.firstName,
+            lastName: jsonData.lastName,
+            createdAt: jsonData.createdAt,
+            updatedAt: jsonData.updatedAt,
+          };
 
-     const loadUserProfile = async () => {
+          setUser(localJsonData, true);
+        } else {
+          setIsError(true);
+          setResponseMessage(data.message);
+        }
+      })
+      .catch(() => {
+        setIsError(true);
+        setResponseMessage(
+          "Failed to fetch user profile. Please try again later."
+        );
+      });
+  };
 
-          await fetch(`/api/users/profile/${userId}`)
-               .then(response => {
-                    if (response.ok) return response.json();
-                    else throw new Error('Network response was not ok.');
-               })
-               .then(data => {
-                    if (data.status) {
+  const loadUserAddresses = async () => {
+    await fetch(`/api/users/addresses/${user?.id}`)
+      .then((response) => {
+        if (response.ok) return response.json();
+        else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        if (data.status) {
+          setUserAddresses(data.addresses);
+          setIsLoading(false);
+        } else {
+          setIsError(true);
+          setResponseMessage(data.message);
+          setIsLoading(false);
+        }
+      })
+      .catch(() => {
+        setIsError(true);
+        setResponseMessage(
+          "Failed to fetch user addresses. Please try again later."
+        );
+        setIsLoading(false);
+      });
+  };
 
-                         const jsonData = JSON.parse(data.user) as UserProfile;
-                         setUserProfile(jsonData);
+  const renderContent = () => {
+    switch (activeSection) {
+      case "dashboard":
+        return (
+          <ProfileContent
+            user={userProfile}
+            cities={cities}
+            provinces={provinces}
+            loadUserProfile={loadUserProfile}
+            userInfoIsLoading={isLoading}
+          />
+        );
+      case "orders":
+        return <OrdersContent />;
+      case "addresses":
+        return (
+          <AddressesContent
+            addressList={userAddresses}
+            setAddress={setUserAddresses}
+            cityList={cities}
+            provinceList={provinces}
+          />
+        );
+      case "wishlist":
+        return <WishlistContent />;
+      case "payment":
+        return <PaymentContent />;
+    }
+  };
 
-                         const localJsonData: User = {
-                              id: jsonData.id,
-                              email: jsonData.email,
-                              firstName: jsonData.firstName,
-                              lastName: jsonData.lastName,
-                              createdAt: jsonData.createdAt,
-                              updatedAt: jsonData.updatedAt
-                         }
+  return (
+    <>
+      <HeaderComponent />
 
-                         setUser(localJsonData, true);
+      <ToastComponent />
 
-                    } else {
-                         setIsError(true);
-                         setResponseMessage(data.message);
-                    }
-               })
-               .catch(() => {
-                    setIsError(true);
-                    setResponseMessage('Failed to fetch user profile. Please try again later.');
-               });
+      <div className="min-h-screen">
+        <header className="container mx-auto px-4 lg:px-8 py-4">
+          <div className="mx-auto flex items-center justify-between">
+            <h1 className="text-2xl font-inter-bold text-gray-900">
+              My Account
+            </h1>
+            <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
+              <BreadcrumbsComponent
+                list={[{ label: "Home", href: "/" }, { label: "My Account" }]}
+              />
+            </button>
+          </div>
+        </header>
 
-     }
+        {isError && response && (
+          <div className="container mx-auto px-4 lg:px-8 py-4">
+            {isError && (
+              <p className="font-inter-regular text-[14px] inline-flex items-center gap-2 text-red-500">
+                <IoMdInformationCircleOutline />
+                {response}
+              </p>
+            )}
+          </div>
+        )}
 
-     const loadUserAddresses = async () => {
+        <div className="container mx-auto px-4 lg:px-8 text-end">
+          <p className="font-inter-regular text-[13px] mt-2 text-gray-700 underline">
+            Member since at{" "}
+            {new Date(String(user?.createdAt)).toLocaleString("en-US", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: true,
+            })}
+          </p>
+        </div>
 
-          await fetch(`/api/users/addresses/${user?.id}`)
-               .then(response => {
-                    if (response.ok) return response.json();
-                    else throw new Error('Network response was not ok.');
-               })
-               .then(data => {
-                    if (data.status) {
-                         setUserAddresses(data.addresses);
-                         setIsLoading(false);
-                    } else {
-                         setIsError(true);
-                         setResponseMessage(data.message);
-                         setIsLoading(false);
-                    }
-               })
-               .catch(() => {
-                    setIsError(true);
-                    setResponseMessage('Failed to fetch user addresses. Please try again later.');
-                    setIsLoading(false);
-               });
-     }
+        <div className="container mx-auto px-4 lg:px-8 py-4">
+          <div className="flex gap-6">
+            <aside className="w-70 hidden lg:block shrink-0">
+              <div>
+                {isLoading && (
+                  <>
+                    <div className="flex animate-pulse items-center space-x-2">
+                      <div className="h-14 w-14 shrink-0 rounded-full bg-gray-200"></div>
+                      <div className="flex flex-1 flex-col space-y-2 py-1">
+                        <div className="h-4 w-3/4 rounded bg-gray-200"></div>
+                        <div className="h-4 rounded bg-gray-200"></div>
+                      </div>
+                    </div>
+                  </>
+                )}
 
-     const renderContent = () => {
-          switch (activeSection) {
-               case 'dashboard':
-                    return <ProfileContent
-                         user={userProfile}
-                         cities={cities}
-                         provinces={provinces}
-                         loadUserProfile={loadUserProfile}
-                         userInfoIsLoading={isLoading}
-                    />;
-               case 'orders':
-                    return <OrdersContent />;
-               case 'addresses':
-                    return <AddressesContent
-                         addressList={userAddresses}
-                         setAddress={setUserAddresses}
-                         cityList={cities}
-                         provinceList={provinces}
-                    />;
-               case 'wishlist':
-                    return <WishlistContent />;
-               case 'payment':
-                    return <PaymentContent />;
-          }
-     };
-
-     return (
-          <>
-               <HeaderComponent />
-
-               <ToastComponent />
-
-               <div className="min-h-screen">
-
-                    <header className="container mx-auto px-4 lg:px-8 py-4">
-                         <div className="mx-auto flex items-center justify-between">
-                              <h1 className="text-2xl font-inter-bold text-gray-900">My Account</h1>
-                              <button className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
-                                   <BreadcrumbsComponent list={[{ label: 'Home', href: '/' }, { label: 'My Account' }]} />
-                              </button>
-                         </div>
-                    </header>
-
-                    {isError && response && (
-                         <div className="container mx-auto px-4 lg:px-8 py-4">
-                              {isError && <p className="font-inter-regular text-[14px] inline-flex items-center gap-2 text-red-500"><IoMdInformationCircleOutline />{response}</p>}
-                         </div>
+                <div className="flex flex-col gap-3 pb-4 mb-4 border-b border-gray-200">
+                  <div className="font-inter-regular flex items-center gap-2">
+                    {!isLoading && (
+                      <>
+                        <img
+                          src={UserLogo}
+                          className="w-11 h-11 rounded-full"
+                        />
+                        <div style={{ lineHeight: "19px" }}>
+                          <h4 className="text-start text-[14px]">
+                            {userProfile?.firstName} {userProfile?.lastName}{" "}
+                          </h4>
+                          <p className="text-[13px] text-gray-500">
+                            {userProfile?.email}
+                          </p>
+                        </div>
+                      </>
                     )}
+                  </div>
+                </div>
 
-                    <div className="container mx-auto px-4 lg:px-8 text-end">
-                         <p className="font-inter-regular text-[13px] mt-2 text-gray-700 underline">Member since at {new Date(String(user?.createdAt)).toLocaleString('en-US', {
-                              year: 'numeric',
-                              month: 'long',
-                              day: 'numeric',
-                              hour: '2-digit',
-                              minute: '2-digit',
-                              hour12: true
-                         })}</p>
-                    </div>
+                <nav className="space-y-1">
+                  {navigationItems.map((item) => {
+                    const Icon = item.icon;
+                    const isActive = activeSection === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => setActiveSection(item.id)}
+                        className={`w-full flex items-center cursor-pointer gap-3 px-3 py-3 rounded-lg transition-colors ${
+                          isActive
+                            ? "bg-gray-50 text-black"
+                            : "text-gray-500 hover:bg-gray-50"
+                        }`}
+                      >
+                        <Icon size={20} />
+                        <span className="flex-1 text-left text-[14px] font-inter-medium">
+                          {item.label}
+                        </span>
+                        {item.badge && (
+                          <span className="bg-[#181818] text-white text-xs font-inter-regular inline-block px-2 py-0.5  rounded-full">
+                            {item.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </aside>
 
-                    <div className="container mx-auto px-4 lg:px-8 py-4">
-                         <div className="flex gap-6">
+            <main className="flex-1">{renderContent()}</main>
 
-                              <aside className="w-70 hidden lg:block shrink-0">
+            <div className="space-y-2">
+              <div className="w-60 hidden lg:block">
+                <div className="border border-[#e4e4e4] p-3 rounded-md">
+                  <h1 className="font-inter-medium">Hello world</h1>
+                  <p className="font-inter-regular text-[13px] text-gray-500">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                    Numquam architecto iusto rem veritatis nesciunt, nemo nobis
+                    fugiat aliquid ipsam facilis excepturi, placeat nostrum
+                    aperiam unde.
+                  </p>
+                  <button className="bg-[#181818] text-white font-inter-regular w-full mt-2 py-2 rounded-md text-[13px]">
+                    EXPLORE
+                  </button>
+                </div>
+              </div>
 
-                                   <div>
-                                        {isLoading &&
-                                             <>
-                                                  <div className="flex animate-pulse items-center space-x-2">
-                                                       <div className="h-14 w-14 shrink-0 rounded-full bg-gray-200"></div>
-                                                       <div className="flex flex-1 flex-col space-y-2 py-1">
-                                                            <div className="h-4 w-3/4 rounded bg-gray-200"></div>
-                                                            <div className="h-4 rounded bg-gray-200"></div>
-                                                       </div>
-                                                  </div>
-                                             </>
-                                        }
+              <div className="w-60 hidden lg:block">
+                <div className="border border-[#e4e4e4] p-3 rounded-md">
+                  <h1 className="font-inter-medium">Hello world</h1>
+                  <p className="font-inter-regular text-[13px] text-gray-500">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                    Numquam architecto iusto rem veritatis nesciunt, nemo nobis
+                    fugiat aliquid ipsam facilis excepturi, placeat nostrum
+                    aperiam unde.
+                  </p>
+                  <button className="bg-[#181818] text-white font-inter-regular w-full mt-2 py-2 rounded-md text-[13px]">
+                    EXPLORE
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-                                        <div className="flex flex-col gap-3 pb-4 mb-4 border-b border-gray-200">
-
-                                             <div className='font-inter-regular flex items-center gap-2'>
-
-                                                  {!isLoading && (
-                                                       <>
-                                                            <img src={UserLogo} className='w-11 h-11 rounded-full' />
-                                                            <div style={{ lineHeight: '19px' }}>
-                                                                 <h4 className='text-start text-[14px]'>{userProfile?.firstName} {userProfile?.lastName} </h4>
-                                                                 <p className='text-[13px] text-gray-500'>{userProfile?.email}</p>
-                                                            </div>
-                                                       </>
-                                                  )}
-
-                                             </div>
-                                        </div>
-
-                                        <nav className="space-y-1">
-                                             {navigationItems.map((item) => {
-                                                  const Icon = item.icon;
-                                                  const isActive = activeSection === item.id;
-                                                  return (
-                                                       <button
-                                                            key={item.id}
-                                                            onClick={() => setActiveSection(item.id)}
-                                                            className={`w-full flex items-center cursor-pointer gap-3 px-3 py-3 rounded-lg transition-colors ${isActive
-                                                                 ? 'bg-gray-50 text-black'
-                                                                 : 'text-gray-500 hover:bg-gray-50'
-                                                                 }`}
-                                                       >
-                                                            <Icon size={20} />
-                                                            <span className="flex-1 text-left text-[14px] font-inter-medium">{item.label}</span>
-                                                            {item.badge && (
-                                                                 <span className="bg-[#181818] text-white text-xs font-inter-regular inline-block px-2 py-0.5  rounded-full">
-                                                                      {item.badge}
-                                                                 </span>
-                                                            )}
-                                                       </button>
-                                                  );
-                                             })}
-                                        </nav>
-                                   </div>
-                              </aside>
-
-                              <main className="flex-1">
-                                   {renderContent()}
-                              </main>
-
-                              <div className="space-y-2">
-
-                                   <div className="w-60 hidden lg:block">
-                                        <div className="border border-[#e4e4e4] p-3 rounded-md">
-                                             <h1 className="font-inter-medium">Hello world</h1>
-                                             <p className="font-inter-regular text-[13px] text-gray-500">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Numquam architecto iusto rem veritatis nesciunt, nemo nobis fugiat aliquid ipsam facilis excepturi, placeat nostrum aperiam unde.</p>
-                                             <button className="bg-[#181818] text-white font-inter-regular w-full mt-2 py-2 rounded-md text-[13px]">EXPLORE</button>
-                                        </div>
-                                   </div>
-
-                                   <div className="w-60 hidden lg:block">
-                                        <div className="border border-[#e4e4e4] p-3 rounded-md">
-                                             <h1 className="font-inter-medium">Hello world</h1>
-                                             <p className="font-inter-regular text-[13px] text-gray-500">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Numquam architecto iusto rem veritatis nesciunt, nemo nobis fugiat aliquid ipsam facilis excepturi, placeat nostrum aperiam unde.</p>
-                                             <button className="bg-[#181818] text-white font-inter-regular w-full mt-2 py-2 rounded-md text-[13px]">EXPLORE</button>
-                                        </div>
-                                   </div>
-                              </div>
-                         </div>
-                    </div>
-               </div>
-
-               <FooterComponent />
-          </>
-     );
-}
+      <FooterComponent />
+    </>
+  );
+};
 
 export default ProfileView;
