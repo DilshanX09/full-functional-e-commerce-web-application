@@ -15,10 +15,13 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { useCart } from '../context/CartContext';
 import { toastComponentOptions } from '../util/Toast.options';
+import { useMetaInformation } from '../context/MetaInformationContext';
 
 const HeaderComponent = () => {
 
      const { isLoggedIn } = useUser();
+     const { fetchMetaInformation } = useMetaInformation();
+
      const [isOpen, setIsOpen] = useState<boolean>(false);
      const [query, setQuery] = useState<string>('')
      const panelRef = React.useRef<HTMLDivElement>(null);
@@ -68,6 +71,7 @@ const HeaderComponent = () => {
 
      React.useEffect(() => {
           loadCartItems();
+          fetchMetaInformation();
      }, []);
 
 
@@ -191,7 +195,7 @@ const HeaderComponent = () => {
 
                                         <div className="font-inter-medium" style={{ lineHeight: '18px' }}>
                                              <span className="text-black">My Cart</span>
-                                             <div className="text-[14px] text-neutral-500">Rs. {total.toLocaleString()}</div>
+                                             <div className="text-[14px] text-neutral-500">LKR {total.toLocaleString()}</div>
                                         </div>
                                    </div>
                               )}

@@ -14,15 +14,14 @@ import { AddressesContent } from "./profile-models/Address.content";
 import { WishlistContent } from "./profile-models/Wishlist.content";
 import { PaymentContent } from "./profile-models/Payment.content";
 
-import LoadingView from "./Loading.view";
 import { useUser } from "../context/UserContext";
 import type { User, UserAddress, UserProfile } from "../types/User.type";
-import { toast } from "react-toastify";
 import { IoMdInformationCircleOutline } from "react-icons/io";
 
 import UserLogo from '../assets/images/user.svg';
 import ToastComponent from "../components/Toast.component";
-import { toastComponentOptions } from "../util/Toast.options";
+import { useMetaInformation } from "../context/MetaInformationContext";
+import { isAuthorize } from "../util/Authorize.util";
 
 const navigationItems: { id: string, label: string, icon: React.ElementType, badge?: string }[] = [
      { id: 'dashboard', label: 'Dashboard', icon: BiUser },
@@ -37,37 +36,30 @@ const navigationItems: { id: string, label: string, icon: React.ElementType, bad
 
 const ProfileView = () => {
 
-     const { user, userId, isLoggedIn, setUser } = useUser();
      const navigate = useNavigate();
+
+     const { user, userId, setUser } = useUser();
+     const { cities, provinces } = useMetaInformation();
 
      const urlParams = new URLSearchParams(window.location.search);
 
      const [activeSection, setActiveSection] = React.useState<string>('dashboard');
      const [response, setResponseMessage] = React.useState<string>("");
-     const [provinces, setProvinces] = React.useState<{ id: number, name: string }[]>();
-     const [cities, setCities] = React.useState<{ id: number, name: string }[]>();
      const [isLoading, setIsLoading] = React.useState<boolean>(false);
      const [isError, setIsError] = React.useState<boolean>(false);
 
      const [userProfile, setUserProfile] = React.useState<UserProfile | null>(null);
      const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
 
-     const checkAuthorization = () => {
-          if (!isLoggedIn || !user?.id) {
-               navigate('/users/authenticate');
-               return false;
-          }
-          return true;
-     };
-
-     checkAuthorization();
-
      const fetchData = async () => {
-          setIsLoading(true);
-          await loadCities();
-          await loadProvinces();
-          await loadUserProfile();
-          await loadUserAddresses();
+          if (isAuthorize()) {
+               setIsLoading(true);
+               await loadUserProfile();
+               await loadUserAddresses();
+               return;
+          } else {
+               navigate('/users/authenticate');
+          }
      }
 
      React.useEffect(() => {
@@ -76,47 +68,6 @@ const ProfileView = () => {
           if (selectedTab) setActiveSection(selectedTab || 'dashboard');
      }, []);
 
-     const loadProvinces = async () => {
-          await fetch('/api/data/provinces')
-               .then(response => {
-                    if (response.ok) return response.json();
-                    else throw new Error('Network response was not ok.');
-               })
-               .then(data => {
-                    if (data.provinces) {
-                         setProvinces(data.provinces);
-                    } else {
-                         toast.error('Failed to loading provinces...', toastComponentOptions);
-                         setResponseMessage(data.message);
-                    }
-               })
-               .catch(() => {
-                    setIsLoading(false);
-                    setResponseMessage('Failed to fetch provinces. Please try again later.');
-               });
-     }
-
-     const loadCities = async () => {
-
-          await fetch('/api/data/cities')
-               .then(response => {
-                    if (response.ok) return response.json();
-                    else throw new Error('Network response was not ok.');
-               })
-               .then(data => {
-                    if (data.cities) {
-                         setCities(data.cities);
-                    }
-                    else {
-                         toast.error('Failed to loading cities...', toastComponentOptions);
-                         setResponseMessage(data.message);
-                    }
-               })
-               .catch(() => {
-                    setIsError(true);
-                    setResponseMessage('Failed to fetch cities. Please try again later.');
-               });
-     }
 
      const loadUserProfile = async () => {
 
@@ -186,6 +137,7 @@ const ProfileView = () => {
                          cities={cities}
                          provinces={provinces}
                          loadUserProfile={loadUserProfile}
+                         userInfoIsLoading={isLoading}
                     />;
                case 'orders':
                     return <OrdersContent />;
@@ -206,8 +158,6 @@ const ProfileView = () => {
      return (
           <>
                <HeaderComponent />
-
-               {isLoading && <LoadingView />}
 
                <ToastComponent />
 
@@ -242,10 +192,9 @@ const ProfileView = () => {
                     <div className="container mx-auto px-4 lg:px-8 py-4">
                          <div className="flex gap-6">
 
-                              <aside className="w-60 hidden lg:block shrink-0">
+                              <aside className="w-70 hidden lg:block shrink-0">
 
                                    <div>
-
                                         {isLoading &&
                                              <>
                                                   <div className="flex animate-pulse items-center space-x-2">
@@ -262,7 +211,7 @@ const ProfileView = () => {
 
                                              <div className='font-inter-regular flex items-center gap-2'>
 
-                                                  {!isLoading &&
+                                                  {!isLoading && (
                                                        <>
                                                             <img src={UserLogo} className='w-11 h-11 rounded-full' />
                                                             <div style={{ lineHeight: '19px' }}>
@@ -270,7 +219,7 @@ const ProfileView = () => {
                                                                  <p className='text-[13px] text-gray-500'>{userProfile?.email}</p>
                                                             </div>
                                                        </>
-                                                  }
+                                                  )}
 
                                              </div>
                                         </div>

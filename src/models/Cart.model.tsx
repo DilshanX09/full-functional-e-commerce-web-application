@@ -3,7 +3,7 @@ import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/re
 import { IoMdClose } from 'react-icons/io'
 import CartProductComponent from '../components/CartProduct.component.';
 import { useCart } from '../context/CartContext';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import EmptyCartImage from '../assets/images/empty-image.png';
 
 const CartModel = ({ cartIsOpen, setCartIsOpen }: { cartIsOpen: boolean, setCartIsOpen: (isOpen: boolean) => void }) => {
@@ -76,8 +76,9 @@ const CartModel = ({ cartIsOpen, setCartIsOpen }: { cartIsOpen: boolean, setCart
                                                   </div>
                                                   <p className="mt-0.5 text-sm font-inter-regular text-gray-500">Shipping and taxes calculated at checkout.</p>
                                                   <div className="mt-6">
-                                                       <a href="#" className="flex items-center justify-center rounded-md border border-transparent bg-[#181818] px-6 py-3 font-inter-medium text-white shadow-xs">Checkout
-                                                       </a>
+                                                       <Link to="/users/cart/checkout?_frm=model" className="flex items-center justify-center cursor-pointer rounded-md border border-transparent bg-[#181818] px-6 py-3 font-inter-medium text-white shadow-xs">
+                                                            Checkout
+                                                       </Link>
                                                   </div>
                                                   <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
                                                        <button

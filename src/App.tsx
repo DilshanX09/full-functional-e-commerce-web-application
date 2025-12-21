@@ -16,33 +16,35 @@ import './App.css';
 import { CartProvider } from './context/CartContext';
 import CheckoutView from './views/Checkout.view';
 import CategoryByProductsView from './views/CategorieByProducts.view';
+import { MetaInformationProvider } from './context/MetaInformationContext';
 
 const App = () => {
   return (
     <BrowserRouter>
-      <UserProvider>
-        <CartProvider>
-          <Routes>
-            <Route path="/" element={<HomeView />} />
-            <Route path="/users/authenticate" element={<AuthenticationView />} />
-            <Route path="/users/account-verification" element={<AccountVerificationView />} />
-            <Route path="/users/profile" element={<ProfileView />} />
-            <Route path="/users/change-password" element={<ChangePasswordView />} />
-            <Route path="/product/:id/:category/:title" element={<ProductView />} />
-            <Route path="/products/search/:page" element={<SearchView />} />
-            <Route path="/users/cart" element={<CartView />} />
-            <Route path="/users/cart/checkout" element={<CheckoutView />} />
-            <Route path="/products/category/:category/:page" element={<CategoryByProductsView />} />
-          </Routes>
-        </CartProvider>
-      </UserProvider>
+      <MetaInformationProvider>
+        <UserProvider>
+          <CartProvider>
+            <Routes>
+              <Route path="/" element={<HomeView />} />
+              <Route path="/users/authenticate" element={<AuthenticationView />} />
+              <Route path="/users/account-verification" element={<AccountVerificationView />} />
+              <Route path="/users/profile" element={<ProfileView />} />
+              <Route path="/users/change-password" element={<ChangePasswordView />} />
+              <Route path="/product/:id/:category/:title" element={<ProductView />} />
+              <Route path="/products/search/:page" element={<SearchView />} />
+              <Route path="/users/cart" element={<CartView />} />
+              <Route path="/users/cart/checkout" element={<CheckoutView />} />
+              <Route path="/products/category/:category/:page" element={<CategoryByProductsView />} />
+            </Routes>
+          </CartProvider>
+        </UserProvider>
+      </MetaInformationProvider>
 
       <Routes>
         <Route path="/admin-panel" element={<AdminPanelView />} />
         <Route path="/admins/authenticate" element={<AdminAuthenticationView />} />
         <Route path="/admins/verification" element={<VerificationScreen />} />
       </Routes>
-
     </BrowserRouter>
   );
 }
