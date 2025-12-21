@@ -2,12 +2,7 @@ import OTPInput from "react-otp-input";
 import Logo from "../assets/images/Dark-Logo.jpg";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import apiService from "../services/apiService";
 import LoadingView from "./Loading.view";
-
-interface LocationState {
-  email: string;
-}
 
 const AccountVerificationView = () => {
   const [code, setCode] = useState<string>("");
@@ -18,7 +13,7 @@ const AccountVerificationView = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const location = useLocation();
-  const { email } = (location.state as LocationState) || {};
+  const { email } = (location.state as { email: string }) || {};
 
   const navigator = useNavigate();
 
@@ -34,32 +29,37 @@ const AccountVerificationView = () => {
 
     setIsError(false);
 
-    await apiService
-      .post("/users-verification/verify-account", {
+    await fetch("/users-verification/verify-account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
         email: email,
         verificationCode: code,
-      })
+      }),
+    })
       .then((response) => {
-        if (response.data.status) {
-          setIsLoading(false);
-          setResponseMessage(response.data.message);
+        if (response.ok) return response.json();
+        else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        if (data.status) {
+          setResponseMessage(data.message);
           setIsError(false);
           navigator("/users/authenticate");
           return;
         } else {
-          setIsLoading(false);
-          setResponseMessage(response.data.message);
+          setResponseMessage(data.message);
           setIsError(true);
           return;
         }
       })
       .catch(() => {
-        setIsLoading(false);
         setResponseMessage(
           "An error occurred while processing your request. Please try again later."
         );
         setIsError(true);
-      });
+      })
+      .finally(() => setIsLoading(false));
   };
 
   return (
@@ -139,4 +139,5 @@ const AccountVerificationView = () => {
     </div>
   );
 };
+
 export default AccountVerificationView;
