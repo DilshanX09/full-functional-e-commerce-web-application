@@ -98,10 +98,7 @@ const CartView: React.FC = () => {
                 >
                   <div className="flex items-start gap-3">
                     <img
-                      src={
-                        "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                        item.imageUrl
-                      }
+                      src={import.meta.env.VITE_IMAGE_BASE_URL + item.imageUrl}
                       alt={item.title}
                       className="w-40 h-30 object-cover rounded-md"
                     />

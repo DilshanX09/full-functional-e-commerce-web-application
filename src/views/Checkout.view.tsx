@@ -58,9 +58,25 @@ const CheckoutView = () => {
       })
       .then((data) => {
         if (data.status) {
-          toast.success(data.message, toastComponentOptions);
-          loadUserAddresses();
-          refreshCart();
+          window.payhere.startPayment(data.paymentInfo);
+          window.payhere.onCompleted = (orderId: string) => {
+            console.log("Payment is completed, " + orderId);
+            loadUserAddresses();
+            refreshCart();
+          };
+          window.payhere.onError = () => {
+            toast.error(
+              "Payment process was interrupted. Please try again.",
+              toastComponentOptions
+            );
+          };
+          window.payhere.onDismissed = () => {
+            toast.info(
+              "You have dismissed the payment window.",
+              toastComponentOptions
+            );
+          };
+
           return;
         } else toast.error(data.message, toastComponentOptions);
       })
@@ -368,8 +384,7 @@ const CheckoutView = () => {
                       <div className="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-3xl">
                         <img
                           src={
-                            "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                            item.imageUrl
+                            import.meta.env.VITE_IMAGE_BASE_URL + item.imageUrl
                           }
                           alt={item.title}
                           className="w-full h-full"
@@ -542,12 +557,9 @@ const CheckoutView = () => {
                     index + 3
                   }`}
                 >
-                  <div className="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-3xl">
+                  <div className="w-18 h-18 bg-slate-100 rounded-xl flex items-center justify-center text-3xl">
                     <img
-                      src={
-                        "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                        item.imageUrl
-                      }
+                      src={import.meta.env.VITE_IMAGE_BASE_URL + item.imageUrl}
                       alt={item.title}
                       className="w-full h-full"
                     />

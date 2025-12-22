@@ -362,7 +362,7 @@ const HeaderNavigationLinksComponent = ({
                               <img
                                 className="w-40 h-40 object-cover p-2"
                                 src={
-                                  "http://localhost:5000\\sound-crafters\\api\\v1\\" +
+                                  import.meta.env.VITE_IMAGE_BASE_URL +
                                   p.imageUrls?.[0]
                                 }
                                 alt={p.title}

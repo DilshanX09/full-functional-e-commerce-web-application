@@ -104,10 +104,7 @@ const MiniProductCardComponent = ({
                 <div key={p.id} className="py-4 flex items-start gap-4">
                   <div className="w-25 h-25 rounded flex items-center justify-center">
                     <img
-                      src={
-                        "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                        p.imageUrl
-                      }
+                      src={import.meta.env.VITE_IMAGE_BASE_URL + p.imageUrl}
                       alt={p.title}
                       className="w-full h-full object-cover"
                     />

@@ -2,15 +2,12 @@ import { IoCloseOutline } from "react-icons/io5";
 import type { CartItem } from "../types/Cart.type";
 
 const CartProductComponent = ({ cartItem }: { cartItem: CartItem }) => {
-  const imageUrl =
-    "http://localhost:5000\\sound-crafters\\api\\v1\\" + cartItem.imageUrl;
-
   return (
     <li className="flex py-2 relative">
       <div className="size-35 shrink-0 overflow-hidden rounded-md">
         <div className="relative w-full h-fullrounded-md p-2">
           <img
-            src={imageUrl}
+            src={import.meta.env.VITE_IMAGE_BASE_URL + cartItem.imageUrl}
             alt={cartItem.title}
             className="w-full h-full object-cover"
           />

@@ -225,10 +225,7 @@ const ProductView = () => {
                       }`}
                     >
                       <img
-                        src={
-                          "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                          img
-                        }
+                        src={import.meta.env.VITE_IMAGE_BASE_URL + img}
                         alt=""
                         className="w-full h-full object-contain"
                       />
@@ -260,7 +257,7 @@ const ProductView = () => {
                   >
                     <img
                       src={
-                        "http://localhost:5000\\sound-crafters\\api\\v1\\" +
+                        import.meta.env.VITE_IMAGE_BASE_URL +
                         product?.imageUrls[selectedImage]
                       }
                       alt={product?.title}

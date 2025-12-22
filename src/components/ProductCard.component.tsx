@@ -50,10 +50,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
           onClick={goToPreview}
         >
           <img
-            src={
-              "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-              product.imageUrl
-            }
+            src={import.meta.env.VITE_IMAGE_BASE_URL + product.imageUrl}
             alt={product.title}
             className="w-full h-full object-contain"
           />
