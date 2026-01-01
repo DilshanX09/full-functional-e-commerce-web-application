@@ -27,16 +27,15 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
   };
 
   const goToPreview = () =>
-    (window.location.href = `/product/${
-      product.id
-    }/${product.categoryName.replace(/\s+/g, "-")}/${product.title.replace(
-      /\s+/g,
-      "-"
-    )}`);
+    (window.location.href = `/product/${product.id}/${product.categoryName
+      .replace(/\s+/g, "-")
+      .toLocaleLowerCase()}/${product.title
+      .replace(/\s+/g, "-")
+      .toLocaleLowerCase()}`);
 
   return (
     <>
-      <div className="group relative bg-white rounded-lg overflow-hidden hover:scale-105 transform transition-all duration-300 ease-out">
+      <div className="group border border-gray-100 relative bg-white rounded-lg overflow-hidden hover:shadow transform transition-all duration-300 ease-out">
         {generateModalIsOpen && (
           <LinkPreviewComponent
             generateModalIsOpen={generateModalIsOpen}
@@ -55,7 +54,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
             className="w-full h-full object-contain"
           />
 
-          <div className="absolute bottom-2 left-0 bg-gray-50 rounded-full px-2.5 py-1 flex items-center gap-1">
+          <div className="absolute top-2 left-2 bg-gray-50 rounded-full px-2.5 py-1 flex items-center gap-1">
             <IoIosStar className="text-[#F4E32C] mb-0.5" />
             <span className="font-inter-regular text-[12px] text-[#727272]">
               {product.averageRating}
@@ -67,8 +66,11 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
           </div>
         </div>
 
-        <div className="pb-2 cursor-pointer" onClick={goToPreview}>
-          <div className="flex gap-1 my-2">
+        <div className="pb-2 cursor-pointer px-3" onClick={goToPreview}>
+          <h3 className="font-inter-medium text-[17px] text-black mt-1">
+            {product.title}
+          </h3>
+          <div className="flex gap-1 my-1">
             <p className="bg-gray-50 text-gray-500 inline-flex px-2 py-0.5 rounded text-[12px] uppercase">
               {product.brandName}
             </p>
@@ -76,9 +78,6 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
               {product.categoryName}
             </p>
           </div>
-          <h3 className="font-inter-medium text-[17px] text-black mt-1">
-            {product.title}
-          </h3>
           <p className="font-inter-regular text-[13px] text-[#8e8e8e] mb-2 uppercase">
             {product.description}
           </p>

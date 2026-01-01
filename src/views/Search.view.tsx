@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import HeaderComponent from "../components/Header.component";
-import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 import FooterComponent from "../components/Footer.component";
 import BrandsComponent from "../components/Brands.component";
 import ProductCardComponent from "../components/ProductCard.component";
@@ -268,19 +267,6 @@ const SearchView = (): React.ReactNode => {
     <div className="bg-white min-h-screen w-full overflow-x-hidden">
       <HeaderComponent />
       <ToastComponent />
-
-      <div className="bg-[#f9f9f9] py-6">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between">
-            <h2 className="font-inter-medium text-lg sm:text-2xl text-black">
-              SHOP
-            </h2>
-            <BreadcrumbsComponent
-              list={[{ label: "Home", href: "/" }, { label: "Search" }]}
-            />
-          </div>
-        </div>
-      </div>
 
       <div className="container mx-auto px-4 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">

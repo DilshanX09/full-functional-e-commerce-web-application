@@ -1,4 +1,4 @@
-import CarouselComponent from "../components/Carousel.component";
+// import CarouselComponent from "../components/Carousel.component";
 import HeaderComponent from "../components/Header.component";
 import SubHeroSectionComponent from "../components/SubHeroSection.component";
 import CategoriesComponent from "../components/Categories.component";
@@ -15,6 +15,7 @@ import { toast } from "react-toastify";
 import NewslettersComponent from "../components/Newsletters.component";
 import ToastComponent from "../components/Toast.component";
 import { toastComponentOptions } from "../util/Toast.options";
+import StaticCategoriesComponent from "../components/StaticCategories.component";
 
 const HomeView = () => {
   const [productsIsLoading, setProductsIsLoading] =
@@ -45,22 +46,14 @@ const HomeView = () => {
   return (
     <div className="overflow-hidden">
       <ToastComponent />
-
       <HeaderComponent />
-      <CarouselComponent />
+      {/* <CarouselComponent /> */}
       <SubHeroSectionComponent />
+      <StaticCategoriesComponent />
       <CategoriesComponent />
-      <ProductListComponent
-        title="Products"
-        isLoading={productsIsLoading}
-        products={products}
-      />
+      <ProductListComponent isLoading={productsIsLoading} products={products} />
       <SpecialDealsCarouselComponent />
-      <ProductListComponent
-        title="Latest Products"
-        isLoading={productsIsLoading}
-        products={products}
-      />
+      <ProductListComponent isLoading={productsIsLoading} products={products} />
       <ServicesComponent />
       <CustomerFeedbackCardComponent />
       <EventComponent />

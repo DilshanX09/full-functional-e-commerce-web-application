@@ -2,6 +2,8 @@ import { FiSearch } from "react-icons/fi";
 import type { FormEvent } from "react";
 import type { Product } from "../types/Product.type";
 import { IoClose } from "react-icons/io5";
+import { useMetaInformation } from "../context/MetaInformationContext";
+import { CiCircleChevRight } from "react-icons/ci";
 
 type MiniProductCardProps = {
   setIsOpen: (e: boolean) => void;
@@ -20,6 +22,8 @@ const MiniProductCardComponent = ({
   onSubmit,
   filtered,
 }: MiniProductCardProps) => {
+  const { categories } = useMetaInformation();
+
   const searchHandler = () =>
     (window.location.href = `/products/search/1/?query=${query.replaceAll(
       "-",
@@ -53,7 +57,12 @@ const MiniProductCardComponent = ({
             >
               <div className="relative hidden md:block">
                 <select className="pl-4 pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
-                  <option>All Categories</option>
+                  <option>SHOP BY CATEGORIES</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.name}>
+                      {category.name}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div className="w-px h-6 bg-neutral-300 mx-3"></div>
@@ -77,25 +86,34 @@ const MiniProductCardComponent = ({
               <h4 className="text-black font-inter-medium">
                 Popular search terms
               </h4>
-              <div className="flex flex-wrap gap-2 mt-3 font-inter-regular">
-                <button
-                  onClick={() => setQuery("Mixers")}
-                  className="px-3 py-1 bg-neutral-100 rounded text-sm"
+              <div className="flex items-center justify-between mt-2">
+                <div className="flex flex-wrap gap-2 mt-3 font-inter-regular">
+                  <button
+                    onClick={() => setQuery("Mixers")}
+                    className="px-3 py-1 bg-neutral-100 rounded text-sm"
+                  >
+                    Mixers
+                  </button>
+                  <button
+                    onClick={() => setQuery("Speakers")}
+                    className="px-3 py-1 bg-neutral-100 rounded text-sm"
+                  >
+                    Speakers
+                  </button>
+                  <button
+                    onClick={() => setQuery("Amplifiers")}
+                    className="px-3 py-1 bg-neutral-100 rounded text-sm"
+                  >
+                    Amplifiers
+                  </button>
+                </div>
+                <div
+                  onClick={() => (window.location.href = "/products/search/1")}
+                  className="underline cursor-pointer inline-flex items-center gap-3 pt-2"
                 >
-                  Mixers
-                </button>
-                <button
-                  onClick={() => setQuery("Speakers")}
-                  className="px-3 py-1 bg-neutral-100 rounded text-sm"
-                >
-                  Speakers
-                </button>
-                <button
-                  onClick={() => setQuery("Amplifiers")}
-                  className="px-3 py-1 bg-neutral-100 rounded text-sm"
-                >
-                  Amplifiers
-                </button>
+                  <p>Deep Search</p>
+                  <CiCircleChevRight className="text-xl" />
+                </div>
               </div>
             </div>
 

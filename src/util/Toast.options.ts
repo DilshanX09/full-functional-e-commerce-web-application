@@ -25,6 +25,7 @@ export const toastComponentOptions: AlertToastOptions = {
   closeOnClick: true,
   pauseOnHover: false,
   draggable: true,
-  theme: "dark" as const,
+  theme: "light" as const,
   transition: Zoom,
+  className: "font-inter-medium text-sm",
 };

@@ -2,7 +2,7 @@ import type { Product } from "../types/Product.type";
 import ProductCardComponent from "./ProductCard.component";
 
 const ProductListComponent = ({
-  title = "Products",
+  title,
   isLoading = false,
   products = [],
 }: {
@@ -12,7 +12,7 @@ const ProductListComponent = ({
 }) => {
   return (
     <div className="container mx-auto px-4 lg:px-8">
-      <h1 className="text-lg font-inter-medium uppercase my-8">{title}</h1>
+      <h1 className="text-xl font-inter-bold uppercase my-8">{title}</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
         {isLoading &&
@@ -31,7 +31,7 @@ const ProductListComponent = ({
           ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-12">
+      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-2 mb-12">
         {!isLoading &&
           products.map((product) => (
             <ProductCardComponent key={product.id} product={product} />

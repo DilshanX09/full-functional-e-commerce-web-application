@@ -229,6 +229,7 @@ const CarouselComponent = () => {
                         <img
                           src={slide.image}
                           alt={slide.title}
+                          loading="lazy"
                           className="w-full h-full object-contain"
                           style={{
                             filter: isActive

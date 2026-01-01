@@ -1,0 +1,39 @@
+import mixer from "../assets/static-categories-images/sound-mixer.png";
+import speaker from "../assets/static-categories-images/speaker.png";
+import amplifier from "../assets/static-categories-images/amplifier.png";
+import headphone from "../assets/static-categories-images/headphones.png";
+import tool from "../assets/static-categories-images/tool.png";
+import subwoofer from "../assets/static-categories-images/subwoofer.png";
+import console from "../assets/static-categories-images/music-player.png";
+
+const StaticCategoriesComponent = () => {
+  return (
+    <div className="container mx-auto">
+      <div className="flex gap-4 p-6">
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={mixer} alt="Category 1" className="w-17 h-17" />
+        </div>
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={speaker} alt="Category 1" className="w-15 h-15" />
+        </div>
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={subwoofer} alt="Category 1" className="w-15 h-15" />
+        </div>
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={amplifier} alt="Category 1" className="w-17 h-17" />
+        </div>
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={headphone} alt="Category 1" className="w-15 h-15" />
+        </div>
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={tool} alt="Category 1" className="w-15 h-15" />
+        </div>
+        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+          <img src={console} alt="Category 1" className="w-15 h-15" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default StaticCategoriesComponent;

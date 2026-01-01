@@ -286,33 +286,39 @@ const ProfileView = () => {
 
             <main className="flex-1">{renderContent()}</main>
 
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="w-60 hidden lg:block">
-                <div className="border border-[#e4e4e4] p-3 rounded-md">
-                  <h1 className="font-inter-medium">Hello world</h1>
-                  <p className="font-inter-regular text-[13px] text-gray-500">
-                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                    Numquam architecto iusto rem veritatis nesciunt, nemo nobis
-                    fugiat aliquid ipsam facilis excepturi, placeat nostrum
-                    aperiam unde.
+                <div className="border border-gray-200 p-4 rounded-lg">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-2xl">🎉</span>
+                    <h3 className="font-inter-bold text-base text-gray-900">
+                      Limited Offer
+                    </h3>
+                  </div>
+                  <p className="font-inter-regular text-sm text-gray-600 mb-3">
+                    Get exclusive 30% discount on your next purchase. Valid for
+                    a limited time only!
                   </p>
-                  <button className="bg-[#181818] text-white font-inter-regular w-full mt-2 py-2 rounded-md text-[13px]">
-                    EXPLORE
+                  <button className="bg-gradient-to-r from-gray-900 to-gray-800 text-white font-inter-semibold w-full py-2.5 rounded-lg text-[13px] hover:shadow-lg transition-shadow">
+                    SHOP NOW
                   </button>
                 </div>
               </div>
 
               <div className="w-60 hidden lg:block">
-                <div className="border border-[#e4e4e4] p-3 rounded-md">
-                  <h1 className="font-inter-medium">Hello world</h1>
-                  <p className="font-inter-regular text-[13px] text-gray-500">
-                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                    Numquam architecto iusto rem veritatis nesciunt, nemo nobis
-                    fugiat aliquid ipsam facilis excepturi, placeat nostrum
-                    aperiam unde.
+                <div className="border border-gray-200 bg-gradient-to-br from-blue-50 to-white p-4 rounded-lg">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-2xl">💡</span>
+                    <h3 className="font-inter-bold text-base text-gray-900">
+                      Pro Tips
+                    </h3>
+                  </div>
+                  <p className="font-inter-regular text-sm text-gray-600 mb-3">
+                    Discover insider tips to maximize your savings and get the
+                    best deals on premium audio equipment.
                   </p>
-                  <button className="bg-[#181818] text-white font-inter-regular w-full mt-2 py-2 rounded-md text-[13px]">
-                    EXPLORE
+                  <button className="bg-blue-600 text-white font-inter-semibold w-full py-2.5 rounded-lg text-[13px] hover:bg-blue-700 transition-colors">
+                    LEARN MORE
                   </button>
                 </div>
               </div>
@@ -320,7 +326,6 @@ const ProfileView = () => {
           </div>
         </div>
       </div>
-
       <FooterComponent />
     </>
   );
