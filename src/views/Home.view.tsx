@@ -31,13 +31,15 @@ const HomeView = () => {
           throw new Error("Failed to fetch products");
         })
         .then((data) => {
-          if (data.status) setProducts(data.products);
-          return;
+          if (data.status) {
+            setProducts(data.products);
+            setProductsIsLoading(false);
+            return;
+          }
         })
         .catch(() =>
           toast.error("Failed to load products", toastComponentOptions)
-        )
-        .finally(() => setProductsIsLoading(false));
+        );
     };
 
     loadProducts();
