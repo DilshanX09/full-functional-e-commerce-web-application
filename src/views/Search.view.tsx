@@ -1,10 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { MdOutlineKeyboardArrowDown } from "react-icons/md";
 import HeaderComponent from "../components/Header.component";
-import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 import FooterComponent from "../components/Footer.component";
 import BrandsComponent from "../components/Brands.component";
-import NewsLattersComponent from "../components/Newsletters.component";
 import ProductCardComponent from "../components/ProductCard.component";
 import type { Product } from "../types/Product.type";
 import type { Brand, Category, Condition } from "../types/MetaInformation.type";
@@ -12,39 +10,33 @@ import FilterCheckbox from "../components/html-tag-component/FilterCheckbox.comp
 import { useNavigate, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import ToastComponent from "../components/Toast.component";
+import NewslettersComponent from "../components/Newsletters.component";
 
-const formatPrice = (price: number) => {
+const formatPrice = (price: number): string => {
   return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 };
 
-const SearchView: React.FC = () => {
+const SearchView = (): React.ReactNode => {
   const navigate = useNavigate();
   const { page } = useParams<{ page: string }>();
 
-  const [selectedCategories, setSelectedCategories] = React.useState<string[]>(
-    []
-  );
-  const [selectedStock, setSelectedStock] = React.useState<string[]>([]);
-  const [selectedConditions, setSelectedConditions] = React.useState<string[]>(
-    []
-  );
-  const [selectedBrands, setSelectedBrands] = React.useState<string[]>([]);
-  const [priceRange, setPriceRange] = React.useState<[number, number]>([
-    0, 1000000,
-  ]);
-  const [sortBy, setSortBy] = React.useState<
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [selectedStock, setSelectedStock] = useState<string[]>([]);
+  const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
+  const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 1000000]);
+  const [sortBy, setSortBy] = useState<
     "default" | "price_low" | "price_high" | "newest"
   >("default");
 
-  const [brands, setBrands] = React.useState<Brand[]>([]);
-  const [categories, setCategories] = React.useState<Category[]>([]);
-  const [conditions, setConditions] = React.useState<Condition[]>([]);
+  const [brands, setBrands] = useState<Brand[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [conditions, setConditions] = useState<Condition[]>([]);
 
-  const [productsIsLoading, setProductsIsLoading] =
-    React.useState<boolean>(false);
+  const [productsIsLoading, setProductsIsLoading] = useState<boolean>(false);
   const [metaInformationIsLoading, setMetaInformationIsLoading] =
-    React.useState<boolean>(false);
-  const [products, setProducts] = React.useState<Product[]>([]);
+    useState<boolean>(false);
+  const [products, setProducts] = useState<Product[]>([]);
 
   React.useEffect(() => {
     if (page) setCurrentPage(Number(page));
@@ -123,16 +115,16 @@ const SearchView: React.FC = () => {
       .finally(() => setProductsIsLoading(false));
   };
 
-  const itemsPerpage: number = 25;
+  const itemsPerPage: number = 25;
   const [currentPage, setCurrentPage] = React.useState<number>(1);
-  const totalPages: number = Math.ceil(products.length / itemsPerpage);
-  const start: number = (currentPage - 1) * itemsPerpage;
+  const totalPages: number = Math.ceil(products.length / itemsPerPage);
+  const start: number = (currentPage - 1) * itemsPerPage;
   const paginatedProducts: Product[] = products.slice(
     start,
-    start + itemsPerpage
+    start + itemsPerPage
   );
 
-  const handlePageChange = (page: number) => {
+  const handlePageChange = (page: number): void => {
     setCurrentPage(page);
     window.scrollTo(280, 280);
     const params = new URLSearchParams(window.location.search);
@@ -155,14 +147,14 @@ const SearchView: React.FC = () => {
 
   const toggleSection = (
     section: "categories" | "stock" | "price" | "condition" | "brands"
-  ) => {
+  ): void => {
     setExpandedSections((prev) => ({
       ...prev,
       [section]: !prev[section],
     }));
   };
 
-  const toggleCategory = (category: string) => {
+  const toggleCategory = (category: string): void => {
     setSelectedCategories((prev) =>
       prev.includes(category)
         ? prev.filter((c) => c !== category)
@@ -170,19 +162,19 @@ const SearchView: React.FC = () => {
     );
   };
 
-  const toggleBrand = (brand: string) => {
+  const toggleBrand = (brand: string): void => {
     setSelectedBrands((prev) =>
       prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
     );
   };
 
-  const toggleStock = (stock: string) => {
+  const toggleStock = (stock: string): void => {
     setSelectedStock((prev) =>
       prev.includes(stock) ? prev.filter((s) => s !== stock) : [...prev, stock]
     );
   };
 
-  const toggleCondition = (condition: string) => {
+  const toggleCondition = (condition: string): void => {
     setSelectedConditions((prev) =>
       prev.includes(condition)
         ? prev.filter((c) => c !== condition)
@@ -190,7 +182,7 @@ const SearchView: React.FC = () => {
     );
   };
 
-  const hasActiveFilters =
+  const hasActiveFilters: boolean =
     selectedCategories.length > 0 ||
     selectedStock.length > 0 ||
     selectedConditions.length > 0 ||
@@ -198,7 +190,11 @@ const SearchView: React.FC = () => {
     priceRange[0] !== 0 ||
     priceRange[1] !== 1000000;
 
-  const getActiveFilters = () => {
+  const getActiveFilters = (): Array<{
+    label: string;
+    type: "category" | "stock" | "condition" | "price" | "brand";
+    value: string;
+  }> => {
     const filters: Array<{
       label: string;
       type: "category" | "stock" | "condition" | "price" | "brand";
@@ -253,7 +249,7 @@ const SearchView: React.FC = () => {
   const removeFilter = (
     type: "category" | "stock" | "condition" | "price" | "brand",
     value: string
-  ) => {
+  ): void => {
     if (type === "category") {
       setSelectedCategories((prev) => prev.filter((c) => c !== value));
     } else if (type === "stock") {
@@ -270,21 +266,7 @@ const SearchView: React.FC = () => {
   return (
     <div className="bg-white min-h-screen w-full overflow-x-hidden">
       <HeaderComponent />
-
       <ToastComponent />
-
-      <div className="bg-[#f9f9f9] py-6">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between">
-            <h2 className="font-inter-medium text-lg sm:text-2xl text-black">
-              SHOP
-            </h2>
-            <BreadcrumbsComponent
-              list={[{ label: "Home", href: "/" }, { label: "Search" }]}
-            />
-          </div>
-        </div>
-      </div>
 
       <div className="container mx-auto px-4 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
@@ -488,7 +470,6 @@ const SearchView: React.FC = () => {
                             style={{ zIndex: priceRange[0] > 0 ? 0 : 3 }}
                           />
 
-                          {/* Max range input */}
                           <input
                             type="range"
                             min={0}
@@ -651,9 +632,7 @@ const SearchView: React.FC = () => {
       </div>
 
       <BrandsComponent />
-
-      <NewsLattersComponent />
-
+      <NewslettersComponent />
       <FooterComponent />
     </div>
   );

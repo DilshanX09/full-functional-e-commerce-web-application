@@ -2,12 +2,20 @@
  * this context used to load cities, provinces, and product conditions metadata*/
 
 import React, { createContext } from "react";
-import type { City, Condition, Province } from "../types/MetaInformation.type";
+import type {
+  Brand,
+  Category,
+  City,
+  Condition,
+  Province,
+} from "../types/MetaInformation.type";
 
 interface MetaInformationContextProps {
   cities: City[];
   provinces: Province[];
   productConditions: Condition[];
+  categories: Category[];
+  brands: Brand[];
   isLoading: boolean;
   errors: string[];
   fetchMetaInformation: () => Promise<void>;
@@ -22,12 +30,13 @@ export const MetaInformationProvider: React.FC<{
 }> = ({ children }) => {
   const [cities, setCities] = React.useState<City[]>([]);
   const [provinces, setProvinces] = React.useState<Province[]>([]);
+  const [categories, setCategories] = React.useState<Category[]>([]);
+  const [brands, setBrands] = React.useState<Brand[]>([]);
   const [productConditions, setProductConditions] = React.useState<Condition[]>(
     []
   );
 
   const [errors, setErrors] = React.useState<string[]>([]);
-
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
 
   const fetchMetaInformation = async (): Promise<void> => {
@@ -46,7 +55,7 @@ export const MetaInformationProvider: React.FC<{
    */
   const loadMetaInformation = async (): Promise<void> => {
     try {
-      const [cities, provinces, productConditions] = await Promise.all([
+      const [cities, provinces, metaData] = await Promise.all([
         fetch("/api/data/cities").then((res) => res.json()),
         fetch("/api/data/provinces").then((res) => res.json()),
         fetch("/api/products/meta-information").then((res) => res.json()),
@@ -54,7 +63,9 @@ export const MetaInformationProvider: React.FC<{
 
       setCities(cities.cities);
       setProvinces(provinces.provinces);
-      setProductConditions(productConditions.conditions);
+      setProductConditions(metaData.conditions);
+      setCategories(metaData.categories);
+      setBrands(metaData.brands);
     } catch (error) {
       setErrors((prevErrors) => [
         ...prevErrors,
@@ -68,7 +79,9 @@ export const MetaInformationProvider: React.FC<{
     <MetaInformationContext.Provider
       value={{
         cities,
+        brands,
         provinces,
+        categories,
         productConditions,
         isLoading,
         fetchMetaInformation,

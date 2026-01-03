@@ -10,6 +10,7 @@ import ProductsRegistrationScreen from "./admin-panel-models/admin-panel-screen/
 import LoadingView from "./Loading.view";
 import type { Brand, Category, Condition } from "../types/MetaInformation.type";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const AdminPanelView = () => {
   const navigate = useNavigate();
@@ -17,26 +18,25 @@ const AdminPanelView = () => {
   const [activeTab, setActiveTab] = React.useState<string>("Dashboard");
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
-  const [checkAdminSession, setCheckAdminSession] =
-    React.useState<boolean>(false);
+  const [adminSessionIsChecking, setAdminSessionIsChecking] =
+    React.useState<boolean>(true);
 
   const [brands, setBrands] = React.useState<Brand[]>([]);
   const [categories, setCategories] = React.useState<Category[]>([]);
   const [conditions, setConditions] = React.useState<Condition[]>([]);
 
   React.useEffect(() => {
-    setCheckAdminSession(true);
     fetch("/api/admin/session", {
       credentials: "include",
     })
       .then((res) => res.json())
       .then((data) => {
-        if (!data.loggedIn) {
-          navigate("/admins/authenticate");
-        } else {
-          setCheckAdminSession(false);
+        if (data.loggedIn) {
+          setAdminSessionIsChecking(false);
           fetchProductMetaInformation();
           return;
+        } else {
+          navigate("/admins/authenticate");
         }
       })
       .catch(() => {
@@ -51,7 +51,6 @@ const AdminPanelView = () => {
         if (response.ok) return response.json();
         else if (response.status === 401) {
           navigate("/admins/authenticate");
-          setIsLoading(false);
           return;
         } else throw new Error("Network response was not ok.");
       })
@@ -60,18 +59,13 @@ const AdminPanelView = () => {
           if (data.brands) setBrands(data.brands);
           if (data.categories) setCategories(data.categories);
           if (data.conditions) setConditions(data.conditions);
-          setIsLoading(false);
-          return;
-        } else {
-          setIsLoading(false);
           return;
         }
       })
-      .catch((error) => {
-        console.log(error);
-        setIsLoading(false);
-        return;
-      });
+      .catch(() => {
+        toast.error("Failed to fetch meta informations");
+      })
+      .finally(() => setIsLoading(false));
   };
 
   function renderContent() {
@@ -103,20 +97,14 @@ const AdminPanelView = () => {
     }
   }
 
-  if (checkAdminSession) return <LoadingView />;
+  if (adminSessionIsChecking || isLoading) return <LoadingView />;
 
   return (
     <>
-      <div>
-        {isLoading && <LoadingView />}
-
-        <SidebarComponent activeTab={activeTab} setActiveTab={setActiveTab} />
-
-        <div className="ml-80 flex flex-col min-h-screen">
-          <HeaderComponent />
-
-          {renderContent()}
-        </div>
+      <SidebarComponent activeTab={activeTab} setActiveTab={setActiveTab} />
+      <div className="ml-80 flex flex-col min-h-screen">
+        <HeaderComponent />
+        {renderContent()}
       </div>
     </>
   );

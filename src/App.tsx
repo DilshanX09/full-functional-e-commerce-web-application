@@ -45,7 +45,7 @@ const App = () => {
               />
               <Route path="/products/search/:page" element={<SearchView />} />
               <Route path="/users/cart" element={<CartView />} />
-              <Route path="/users/cart/checkout" element={<CheckoutView />} />
+              <Route path="/users/checkout" element={<CheckoutView />} />
               <Route
                 path="/products/category/:category/:page"
                 element={<CategoryByProductsView />}

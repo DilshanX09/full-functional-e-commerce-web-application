@@ -1,13 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { TbEditCircle } from "react-icons/tb";
 import type { Brand, Category } from "../../../../types/MetaInformation.type";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { MdDeleteOutline } from "react-icons/md";
 
 interface TableProps {
   headerList: { name: string }[];
   bodyList: Brand[] | Category[] | [];
-  actionButtons: {
+  actionButtons?: {
     editBtn?: boolean;
     deleteBtn?: boolean;
   };
@@ -16,7 +14,7 @@ interface TableProps {
 const Table: React.FC<TableProps> = ({
   headerList,
   bodyList,
-  actionButtons,
+  actionButtons = { editBtn: false, deleteBtn: false },
 }) => {
   return (
     <div className="">
@@ -92,7 +90,7 @@ const Table: React.FC<TableProps> = ({
               <td className="px-8 py-4 whitespace-nowrap font-inter-regular border-b border-[#e4e4e4]">
                 <div className="flex justify-center items-center gap-5">
                   <BsThreeDotsVertical className="cursor-pointer" />
-                  {actionButtons.editBtn && (
+                  {/* {actionButtons.editBtn && (
                     <button className="underline text-xl uppercase">
                       <TbEditCircle />
                     </button>
@@ -101,7 +99,7 @@ const Table: React.FC<TableProps> = ({
                     <button className="underline text-red-500 text-xl uppercase">
                       <MdDeleteOutline />
                     </button>
-                  )}
+                  )} */}
                 </div>
               </td>
             </tr>

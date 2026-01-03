@@ -31,6 +31,27 @@
   src: url("./assets/fonts/Inter_18pt-SemiBold.ttf") format("truetype");
 }
 
+/* Ubuntu font styles */
+@font-face {
+  font-family: ubuntu-bold;
+  src: url("./assets/fonts/Ubuntu-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: ubuntu-light;
+  src: url("./assets/fonts/Ubuntu-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: ubuntu-medium;
+  src: url("./assets/fonts/Ubuntu-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: ubuntu-regular;
+  src: url("./assets/fonts/Ubuntu-Regular.ttf") format("truetype");
+}
+
 @import "tailwindcss";
 
 /* custom colors */
@@ -47,6 +68,11 @@
   --font-inter-medium: inter-medium, sans-serif;
   --font-inter-regular: inter-regular, sans-serif;
   --font-inter-semi-bold: inter-semi-bold, sans-serif;
+
+  --font-ubuntu-bold: ubuntu-bold, sans-serif;
+  --font-ubuntu-light: ubuntu-light, sans-serif;
+  --font-ubuntu-medium: ubuntu-medium, sans-serif;
+  --font-ubuntu-regular: ubuntu-regular, sans-serif;
 }
 
 @layer utilities {

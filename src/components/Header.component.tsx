@@ -19,7 +19,7 @@ import { useMetaInformation } from "../context/MetaInformationContext";
 
 const HeaderComponent = () => {
   const { isLoggedIn } = useUser();
-  const { fetchMetaInformation } = useMetaInformation();
+  const { fetchMetaInformation, categories } = useMetaInformation();
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [query, setQuery] = useState<string>("");
@@ -94,10 +94,12 @@ const HeaderComponent = () => {
         >
           <div className="relative hidden md:block">
             <select className="pl-4 outline-none pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
-              <option>All Categories</option>
-              <option>Headphones</option>
-              <option>Speakers</option>
-              <option>Microphones</option>
+              <option>SHOP BY CATEGORY</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.name}>
+                  {category.name}
+                </option>
+              ))}
             </select>
           </div>
           <div className="w-px h-6 bg-neutral-300 mx-3"></div>
@@ -143,7 +145,12 @@ const HeaderComponent = () => {
 
       <div className="container lg:hidden py-4 px-4 mx-auto">
         <div className="flex justify-between items-center mb-3">
-          <img className="h-10" src={Logo} alt="#Sound-Crafters-Logo" />
+          <img
+            className="h-10 cursor-pointer"
+            src={Logo}
+            alt="#Sound-Crafters-Logo"
+            onClick={() => (window.location.href = "/")}
+          />
 
           <DropdownComponent
             list={[
@@ -159,7 +166,12 @@ const HeaderComponent = () => {
       <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex justify-between items-center">
           <div className="shrink-0">
-            <img className="h-11" src={Logo} alt="#Sound-Crafters-Logo" />
+            <img
+              src={Logo}
+              alt="#Sound-Crafters-Logo"
+              onClick={() => (window.location.href = "/")}
+              className="cursor-pointer h-11"
+            />
           </div>
 
           <SearchInputComponent />

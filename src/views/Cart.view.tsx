@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
 import HeaderComponent from "../components/Header.component";
 import { useCart } from "../context/CartContext";
@@ -9,6 +9,10 @@ import ToastComponent from "../components/Toast.component";
 import { Link } from "react-router-dom";
 import QuantityComponent from "../components/html-tag-component/Quantity.component";
 import BreadcrumbsComponent from "../components/Breadcrumbs.component";
+import { useUser } from "../context/UserContext";
+import { isAuthorize } from "../util/Authorize.util";
+import { toast } from "react-toastify";
+import { toastComponentOptions } from "../util/Toast.options";
 
 const CartView: React.FC = () => {
   const {
@@ -19,13 +23,44 @@ const CartView: React.FC = () => {
     total,
   } = useCart();
 
+  const { userId } = useUser();
+  const [deliveryFee, setDeliveryFee] = React.useState<number>(0);
+
+  React.useEffect(() => {
+    if (isAuthorize()) {
+      findUserDeliveryFee();
+    }
+  }, [userId]);
+
+  const findUserDeliveryFee = async (): Promise<void> => {
+    await fetch(`/api/checkout/${userId}/delivery-fee`)
+      .then((response) => {
+        if (response.ok) return response.json();
+        else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        if (data.status) {
+          setDeliveryFee(data.deliveryFee);
+          return;
+        } else {
+          toast.error(data.message, toastComponentOptions);
+          return;
+        }
+      })
+      .catch(() => {
+        toast.error(
+          "Failed to fetch delivery fee. Please try again later.",
+          toastComponentOptions
+        );
+      });
+  };
+
   return (
     <>
       <HeaderComponent />
-
       <ToastComponent />
 
-      <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <BreadcrumbsComponent
           list={[
             { label: "Home", href: "/" },
@@ -33,16 +68,10 @@ const CartView: React.FC = () => {
           ]}
         />
 
-        <h1 className="text-2xl font-inter-medium mt-10">Shopping cart</h1>
+        <h1 className="text-2xl font-inter-medium mt-6">Shopping cart</h1>
         <p className="text-sm text-gray-600">
           Take a moment to review products in your cart.
         </p>
-
-        {cartItemCount !== 0 && !cartItemsIsLoading && (
-          <p className="mt-6">
-            You currently have {cartItemCount} items in your cart.
-          </p>
-        )}
 
         {!cartItemsIsLoading && cartItemCount === 0 && (
           <div className="col-span-full flex flex-col items-center py-10">
@@ -94,21 +123,18 @@ const CartView: React.FC = () => {
               {cartItems.map((item, index) => (
                 <div
                   key={index}
-                  className="p-3 border border-gray-200 rounded-lg relative"
+                  className="p-3 border border-gray-100 relative rounded-lg"
                 >
                   <div className="flex items-start gap-3">
                     <img
-                      src={
-                        "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                        item.imageUrl
-                      }
+                      src={import.meta.env.VITE_IMAGE_BASE_URL + item.imageUrl}
                       alt={item.title}
                       className="w-40 h-30 object-cover rounded-md"
                     />
 
                     <IoCloseOutline
                       onClick={() => removeProductInCart(item.cartId)}
-                      className="absolute top-3 right-3 text-3xl bg-red-100 text-red-500 rounded-full p-1.5 cursor-pointer"
+                      className="absolute top-3 right-3 text-3xl border border-gray-300 rounded-full p-1.5 cursor-pointer"
                     />
 
                     <div className="w-full mt-1">
@@ -142,7 +168,7 @@ const CartView: React.FC = () => {
           </div>
 
           <div
-            className={`lg:col-span-3 border max-h-[600px] border-gray-200 p-5 rounded-lg relative ${
+            className={`lg:col-span-3 border max-h-[600px] border-gray-100 p-4 rounded-lg relative ${
               cartItemCount === 0 && "border-none"
             }`}
           >
@@ -154,7 +180,7 @@ const CartView: React.FC = () => {
 
                 <div className="animate-pulse w-full h-10 mt-3 bg-gray-100 rounded-full" />
 
-                <hr className="my-3 text-gray-200" />
+                <hr className="h-px my-8 bg-neutral-200 border-0" />
               </div>
             )}
 
@@ -182,7 +208,7 @@ const CartView: React.FC = () => {
             )}
 
             {!cartItemsIsLoading && cartItemCount > 0 && (
-              <div className="mb-5 min-h-[450px]">
+              <div className="mb-5 min-h-[480px]">
                 <div>
                   <h2 className="text-lg font-inter-medium">Discount Code</h2>
                   <p className="text-sm text-gray-600 mt-1">
@@ -195,7 +221,7 @@ const CartView: React.FC = () => {
                   />
                 </div>
 
-                <div className="h-0.5 border my-6 border-gray-200" />
+                <hr className="h-px my-5 bg-neutral-200 border-0" />
 
                 <h2 className="text-lg font-inter-medium mt-4">
                   Order Summary
@@ -213,7 +239,7 @@ const CartView: React.FC = () => {
                 <div className="mt-3 flex justify-between items-center">
                   <span className="font-inter-medium">Delivery fee</span>
                   <span className="font-inter-medium">
-                    LKR {(2500).toLocaleString()}
+                    LKR {deliveryFee.toLocaleString()}
                   </span>
                 </div>
                 <div className="mt-3 flex justify-between items-center">
@@ -221,16 +247,16 @@ const CartView: React.FC = () => {
                   <span className="font-inter-medium">LKR 0</span>
                 </div>
 
-                <div className="my-6 border border-gray-200" />
+                <hr className="h-px my-3 bg-neutral-200 border-0" />
 
                 <div className="mt-3 flex justify-between items-center">
                   <span className="font-inter-medium">Subtotal</span>
                   <span className="font-inter-medium">
-                    LKR {(total + 2500).toLocaleString()}
+                    LKR {(total + deliveryFee).toLocaleString()}
                   </span>
                 </div>
 
-                <Link to="/users/cart/checkout?_frm=cart">
+                <Link to="/users/checkout?_frm=cart">
                   <button className="absolute cursor-pointer bottom-5 left-5 right-5 bg-[#212121] text-white py-3 rounded-full text-sm font-inter-medium">
                     Proceed to Checkout
                   </button>

@@ -28,6 +28,7 @@ const CheckoutView = () => {
   const [pageIsLoading, setPageIsLoading] = React.useState<boolean>(true);
 
   const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
+  const [deliveryFee, setDeliveryFee] = React.useState<number>(0);
 
   const [addressIsLoading, setAddressIsLoading] = React.useState<boolean>(true);
   const [viewMoreProducts, setViewMoreProducts] = useState<boolean>(false);
@@ -58,9 +59,26 @@ const CheckoutView = () => {
       })
       .then((data) => {
         if (data.status) {
-          toast.success(data.message, toastComponentOptions);
-          loadUserAddresses();
-          refreshCart();
+          console.log(data);
+          window.payhere.startPayment(data.paymentInfo);
+          window.payhere.onCompleted = (orderId: string) => {
+            console.log("Payment is completed, " + orderId);
+            loadUserAddresses();
+            refreshCart();
+          };
+          window.payhere.onError = () => {
+            toast.error(
+              "Payment process was interrupted. Please try again.",
+              toastComponentOptions
+            );
+          };
+          window.payhere.onDismissed = () => {
+            toast.info(
+              "You have dismissed the payment window.",
+              toastComponentOptions
+            );
+          };
+
           return;
         } else toast.error(data.message, toastComponentOptions);
       })
@@ -94,10 +112,34 @@ const CheckoutView = () => {
       });
   };
 
+  const findUserDeliveryFee = async (): Promise<void> => {
+    await fetch(`/api/checkout/${userId}/delivery-fee`)
+      .then((response) => {
+        if (response.ok) return response.json();
+        else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        if (data.status) {
+          setDeliveryFee(data.deliveryFee);
+          return;
+        } else {
+          toast.error(data.message, toastComponentOptions);
+          return;
+        }
+      })
+      .catch(() => {
+        toast.error(
+          "Failed to fetch delivery fee. Please try again later.",
+          toastComponentOptions
+        );
+      });
+  };
+
   React.useEffect(() => {
     setPageIsLoading(true);
     if (isAuthorize()) {
       loadUserAddresses();
+      findUserDeliveryFee();
       setPageIsLoading(false);
       return;
     } else window.location.href = "/";
@@ -368,8 +410,7 @@ const CheckoutView = () => {
                       <div className="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-3xl">
                         <img
                           src={
-                            "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                            item.imageUrl
+                            import.meta.env.VITE_IMAGE_BASE_URL + item.imageUrl
                           }
                           alt={item.title}
                           className="w-full h-full"
@@ -443,12 +484,12 @@ const CheckoutView = () => {
                       <div className="flex justify-between">
                         <span>Shipping</span>
                         <span className="font-medium">
-                          LKR {(2500).toLocaleString()}
+                          LKR {deliveryFee.toLocaleString()}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span>Discount</span>
-                        <span className="font-medium">N / A</span>
+                        <span className="font-medium">N/A</span>
                       </div>
                     </div>
                   )}
@@ -469,7 +510,7 @@ const CheckoutView = () => {
                       Total
                     </span>
                     <span className="text-2xl font-inter-bold text-slate-900">
-                      LKR {(total + 2500).toLocaleString()}
+                      LKR {(total + deliveryFee).toLocaleString()}
                     </span>
                   </div>
                 )}
@@ -542,12 +583,9 @@ const CheckoutView = () => {
                     index + 3
                   }`}
                 >
-                  <div className="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center text-3xl">
+                  <div className="w-18 h-18 bg-slate-100 rounded-xl flex items-center justify-center text-3xl">
                     <img
-                      src={
-                        "http://localhost:5000\\sound-crafters\\api\\v1\\" +
-                        item.imageUrl
-                      }
+                      src={import.meta.env.VITE_IMAGE_BASE_URL + item.imageUrl}
                       alt={item.title}
                       className="w-full h-full"
                     />

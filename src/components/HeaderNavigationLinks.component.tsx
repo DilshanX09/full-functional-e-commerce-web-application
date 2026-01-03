@@ -4,7 +4,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { HiOutlineBars3BottomRight } from "react-icons/hi2";
 import { IoClose } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-import type { Brand, Category } from "../types/MetaInformation.type";
+import { useMetaInformation } from "../context/MetaInformationContext";
 
 const HeaderNavigationLinksComponent = ({
   products,
@@ -25,34 +25,7 @@ const HeaderNavigationLinksComponent = ({
   const productsButtonRef = React.useRef<HTMLAnchorElement | null>(null);
   const [openMenu, setOpenMenu] = React.useState<string | null>(null);
 
-  const [isLoading, setIsLoading] = React.useState<boolean>(false);
-  const [brands, setBrands] = React.useState<Brand[]>([]);
-  const [categories, setCategories] = React.useState<Category[]>([]);
-
-  React.useEffect(() => {
-    fetchProductMetaInformation();
-  }, []);
-
-  const fetchProductMetaInformation = async () => {
-    setIsLoading(true);
-    await fetch("/api/products/meta-information")
-      .then((response) => {
-        if (response.ok) return response.json();
-        else throw new Error("Network response was not ok.");
-      })
-      .then((data) => {
-        if (data.status) {
-          if (data.brands) setBrands(data.brands);
-          if (data.categories) setCategories(data.categories);
-          return;
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-        return;
-      })
-      .finally(() => setIsLoading(false));
-  };
+  const { brands, categories, isLoading } = useMetaInformation();
 
   const onMouseDownNav = (e: React.MouseEvent) => {
     if (!navScrollRef.current) return;
@@ -132,7 +105,7 @@ const HeaderNavigationLinksComponent = ({
 
   return (
     <>
-      <div className="md:block border-t border-neutral-100 border-b dark:border-neutral-700">
+      <div className="md:block border-neutral-100 dark:border-neutral-700 border-t border-b md:border-none my-3">
         <div
           ref={navScrollRef}
           onMouseDown={onMouseDownNav}
@@ -142,29 +115,36 @@ const HeaderNavigationLinksComponent = ({
           onTouchStart={onTouchStartNav}
           onTouchMove={onTouchMoveNav}
           onTouchEnd={onTouchEndNav}
-          className={`container no-scrollbar overflow-x-auto mx-auto px-4 sm:px-6 lg:px-8 py-4 ${
+          className={`container no-scrollbar overflow-x-auto mx-auto sm:px-6 lg:px-8 ${
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
-          <div className="flex justify-between items-center text-sm font-inter-medium">
+          <div className="inline-flex text-sm font-inter-medium md:bg-[#212121] md:px-10 md:py-4 md:rounded-full">
             <div className="flex items-center space-x-8">
-              <button className="flex items-center space-x-2 transition-colors">
+              <button className="flex items-center space-x-2 transition-color text-white">
                 <HiOutlineBars3BottomRight className="text-2xl mt-1 cursor-pointer" />
 
                 <select className="text-[14px] outline-none pr-5 font-inter-regular">
-                  <option className="text-left">SHOP BY CATEGORY</option>
+                  <option className="text-left text-black">
+                    SHOP BY CATEGORY
+                  </option>
 
                   {categories.map((c, index) => (
-                    <option key={index} className="text-left">
+                    <option key={index} className="text-left text-black">
                       {c.name}
                     </option>
                   ))}
                 </select>
               </button>
+
               <div className="w-px h-5 bg-neutral-300 dark:bg-neutral-600"></div>
               <nav className="flex items-center cursor-pointer space-x-8 relative">
-                <p onClick={() => navigate("/")}>HOME</p>
-                <a href="#">SHOP</a>
+                <p onClick={() => navigate("/")} className="text-white">
+                  HOME
+                </p>
+                <a href="#" className="text-white">
+                  SHOP
+                </a>
                 <div className="relative">
                   <button
                     ref={menuButtonRef}
@@ -178,7 +158,7 @@ const HeaderNavigationLinksComponent = ({
                         openMenu === "categories" ? null : "categories"
                       );
                     }}
-                    className="inline-flex items-center cursor-pointer"
+                    className="inline-flex items-center cursor-pointer text-white"
                   >
                     CATEGORIES
                   </button>
@@ -301,7 +281,7 @@ const HeaderNavigationLinksComponent = ({
                       e.preventDefault();
                       setOpenMenu(openMenu === "products" ? null : "products");
                     }}
-                    className="inline-flex items-center cursor-pointer"
+                    className="inline-flex items-center cursor-pointer text-white"
                   >
                     PRODUCTS
                   </a>
@@ -362,7 +342,7 @@ const HeaderNavigationLinksComponent = ({
                               <img
                                 className="w-40 h-40 object-cover p-2"
                                 src={
-                                  "http://localhost:5000\\sound-crafters\\api\\v1\\" +
+                                  import.meta.env.VITE_IMAGE_BASE_URL +
                                   p.imageUrls?.[0]
                                 }
                                 alt={p.title}
@@ -397,10 +377,12 @@ const HeaderNavigationLinksComponent = ({
                   </div>
                 </div>
 
-                <a href="#">DEALS</a>
+                <a href="#" className="text-white">
+                  DEALS
+                </a>
               </nav>
             </div>
-            <div className="items-center md:hidden text-gray-500 cursor-pointer underline font-inter-medium space-x-2 hidden lg:flex">
+            {/* <div className="items-center md:hidden text-gray-500 cursor-pointer underline font-inter-medium space-x-2 hidden lg:flex">
               <span
                 onClick={() => {
                   window.location.href = "/products/search/1";
@@ -408,7 +390,7 @@ const HeaderNavigationLinksComponent = ({
               >
                 Deep Search
               </span>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

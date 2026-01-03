@@ -10,13 +10,13 @@ interface ToastComponentProps {
     | "top-center"
     | "bottom-center";
   autoCloseDuration?: number;
-  theme?: "white" | "dark";
+  theme?: "light" | "dark";
 }
 
 const ToastComponent: React.FC<ToastComponentProps> = ({
   position = "bottom-right",
   autoCloseDuration = 2000,
-  theme = "dark",
+  theme = "light",
 }) => {
   return (
     <ToastContainer
