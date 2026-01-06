@@ -17,6 +17,7 @@ import { CartProvider } from "./context/CartContext";
 import CheckoutView from "./views/Checkout.view";
 import CategoryByProductsView from "./views/CategorieByProducts.view";
 import { MetaInformationProvider } from "./context/MetaInformationContext";
+import InvoiceView from "./views/Invoice.view";
 
 const App = () => {
   return (
@@ -50,6 +51,7 @@ const App = () => {
                 path="/products/category/:category/:page"
                 element={<CategoryByProductsView />}
               />
+              <Route path="/order/invoice/:orderId" element={<InvoiceView />} />
             </Routes>
           </CartProvider>
         </UserProvider>

@@ -34,10 +34,14 @@ const CheckoutView = () => {
   const [viewMoreProducts, setViewMoreProducts] = useState<boolean>(false);
   const [agreedToTerms, setAgreedToTerms] = useState<boolean>(false);
 
+  const [paymentProcessing, setPaymentProcessing] =
+    React.useState<boolean>(false);
+
   const [newAddressInformation, setNewAddressInformation] =
     React.useState<UserAddress>({} as UserAddress);
 
   const handleSubmit = async () => {
+    setPaymentProcessing(true);
     const payload = {
       lineOne: newAddressInformation.lineOne || null,
       lineTwo: newAddressInformation.lineTwo || null,
@@ -65,6 +69,7 @@ const CheckoutView = () => {
             console.log("Payment is completed, " + orderId);
             loadUserAddresses();
             refreshCart();
+            window.location.href = `/order/invoice/${orderId.replace("#", "")}`;
           };
           window.payhere.onError = () => {
             toast.error(
@@ -87,7 +92,8 @@ const CheckoutView = () => {
           "Internal server error. Please try again later.",
           toastComponentOptions
         )
-      );
+      )
+      .finally(() => setPaymentProcessing(false));
   };
 
   const loadUserAddresses = async (): Promise<void> => {
@@ -477,14 +483,25 @@ const CheckoutView = () => {
                     <div className="space-y-2">
                       <div className="flex justify-between">
                         <span>Subtotal</span>
-                        <span className="font-medium">
-                          LKR {total.toLocaleString()}
+                        <span className="font-bold">
+                          LKR{" "}
+                          {total?.toLocaleString("en-LK", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
                         </span>
                       </div>
                       <div className="flex justify-between">
                         <span>Shipping</span>
-                        <span className="font-medium">
-                          LKR {deliveryFee.toLocaleString()}
+                        <span className="font-bold">
+                          LKR{" "}
+                          {(deliveryFee * cartItemCount)?.toLocaleString(
+                            "en-LK",
+                            {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            }
+                          )}
                         </span>
                       </div>
                       <div className="flex justify-between">
@@ -510,7 +527,14 @@ const CheckoutView = () => {
                       Total
                     </span>
                     <span className="text-2xl font-inter-bold text-slate-900">
-                      LKR {(total + deliveryFee).toLocaleString()}
+                      LKR{" "}
+                      {(total + deliveryFee * cartItemCount)?.toLocaleString(
+                        "en-LK",
+                        {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        }
+                      )}
                     </span>
                   </div>
                 )}
@@ -529,7 +553,7 @@ const CheckoutView = () => {
                         : "bg-slate-100 text-slate-500 cursor-not-allowed"
                     }`}
                   >
-                    Pay Now
+                    {paymentProcessing ? "Processing..." : "Proceed to Pay"}
                   </button>
                 )}
 
