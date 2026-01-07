@@ -31,6 +31,9 @@ import UserLogo from "../assets/images/user.svg";
 import ToastComponent from "../components/Toast.component";
 import { useMetaInformation } from "../context/MetaInformationContext";
 import { isAuthorize } from "../util/Authorize.util";
+import type { Order } from "../types/Order.type";
+import { toast } from "react-toastify";
+import { toastComponentOptions } from "../util/Toast.options";
 
 const navigationItems: {
   id: string;
@@ -65,12 +68,14 @@ const ProfileView = () => {
     null
   );
   const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
+  const [orders, setOrders] = React.useState<Order[]>([]);
 
   const fetchData = async () => {
     if (isAuthorize()) {
       setIsLoading(true);
       await loadUserProfile();
       await loadUserAddresses();
+      await loadRecentOrders();
       return;
     } else {
       navigate("/users/authenticate");
@@ -142,6 +147,23 @@ const ProfileView = () => {
       });
   };
 
+  const loadRecentOrders = async (): Promise<void> => {
+    setIsLoading(true);
+    await fetch(`/api/orders/${userId}/recent-orders`)
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.status) setOrders(data.orders);
+        navigationItems.at(1)!.badge = data.orders.length.toString();
+        return;
+      })
+      .catch(() => {
+        toast.error("Failed to load recent orders.", toastComponentOptions);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   const renderContent = () => {
     switch (activeSection) {
       case "dashboard":
@@ -155,7 +177,7 @@ const ProfileView = () => {
           />
         );
       case "orders":
-        return <OrdersContent />;
+        return <OrdersContent isLoading={isLoading} orders={orders} />;
       case "addresses":
         return (
           <AddressesContent
@@ -261,7 +283,10 @@ const ProfileView = () => {
                     return (
                       <button
                         key={item.id}
-                        onClick={() => setActiveSection(item.id)}
+                        onClick={() => {
+                          setActiveSection(item.id);
+                          navigate(`/users/profile?tab=${item.id}`);
+                        }}
                         className={`w-full flex items-center cursor-pointer gap-3 px-3 py-3 rounded-lg transition-colors ${
                           isActive
                             ? "bg-gray-50 text-black"
