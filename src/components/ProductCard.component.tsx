@@ -19,7 +19,6 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
     category: string,
     title: string
   ): void => {
-    console.log("[LOG]: Generating link :", productId);
     setGenerateModalIsOpen(true);
     setProductsLink(
       `http://localhost:5173/product/${productId}/${category}/${title}`

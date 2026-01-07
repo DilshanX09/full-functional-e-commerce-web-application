@@ -61,6 +61,7 @@ export const OrdersContent = ({
                   {order.status}
                 </span>
               </div>
+
               <div className="flex items-center justify-between pt-3 border-t border-gray-100">
                 <p className="font-inter-medium text-gray-900">
                   Total: LKR{" "}
@@ -69,15 +70,18 @@ export const OrdersContent = ({
                     maximumFractionDigits: 2,
                   })}
                 </p>
-                <button
-                  onClick={() =>
-                    (window.location.href =
-                      "/order/invoice/" + "00" + order.orderId)
-                  }
-                  className="text-gray-600 underline font-medium text-sm"
-                >
-                  View Details
-                </button>
+
+                {order.status === "COMPLETED" && (
+                  <button
+                    onClick={() =>
+                      (window.location.href =
+                        "/order/invoice/" + "00" + order.orderId)
+                    }
+                    className="text-gray-600 underline font-medium text-sm cursor-pointer"
+                  >
+                    View Details
+                  </button>
+                )}
               </div>
             </div>
           ))}
