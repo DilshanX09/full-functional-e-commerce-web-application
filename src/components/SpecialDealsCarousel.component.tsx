@@ -180,26 +180,30 @@ const SpecialDealsCarouselComponent = ({
                         Rs. {(product.price + 10000).toLocaleString()}
                       </span>
                       <span className="text-xl font-inter-medium text-white">
-                        Rs. {product.price.toLocaleString()}.00
+                        Rs.{" "}
+                        {product.price.toLocaleString("en-LK", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3 text-xs font-inter-medium text-white pt-2">
                     <div className="flex flex-col items-center bg-[#2a2a2a] rounded-lg px-4 py-2">
-                      <span className="text-lg">20</span>
+                      <span className="text-lg">22</span>
                       <span className="text-[10px] text-gray-400">DAYS</span>
                     </div>
                     <div className="flex flex-col items-center bg-[#2a2a2a] rounded-lg px-4 py-2">
-                      <span className="text-lg">20</span>
+                      <span className="text-lg">22</span>
                       <span className="text-[10px] text-gray-400">HRS</span>
                     </div>
                     <div className="flex flex-col items-center bg-[#2a2a2a] rounded-lg px-4 py-2">
-                      <span className="text-lg">08</span>
+                      <span className="text-lg">22</span>
                       <span className="text-[10px] text-gray-400">MIN</span>
                     </div>
                     <div className="flex flex-col items-center bg-[#2a2a2a] rounded-lg px-4 py-2">
-                      <span className="text-lg">7</span>
+                      <span className="text-lg">22</span>
                       <span className="text-[10px] text-gray-400">SEC</span>
                     </div>
                   </div>

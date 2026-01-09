@@ -34,7 +34,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
 
   return (
     <>
-      <div className="group border border-gray-100 relative bg-white rounded-lg overflow-hidden hover:shadow transform transition-all duration-300 ease-out">
+      <div className="group relative bg-white rounded-lg overflow-hidden">
         {generateModalIsOpen && (
           <LinkPreviewComponent
             generateModalIsOpen={generateModalIsOpen}
@@ -44,7 +44,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
         )}
 
         <div
-          className="rounded-[7px] p-3 cursor-pointer relative aspect-square mb-2"
+          className="rounded-[7px] p-6 cursor-pointer relative aspect-square mb-2 border border-gray-100"
           onClick={goToPreview}
         >
           <img
@@ -53,7 +53,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
             className="w-full h-full object-contain"
           />
 
-          <div className="absolute top-2 left-2 bg-gray-50 rounded-full px-2.5 py-1 flex items-center gap-1">
+          <div className="absolute bottom-2 left-2 border border-gray-100 rounded-full px-2.5 py-1 flex items-center gap-1">
             <IoIosStar className="text-[#F4E32C] mb-0.5" />
             <span className="font-inter-regular text-[12px] text-[#727272]">
               {product.averageRating}
@@ -65,23 +65,19 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
           </div>
         </div>
 
-        <div className="pb-2 cursor-pointer px-3" onClick={goToPreview}>
+        <div className="pb-2 cursor-pointer" onClick={goToPreview}>
           <h3 className="font-inter-medium text-[17px] text-black mt-1">
             {product.title}
           </h3>
-          <div className="flex gap-1 my-1">
-            <p className="bg-gray-50 text-gray-500 inline-flex px-2 py-0.5 rounded text-[12px] uppercase">
-              {product.brandName}
-            </p>
-            <p className="bg-gray-50 text-gray-500 inline-flex px-2 py-0.5 rounded text-[12px] uppercase">
-              {product.categoryName}
-            </p>
-          </div>
-          <p className="font-inter-regular text-[13px] text-[#8e8e8e] mb-2 uppercase">
+          <p className="font-inter-regular text-[13px] mb-2 text-[#8e8e8e] uppercase">
             {product.description}
           </p>
-          <p className="font-inter-medium text-[14px] text-black">
-            Rs. {product?.price?.toLocaleString()} .00
+          <p className="font-inter-medium text-black">
+            LKR{" "}
+            {product?.price?.toLocaleString("en-LK", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
           </p>
         </div>
 

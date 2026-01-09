@@ -1,4 +1,3 @@
-// import CarouselComponent from "../components/Carousel.component";
 import HeaderComponent from "../components/Header.component";
 import SubHeroSectionComponent from "../components/SubHeroSection.component";
 import CategoriesComponent from "../components/Categories.component";
@@ -49,7 +48,6 @@ const HomeView = () => {
     <div className="overflow-hidden">
       <ToastComponent />
       <HeaderComponent />
-      {/* <CarouselComponent /> */}
       <SubHeroSectionComponent />
       <StaticCategoriesComponent />
       <CategoriesComponent />
