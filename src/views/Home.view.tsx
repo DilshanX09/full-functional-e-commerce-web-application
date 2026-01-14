@@ -1,5 +1,5 @@
 import HeaderComponent from "../components/Header.component";
-import SubHeroSectionComponent from "../components/SubHeroSection.component";
+import HeroComponent from "../components/Hero.component";
 import CategoriesComponent from "../components/Categories.component";
 import SpecialDealsCarouselComponent from "../components/SpecialDealsCarousel.component";
 import ProductListComponent from "../components/ProductsList.component";
@@ -48,7 +48,7 @@ const HomeView = () => {
     <div className="overflow-hidden">
       <ToastComponent />
       <HeaderComponent />
-      <SubHeroSectionComponent />
+      <HeroComponent />
       <StaticCategoriesComponent />
       <CategoriesComponent />
       <ProductListComponent isLoading={productsIsLoading} products={products} />
