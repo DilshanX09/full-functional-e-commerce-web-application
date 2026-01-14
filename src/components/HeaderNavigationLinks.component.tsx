@@ -105,7 +105,7 @@ const HeaderNavigationLinksComponent = ({
 
   return (
     <>
-      <div className="md:block border-neutral-100 dark:border-neutral-700 border-t border-b md:border-none my-3">
+      <div className="md:block border-neutral-100 dark:border-neutral-700 my-3 px-6">
         <div
           ref={navScrollRef}
           onMouseDown={onMouseDownNav}
@@ -119,7 +119,7 @@ const HeaderNavigationLinksComponent = ({
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
-          <div className="inline-flex text-sm font-inter-medium bg-neutral-50 md:px-10 md:py-4 md:rounded-full">
+          <div className="inline-flex text-sm font-inter-medium md:bg-neutral-50 md:px-10 py-5 md:py-4 md:rounded-full">
             <div className="flex items-center space-x-8">
               <button className="flex items-center space-x-2 transition-color">
                 <HiOutlineBars3BottomRight className="text-2xl mt-1 cursor-pointer" />

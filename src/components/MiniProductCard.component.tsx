@@ -65,11 +65,11 @@ const MiniProductCardComponent = ({
                   ))}
                 </select>
               </div>
-              <div className="w-px h-6 bg-neutral-300 mx-3"></div>
+              <div className="w-px h-6 bg-neutral-300 mx-3 hidden md:block"></div>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="flex-grow font-inter-regular pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
+                className="flex-grow font-inter-regular px-4 md:px-2 pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
                 placeholder="Search product here..."
                 type="search"
               />
