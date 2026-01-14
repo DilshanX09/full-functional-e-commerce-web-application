@@ -15,6 +15,7 @@ import NewslettersComponent from "../components/Newsletters.component";
 import ToastComponent from "../components/Toast.component";
 import { toastComponentOptions } from "../util/Toast.options";
 import StaticCategoriesComponent from "../components/StaticCategories.component";
+import LatestProductsList from "../components/LatestProductsList.component";
 
 const HomeView = () => {
   const [productsIsLoading, setProductsIsLoading] =
@@ -50,6 +51,11 @@ const HomeView = () => {
       <HeaderComponent />
       <HeroComponent />
       <StaticCategoriesComponent />
+      <LatestProductsList
+        className="mb-15"
+        products={products}
+        isLoading={productsIsLoading}
+      />
       <CategoriesComponent />
       <ProductListComponent isLoading={productsIsLoading} products={products} />
       <SpecialDealsCarouselComponent />
