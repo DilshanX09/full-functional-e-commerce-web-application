@@ -6,8 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { userLoginSchema } from "../../validation/schema";
 
-import AuthSideBgImage from "../../assets/images/Auth-Side-Image.png";
-import Logo from "../../assets/images/Dark-Logo.jpg";
+import Background from "../../assets/images/background.jpg";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
 import LoadingView from "../Loading.view";
@@ -100,35 +99,52 @@ const LoginScreen = ({
     <div className="flex flex-col items-center justify-center md:flex-row h-screen bg-white">
       {isLoading && <LoadingView />}
 
-      <div className="relative hidden md:block md:w-[30%] w-full h-screen md:h-full bg-black">
+      <div className="relative hidden md:block md:w-[40%] w-full h-screen md:h-full bg-black">
         <img
           alt="Excellence in Every Sound"
           className="absolute inset-0 object-cover w-full h-full opacity-50"
-          src={AuthSideBgImage}
+          src={Background}
         />
-        <div className="absolute inset-0 flex flex-col px-5 pt-16">
-          <h1 className="text-4xl md:text-5xl font-inter-bold text-white">
-            Excellence in Every Sound
+        <div className="absolute inset-0 flex flex-col px-5 pt-16 space-y-2">
+          <h1 className="text-2xl font-inter-bold text-white flex flex-col">
+            <span>SOUND CRAFTERS </span>
+            <span className="text-sm font-inter-medium">CRAFTED FOR SOUND</span>
           </h1>
+          <h1 className="text-6xl md:text-5xl font-inter-bold text-white mt-4">
+            Excellence in Every Sound, Every Moment.
+          </h1>
+          <p className="text-white font-inter-regular text-lg mt-4 mx-6">
+            " Experience the art of audio perfection. From crystal-clear
+            headphones to powerful speakers, Sound Crafters brings you the best
+            in sound innovation and quality. Join us and elevate your listening
+            journey today. "
+          </p>
+          <p className="fixed bottom-0 text-white mb-4">
+            © 2024 Sound Crafters. All rights reserved.
+          </p>
         </div>
       </div>
 
-      <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12">
-        <div className="w-full max-w-md" onSubmit={handleFormSubmit}>
-          <div className="mb-4">
-            <img src={Logo} className="h-16 rounded-md" />
-          </div>
-
-          <h2 className="text-2xl font-inter-bold text-black mb-1">
-            Welcome Back to Sound Crafters
+      <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12 mt-5">
+        <div className="w-full max-w-lg" onSubmit={handleFormSubmit}>
+          <h2 className="text-2xl font-inter-bold text-black mb-2">
+            Welcome Back!
           </h2>
-
-          <p className="text-gray-500 mb-3 font-inter-regular text-base md:text-md">
-            Continue your audio journey. Track orders, manage wishlists, and
-            unlock member-exclusive pricing.
+          <p className="text-gray-700 font-inter-regular mb-4">
+            Sign in to your Sound Crafters account to access exclusive features
+            and manage your audio journey.
           </p>
 
-          <div className="flex flex-col">
+          <p className="text-gray-600 mb-3 font-inter-regular text-sm">
+            Continue your audio journey with Sound Crafters. Log in to easily
+            track your orders, manage your wishlists, and unlock exclusive
+            member-only pricing and offers. Enjoy a seamless experience as you
+            explore our latest products, receive personalized recommendations,
+            and access your account details securely. Your next level of sound
+            innovation awaits—sign in to get started.
+          </p>
+
+          <div className={`flex flex-col space-y-1`}>
             {serverResponse && (
               <ResponseCardComponent
                 message={serverResponse}
@@ -149,14 +165,14 @@ const LoginScreen = ({
             )}
           </div>
 
-          <div className="space-y-3 mb-6 mt-2">
+          <div className="space-y-3 mb-4 mt-2">
             <input
               {...register("email")}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
-              className={`w-full py-3 border-b border-[#e4e4e4] placeholder:text-gray-500  outline-none font-inter-regular`}
+              className={`w-full py-3.5 px-5 border border-[#e4e4e4] placeholder:text-gray-500 rounded-lg font-inter-regular`}
             />
 
             <div className="relative">
@@ -166,18 +182,18 @@ const LoginScreen = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
-                className={`w-full py-3 border-b border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular`}
+                className={`w-full py-3.5 px-5 border border-[#e4e4e4] placeholder:text-gray-500 rounded-lg font-inter-regular`}
               />
               {togglePasswordVisible ? (
                 <VscEye
-                  className="absolute right-2 top-4 text-xl cursor-pointer"
+                  className="absolute right-4 top-4 text-xl cursor-pointer"
                   onClick={() =>
                     setTogglePasswordVisible(!togglePasswordVisible)
                   }
                 />
               ) : (
                 <VscEyeClosed
-                  className="absolute right-2 top-3.5 text-xl cursor-pointer"
+                  className="absolute right-4 top-4 text-xl cursor-pointer"
                   onClick={() =>
                     setTogglePasswordVisible(!togglePasswordVisible)
                   }
@@ -189,14 +205,14 @@ const LoginScreen = ({
           <div>
             <a
               href="#"
-              className="text-black font-inter-regular hover:underline mb-4 sm:mb-0"
+              className="text-black font-inter-regular underline mb-2 sm:mb-0 text-sm"
             >
               Forget Password?
             </a>
           </div>
 
-          <div className="flex items-center justify-between py-5">
-            <span className="mr-3 text-black font-inter-medium">
+          <div className="flex items-center justify-between py-3">
+            <span className="mr-3 text-black font-inter-regular">
               Save login for this session
             </span>
             <div
@@ -215,7 +231,7 @@ const LoginScreen = ({
 
           <button
             onClick={handleFormSubmit}
-            className="w-full bg-[#181818] text-[15px] text-white font-inter-medium text-lg py-4 rounded-[7px] hover:bg-[#2a2a2a] transition-colors mb-6"
+            className="w-full bg-[#181818] text-[15px] text-white font-inter-medium text-lg py-4 rounded-[7px] hover:bg-[#2a2a2a] transition-colors my-4"
           >
             LOG IN
           </button>
