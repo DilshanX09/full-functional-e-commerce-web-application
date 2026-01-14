@@ -56,8 +56,12 @@ const HomeView = () => {
         products={products}
         isLoading={productsIsLoading}
       />
-      <CategoriesComponent />
-      <ProductListComponent isLoading={productsIsLoading} products={products} />
+      {/* <CategoriesComponent /> */}
+      <ProductListComponent
+        isLoading={productsIsLoading}
+        products={products}
+        title="Products"
+      />
       <SpecialDealsCarouselComponent />
       <ProductListComponent isLoading={productsIsLoading} products={products} />
       <ServicesComponent />

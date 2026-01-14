@@ -41,7 +41,7 @@ const App = () => {
                 element={<ChangePasswordView />}
               />
               <Route
-                path="/product/:id/:category/:title"
+                path="/product/:category/:id/:title"
                 element={<ProductView />}
               />
               <Route path="/products/search/:page" element={<SearchView />} />

@@ -1,4 +1,4 @@
-import { IoIosStar } from "react-icons/io";
+import { IoIosStar, IoIosStarHalf } from "react-icons/io";
 import Slider from "react-slick";
 import type { Product } from "../types/Product.type";
 
@@ -41,9 +41,18 @@ function LatestProductsList({
 
   const productCard = (product: Product) => {
     return (
-      <div className="px-2">
-        <div className="border border-[#e4e4e4] px-6 py-3 rounded-xl h-full min-h-[170px] max-h-[170px]">
-          <div className="flex items-center gap-4">
+      <div
+        className="px-2 cursor-pointer"
+        onClick={() => {
+          window.location.href = `/product/${product.categoryName
+            .replace(/\s+/g, "-")
+            .toLocaleLowerCase()}/${product.id}/${product.title
+            .replace(/\s+/g, "-")
+            .toLocaleLowerCase()}`;
+        }}
+      >
+        <div className="border-r border-[#e4e4e4] px-6 py-3 h-full min-h-[170px] max-h-[170px]">
+          <div className="flex items-center gap-6">
             <img
               src={import.meta.env.VITE_IMAGE_BASE_URL + product.imageUrl}
               alt="product"
@@ -66,26 +75,30 @@ function LatestProductsList({
                 </p>
               </div>
               <p className="py-1">
-                <div className="flex items-center gap-2">
-                  <IoIosStar className="text-[#F4E32C]" />
-                  <span className="font-inter-regular text-sm">
+                <div className="flex items-center gap-1">
+                  <div className="flex">
+                    <IoIosStar className="text-[#F4E32C]" />
+                    <IoIosStar className="text-[#F4E32C]" />
+                    <IoIosStar className="text-[#F4E32C]" />
+                    <IoIosStar className="text-[#F4E32C]" />
+                    <IoIosStarHalf className="text-[#F4E32C]" />
+                  </div>
+                  <span className="font-inter-regular text-xs">
                     {product.averageRating}
                   </span>
                   <div className="w-[2px] h-3 bg-[#828282]" />
-                  <span className="font-inter-regular text-sm">
+                  <span className="font-inter-regular text-xs">
                     {product.totalReviews}
                   </span>
                 </div>
               </p>
               <div className="flex items-center gap-3">
-                <h1 className="text-inter-medium text-sm text-inter-muted">
+                <h1 className="text-inter-medium text-sm text-gray-500 line-through">
                   LKR{" "}
-                  <s>
-                    {(product.price + 10000).toLocaleString("en-LK", {
-                      maximumFractionDigits: 2,
-                      minimumFractionDigits: 2,
-                    })}
-                  </s>
+                  {(product.price + 10000).toLocaleString("en-LK", {
+                    maximumFractionDigits: 2,
+                    minimumFractionDigits: 2,
+                  })}
                 </h1>
                 <h1 className="text-inter-bold">
                   LKR{" "}
@@ -104,6 +117,9 @@ function LatestProductsList({
 
   return (
     <div className={`container mx-auto px-4 ${className}`}>
+      <h1 className="text-xl font-inter-bold uppercase my-8">
+        Latest Products
+      </h1>
       {isLoading && (
         <div className="animate-pulse flex items-center gap-2 w-full h-[170px]">
           {Array.from({ length: 4 }).map((_, idx) => (
