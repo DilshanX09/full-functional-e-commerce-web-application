@@ -9,13 +9,13 @@ import CartModel from "../models/Cart.model";
 import DropdownComponent from "./html-tag-component/Dropdown.component";
 import type { Product } from "../types/Product.type";
 import HeaderNavigationLinksComponent from "./HeaderNavigationLinks.component";
-import UserInformationDropdownComponent from "./html-tag-component/UserInformationDropdown.component";
 import { useUser } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCart } from "../context/CartContext";
 import { toastComponentOptions } from "../util/Toast.options";
 import { useMetaInformation } from "../context/MetaInformationContext";
+import UserInformationDropdown from "./html-tag-component/UserInformationDropdown.component";
 
 const HeaderComponent = () => {
   const { isLoggedIn } = useUser();
@@ -152,12 +152,16 @@ const HeaderComponent = () => {
             onClick={() => (window.location.href = "/")}
           />
 
-          <DropdownComponent
-            list={[
-              { id: 1, value: "Log in" },
-              { id: 2, value: "Create new account" },
-            ]}
-          />
+          {!isLoggedIn ? (
+            <DropdownComponent
+              list={[
+                { id: 1, value: "Log in" },
+                { id: 2, value: "Create new account" },
+              ]}
+            />
+          ) : (
+            <UserInformationDropdown />
+          )}
         </div>
 
         <SearchInputComponent />
@@ -168,7 +172,7 @@ const HeaderComponent = () => {
           <div className="shrink-0">
             <img
               src={Logo}
-              alt="#Sound-Crafters-Logo"
+              alt="sound-crafters-logo"
               onClick={() => (window.location.href = "/")}
               className="cursor-pointer h-11"
             />
@@ -177,16 +181,20 @@ const HeaderComponent = () => {
           <SearchInputComponent />
 
           <div className="xl:hidden">
-            <DropdownComponent
-              list={[
-                { id: 1, value: "Log in" },
-                { id: 2, value: "Create new account" },
-              ]}
-            />
+            {!isLoggedIn ? (
+              <DropdownComponent
+                list={[
+                  { id: 1, value: "Log in" },
+                  { id: 2, value: "Create new account" },
+                ]}
+              />
+            ) : (
+              <UserInformationDropdown />
+            )}
           </div>
 
           <div className="items-center hidden xl:flex xl:space-x-6">
-            {isLoggedIn && <UserInformationDropdownComponent />}
+            {isLoggedIn && <UserInformationDropdown />}
 
             {!isLoggedIn && (
               <button

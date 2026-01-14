@@ -12,7 +12,7 @@ import { useUser } from "../../context/UserContext";
 
 import User from "../../assets/images/user.svg";
 
-const UserInformationDropdownComponent = () => {
+const UserInformationDropdown = () => {
   const { user, setUser } = useUser();
   const navigate = useNavigate();
 
@@ -104,4 +104,4 @@ const UserInformationDropdownComponent = () => {
     </>
   );
 };
-export default UserInformationDropdownComponent;
+export default UserInformationDropdown;
