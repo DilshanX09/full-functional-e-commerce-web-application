@@ -31,7 +31,7 @@ const ProductListComponent = ({
           ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-2 mb-12">
+      <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 mb-12 border border-neutral-200 divide-y divide-neutral-100">
         {!isLoading &&
           products.map((product) => (
             <ProductCardComponent key={product.id} product={product} />

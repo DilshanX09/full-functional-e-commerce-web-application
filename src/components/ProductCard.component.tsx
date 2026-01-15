@@ -34,7 +34,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
 
   return (
     <>
-      <div className="group relative bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200">
+      <div className="group relative bg-white overflow-hidden border-r border-neutral-200">
         {generateModalIsOpen && (
           <LinkPreviewComponent
             generateModalIsOpen={generateModalIsOpen}
