@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { FiSearch } from "react-icons/fi";
-import Logo from "../assets/images/Text-Logo.svg";
 import { CiBookmark } from "react-icons/ci";
 import { LiaShoppingBagSolid } from "react-icons/lia";
 import React, { useState } from "react";
@@ -16,6 +15,8 @@ import { useCart } from "../context/CartContext";
 import { toastComponentOptions } from "../util/Toast.options";
 import { useMetaInformation } from "../context/MetaInformationContext";
 import UserInformationDropdown from "./html-tag-component/UserInformationDropdown.component";
+
+import LogoImage from "../../public/favicon.svg";
 
 const HeaderComponent = () => {
   const { isLoggedIn } = useUser();
@@ -143,14 +144,17 @@ const HeaderComponent = () => {
         </div>
       </div>
 
-      <div className="container lg:hidden py-4 px-4 mx-auto">
-        <div className="flex justify-between items-center mb-3">
-          <img
-            className="h-10 cursor-pointer"
-            src={Logo}
-            alt="#Sound-Crafters-Logo"
-            onClick={() => (window.location.href = "/")}
-          />
+      <div className="container mx-auto px-4 lg:px-8 lg:hidden py-4">
+        <div className="flex justify-between items-center mb-6">
+          <div className="flex items-center gap-2">
+            <img src={LogoImage} className="h-10 rounded-full" />
+            <div>
+              <p className="font-inter-extra-bold text-md">SOUND CRAFTERS</p>
+              <p className="text-xs font-inter-regular text-gray-600">
+                CRAFTED FOR SOUND
+              </p>
+            </div>
+          </div>
 
           {!isLoggedIn ? (
             <DropdownComponent
@@ -167,15 +171,18 @@ const HeaderComponent = () => {
         <SearchInputComponent />
       </div>
 
-      <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 hidden lg:block py-6">
         <div className="flex justify-between items-center">
           <div className="shrink-0">
-            <img
-              src={Logo}
-              alt="sound-crafters-logo"
-              onClick={() => (window.location.href = "/")}
-              className="cursor-pointer h-11"
-            />
+            <div className="flex items-center gap-2">
+              <img src={LogoImage} className="h-12 rounded-full" />
+              <div>
+                <p className="font-inter-extra-bold text-lg">SOUND CRAFTERS</p>
+                <p className="text-sm font-inter-regular text-gray-600">
+                  CRAFTED FOR SOUND
+                </p>
+              </div>
+            </div>
           </div>
 
           <SearchInputComponent />

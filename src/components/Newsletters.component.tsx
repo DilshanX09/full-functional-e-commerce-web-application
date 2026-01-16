@@ -1,13 +1,16 @@
 const NewslettersComponent = () => {
   return (
-    <div className="container mx-auto flex flex-col lg:flex-row justify-between items-center mb-20 mt-10 rounded-2xl p-4 lg:p-0">
+    <div className="container mx-auto flex flex-col lg:flex-row justify-between items-center my-20 rounded-2xl p-4 lg:p-0">
       <div className="mb-4 md:mb-0 text-center md:text-left">
-        <h2 className="text-2xl font-inter-bold mb-2">
+        <h2 className="text-2xl font-inter-bold uppercase">
           Subscribe to our Newsletter
         </h2>
-        <p className="text-gray-600 font-inter-regular">
+        <p className="text-gray-500 font-inter-regular">
           Subscribe to our latest newsletter to get news about special discounts
-          & upcoming sales
+          & upcoming sales.
+          <br />
+          Be the first to know about new product launches, exclusive offers, and
+          expert tips delivered straight to your inbox.
         </p>
       </div>
       <div>

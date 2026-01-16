@@ -12,7 +12,7 @@ const StaticCategoriesComponent = () => {
       <div className="flex gap-4 p-6 cursor-pointer">
         <div
           onClick={() => (window.location.href = "/products/category/mixer/1")}
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={mixer} alt="Category 1" className="w-17 h-17" />
         </div>
@@ -20,7 +20,7 @@ const StaticCategoriesComponent = () => {
           onClick={() =>
             (window.location.href = "/products/category/speackers/1")
           }
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={speaker} alt="Category 1" className="w-15 h-15" />
         </div>
@@ -28,7 +28,7 @@ const StaticCategoriesComponent = () => {
           onClick={() =>
             (window.location.href = "/products/category/subwoofer/1")
           }
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={subwoofer} alt="Category 1" className="w-15 h-15" />
         </div>
@@ -36,7 +36,7 @@ const StaticCategoriesComponent = () => {
           onClick={() =>
             (window.location.href = "/products/category/amplifiers/1")
           }
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={amplifier} alt="Category 1" className="w-17 h-17" />
         </div>
@@ -44,13 +44,13 @@ const StaticCategoriesComponent = () => {
           onClick={() =>
             (window.location.href = "/products/category/headphone/1")
           }
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={headphone} alt="Category 1" className="w-15 h-15" />
         </div>
         <div
           onClick={() => (window.location.href = "/products/category/tool/1")}
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={tool} alt="Category 1" className="w-15 h-15" />
         </div>
@@ -58,7 +58,7 @@ const StaticCategoriesComponent = () => {
           onClick={() =>
             (window.location.href = "/products/category/console/1")
           }
-          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden"
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
         >
           <img src={console} alt="Category 1" className="w-15 h-15" />
         </div>

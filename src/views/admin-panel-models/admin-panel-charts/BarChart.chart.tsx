@@ -10,7 +10,7 @@ const BarChart: React.FC = () => {
         series: [
           {
             name: "Revenue",
-            data: [76, 85, 101, 98, 87, 105, 91, 114, 94],
+            data: [76, 85, 101, 98, 87, 105, 91, 114, 94, 28, 62],
           },
         ],
         chart: {
@@ -60,6 +60,8 @@ const BarChart: React.FC = () => {
             "Aug",
             "Sep",
             "Oct",
+            "Nov",
+            "Dec",
           ],
           labels: {
             style: {

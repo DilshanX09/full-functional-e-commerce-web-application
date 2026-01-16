@@ -6,7 +6,10 @@ import ProductDetailModalComponent from "./ProductDetailModal.component";
 import LinkPreviewComponent from "./LinkPreview.component";
 import { useCart } from "../context/CartContext";
 
-const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
+const ProductCardComponent: React.FC<{
+  product: Product;
+  visibleUserFunction?: boolean;
+}> = ({ product, visibleUserFunction = true }) => {
   const [isModalOpen, setIsModalOpen] = React.useState<boolean>(false);
   const [generateModalIsOpen, setGenerateModalIsOpen] =
     React.useState<boolean>(false);
@@ -74,7 +77,7 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
           </div>
         </div>
 
-        <div className="pb-2 cursor-pointer pl-4" onClick={goToPreview}>
+        <div className="pb-2 cursor-pointer px-2" onClick={goToPreview}>
           <h3 className="font-inter-medium text-[17px] text-black mt-1">
             {product.title}
           </h3>
@@ -100,42 +103,43 @@ const ProductCardComponent: React.FC<{ product: Product }> = ({ product }) => {
         </div>
 
         <div className="pointer-events-none absolute top-4 right-4 flex flex-col gap-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
-          {[
-            {
-              icon: <FiShoppingCart className="text-gray-700 text-lg" />,
-              label: "Add to cart",
-              onClick: () => {
-                productAddToCart(product?.id.toString(), 1);
+          {visibleUserFunction &&
+            [
+              {
+                icon: <FiShoppingCart className="text-gray-700 text-lg" />,
+                label: "Add to cart",
+                onClick: () => {
+                  productAddToCart(product?.id.toString(), 1);
+                },
               },
-            },
-            {
-              icon: <FiHeart className="text-gray-700 text-lg" />,
-              label: "Add to wishlist",
-              onClick: () => {},
-            },
-            {
-              icon: <FiEye className="text-gray-700 text-lg" />,
-              label: "View",
-              onClick: () => setIsModalOpen(true),
-            },
-            {
-              icon: <FiShare2 className="text-gray-700 text-lg" />,
-              label: "Share",
-              onClick: () => {
-                generateLink(product.id, product.categoryName, product.title);
+              {
+                icon: <FiHeart className="text-gray-700 text-lg" />,
+                label: "Add to wishlist",
+                onClick: () => {},
               },
-            },
-          ].map((action) => (
-            <button
-              key={action.label}
-              type="button"
-              onClick={action.onClick}
-              className="pointer-events-auto cursor-pointer flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#e4e4e4] transition-transform duration-200 hover:scale-105 hover:shadow-md"
-              aria-label={action.label}
-            >
-              {action.icon}
-            </button>
-          ))}
+              {
+                icon: <FiEye className="text-gray-700 text-lg" />,
+                label: "View",
+                onClick: () => setIsModalOpen(true),
+              },
+              {
+                icon: <FiShare2 className="text-gray-700 text-lg" />,
+                label: "Share",
+                onClick: () => {
+                  generateLink(product.id, product.categoryName, product.title);
+                },
+              },
+            ].map((action) => (
+              <button
+                key={action.label}
+                type="button"
+                onClick={action.onClick}
+                className="pointer-events-auto cursor-pointer flex h-10 w-10 items-center justify-center rounded-full bg-white border border-[#e4e4e4] transition-transform duration-200 hover:scale-105 hover:shadow-md"
+                aria-label={action.label}
+              >
+                {action.icon}
+              </button>
+            ))}
         </div>
       </div>
       <ProductDetailModalComponent

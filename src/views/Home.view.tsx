@@ -1,6 +1,5 @@
 import HeaderComponent from "../components/Header.component";
 import HeroComponent from "../components/Hero.component";
-import CategoriesComponent from "../components/Categories.component";
 import SpecialDealsCarouselComponent from "../components/SpecialDealsCarousel.component";
 import ProductListComponent from "../components/ProductsList.component";
 import ServicesComponent from "../components/Services.component";
@@ -56,18 +55,13 @@ const HomeView = () => {
         products={products}
         isLoading={productsIsLoading}
       />
-      {/* <CategoriesComponent /> */}
-      <ProductListComponent
-        isLoading={productsIsLoading}
-        products={products}
-        title="Products"
-      />
+      <ProductListComponent isLoading={productsIsLoading} products={products} />
       <SpecialDealsCarouselComponent />
       <ProductListComponent isLoading={productsIsLoading} products={products} />
       <ServicesComponent />
       <CustomerFeedbackCardComponent />
-      <EventComponent />
       <BrandsComponent />
+      <EventComponent />
       <NewslettersComponent />
       <FooterComponent />
     </div>

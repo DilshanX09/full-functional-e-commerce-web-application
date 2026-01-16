@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
-import Logo from "../../../assets/images/Text-Logo.svg";
+import Logo from "../../../../public/favicon.svg";
 import { VscEye, VscEyeClosed } from "react-icons/vsc";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -107,8 +107,14 @@ const AuthenticateScreen: React.FC = () => {
 
       <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12">
         <div className="w-full max-w-md">
-          <div className="mb-10">
-            <img src={Logo} className="h-10 rounded-md" />
+          <div className="flex items-center gap-2 mb-10">
+            <img src={Logo} className="h-12 rounded-full" />
+            <div>
+              <p className="font-inter-extra-bold text-lg">SOUND CRAFTERS</p>
+              <p className="text-sm font-inter-regular text-gray-600">
+                CRAFTED FOR SOUND
+              </p>
+            </div>
           </div>
 
           <h2 className="text-xl font-inter-bold text-black mb-1">

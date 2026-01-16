@@ -5,6 +5,7 @@ import {
   IoIosArrowRoundBack,
   IoIosArrowRoundForward,
   IoIosStar,
+  IoIosStarHalf,
 } from "react-icons/io";
 import { FiX } from "react-icons/fi";
 import type { Product } from "../types/Product.type";
@@ -23,7 +24,6 @@ const ProductDetailModalComponent = ({
   onClose,
 }: ProductDetailModalProps) => {
   const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
-  const [showMoveButtons, setShowMoveButtons] = useState<boolean>(false);
   const [quantity, setQuantity] = useState<number>(1);
 
   const { productAddToCart, productIsAdding } = useCart();
@@ -54,18 +54,12 @@ const ProductDetailModalComponent = ({
           <FiX className="text-xl" />
         </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-          <div
-            className="flex flex-col p-3 items-center justify-center"
-            onMouseEnter={() => setShowMoveButtons(true)}
-            onMouseLeave={() => setShowMoveButtons(false)}
-          >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-6">
+          <div className="flex flex-col p-3 items-center justify-center">
             <div className="relative w-full flex p-2 items-center justify-center min-h-[400px]">
               <button
                 onClick={handlePrevImage}
-                className={`absolute left-[-17px] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white hover:text-white cursor-pointer text-black transition-all hover:bg-[#212121] hover:scale-110 ${
-                  showMoveButtons ? "block" : "hidden"
-                }`}
+                className={`absolute left-[-17px] z-10 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 bg-white hover:text-white cursor-pointer text-black transition-all hover:bg-[#212121] hover:scale-110`}
                 aria-label="Previous image"
               >
                 <IoIosArrowRoundBack className="text-3xl" />
@@ -88,9 +82,7 @@ const ProductDetailModalComponent = ({
 
               <button
                 onClick={handleNextImage}
-                className={`absolute right-[-17px] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white hover:text-white cursor-pointer text-black transition-all hover:bg-[#212121] hover:scale-110 ${
-                  showMoveButtons ? "block" : "hidden"
-                }`}
+                className={`absolute right-[-17px] z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white border border-neutral-300 hover:text-white cursor-pointer text-black transition-all hover:bg-[#212121] hover:scale-110`}
                 aria-label="Next image"
               >
                 <IoIosArrowRoundForward className="text-3xl" />
@@ -98,62 +90,73 @@ const ProductDetailModalComponent = ({
             </div>
           </div>
 
-          <div className="flex flex-col justify-start pl-5 mt-7">
+          <div className="flex flex-col justify-start px-5 mt-5">
             <div className="flex items-start gap-4">
               <div>
                 <h2 className="text-3xl font-inter-bold flex gap-4 items-center text-gray-900">
-                  {product.title}{" "}
-                  <p className="text-[15px] uppercase">
-                    ( {product.categoryName} )
-                  </p>{" "}
+                  {product.title}
                 </h2>
-              </div>
-              <div className="bg-gray-50 border border-gray-100 px-2 py-1 rounded-full max-w-[90px] flex items-center justify-center gap-2">
-                <IoIosStar className="text-[#F4E32C]" />
-                <div className="flex items-center gap-1">
-                  <span className="font-inter-regular text-[14px]">
-                    {product.averageRating}
-                  </span>
-                  <div className="w-[2px] h-3 mx-1 bg-gray-300" />
-                  <span className="font-inter-regular text-[14px]">
-                    {product.totalReviews}
-                  </span>
-                </div>
               </div>
             </div>
 
             <div className="font-inter-regular flex gap-1 pt-4">
-              <p className="text-[12px] bg-gray-50 border border-gray-100 font-inter-regular px-3 py-1 rounded-md uppercase">
+              <p className="text-[12px] bg-neutral-100 font-inter-regular px-3 py-1 rounded-md uppercase">
                 {product.brandName}
               </p>
-              <p className="text-[12px] bg-gray-50 border border-gray-100 font-inter-regular px-3 py-1 rounded-md uppercase">
+              <p className="text-[12px] bg-neutral-100 font-inter-regular px-3 py-1 rounded-md uppercase">
                 {product.categoryName}
               </p>
-              <p className="text-[12px] bg-gray-50 border border-gray-100 font-inter-regular px-3 py-1 rounded-md">
+              <p className="text-[12px] bg-neutral-100 font-inter-regular px-3 py-1 rounded-md">
                 {product.quantity > 0 ? "IN STOCK" : "OUT OF STOCK"}
               </p>
-              <p className="text-[12px] bg-gray-50 border border-gray-100 font-inter-regular px-3 py-1 rounded-md uppercase">
+              <p className="text-[12px] bg-neutral-100 font-inter-regular px-3 py-1 rounded-md uppercase">
                 {product.conditionName}
               </p>
             </div>
 
-            <div className="pt-5 flex gap-11">
+            <div className="pt-5 flex gap-5">
               <h1 className="font-inter-bold text-xl">
-                LKR {product.price?.toLocaleString()}
+                <s className="font-inter-medium text-[14px] text-gray-500">
+                  {" "}
+                  LKR{" "}
+                  {(product.price + 10000).toLocaleString("en-LK", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2,
+                  })}
+                </s>
+              </h1>
+              <h1 className="font-inter-bold text-xl">
+                LKR{" "}
+                {product.price.toLocaleString("en-LK", {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2,
+                })}
               </h1>
             </div>
 
             <p className="text-md font-inter-regular text-gray-700 leading-relaxed mt-3 uppercase">
               {product.description}
             </p>
+            <div className="flex items-center mt-6 gap-7">
+              <p>
+                <div className="flex items-center gap-1">
+                  <div className="flex">
+                    <IoIosStar size={19} className="text-[#F4E32C]" />
+                    <IoIosStar size={19} className="text-[#F4E32C]" />
+                    <IoIosStar size={19} className="text-[#F4E32C]" />
+                    <IoIosStar size={19} className="text-[#F4E32C]" />
+                    <IoIosStarHalf size={19} className="text-[#F4E32C]" />
+                  </div>
+                  <span className="font-inter-regular text-sm">
+                    {product.averageRating}
+                  </span>
+                  <div className="w-[2px] h-3 bg-[#828282]" />
+                  <span className="font-inter-regular text-sm">
+                    {product.totalReviews}
+                  </span>
+                </div>
+              </p>
 
-            <div className="mt-4">
-              <label
-                htmlFor="quantity"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                Quantity
-              </label>
               <div className="flex items-center">
                 <button
                   onClick={() => {
@@ -180,7 +183,7 @@ const ProductDetailModalComponent = ({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 mt-5">
+            <div className="flex items-center gap-2 mt-8">
               <button
                 onClick={() => {
                   productAddToCart(product.id.toString(), quantity);

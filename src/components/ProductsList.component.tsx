@@ -5,15 +5,18 @@ const ProductListComponent = ({
   title,
   isLoading = false,
   products = [],
+  visibleUserFunction = true,
 }: {
   title?: string;
   isLoading?: boolean;
   products?: Product[];
+  visibleUserFunction?: boolean;
 }) => {
   return (
-    <div className="container mx-auto px-4 lg:px-8">
-      <h1 className="text-xl font-inter-bold uppercase my-8">{title}</h1>
-
+    <div className="container mx-auto px-4">
+      {title && (
+        <h1 className="text-xl font-inter-bold uppercase my-8">{title}</h1>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
         {isLoading &&
           Array.from({ length: 10 }).map((_, index) => (
@@ -34,7 +37,11 @@ const ProductListComponent = ({
       <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 mb-12 border border-neutral-200 divide-y divide-neutral-100">
         {!isLoading &&
           products.map((product) => (
-            <ProductCardComponent key={product.id} product={product} />
+            <ProductCardComponent
+              key={product.id}
+              product={product}
+              visibleUserFunction={visibleUserFunction}
+            />
           ))}
       </div>
     </div>

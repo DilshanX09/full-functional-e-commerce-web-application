@@ -32,8 +32,8 @@ const HeaderComponent = () => {
   }, []);
 
   return (
-    <header className="flex items-center justify-between px-12 py-3 border-b border-gray-200 bg-white sticky top-0 z-10">
-      <button className="text-gray-500 hover:text-gray-700 flex items-center gap-5 transition bg-gray-50 border border-[#f6f6f6] px-3 py-2 rounded-md">
+    <header className="flex items-center justify-between px-8 py-3 bg-neutral-100 sticky top-0 z-10 border-b border-neutral-200">
+      <button className="text-gray-500 hover:text-gray-700 bg-white flex items-center gap-5 transition border border-neutral-200 px-5 py-2.5 rounded-full">
         <IoSearchOutline className="text-[18px] mt-0.5" />
         <input
           placeholder="Search..."

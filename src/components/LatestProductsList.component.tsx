@@ -14,7 +14,7 @@ function LatestProductsList({
   const settings = {
     dots: false,
     infinite: true,
-    speed: 2000,
+    speed: 5000,
     slidesToShow: 3,
     slidesToScroll: 1,
     autoplay: true,
@@ -51,7 +51,7 @@ function LatestProductsList({
             .toLocaleLowerCase()}`;
         }}
       >
-        <div className="border-r border-[#e4e4e4] px-6 py-3 h-full min-h-[170px] max-h-[170px]">
+        <div className="border-r rounded-lg border-neutral-200 px-6 py-3 h-full min-h-[175px] max-h-[170px]">
           <div className="flex items-center gap-6">
             <img
               src={import.meta.env.VITE_IMAGE_BASE_URL + product.imageUrl}
@@ -59,12 +59,7 @@ function LatestProductsList({
               className="w-[120px] h-[120px] object-cover"
             />
             <div>
-              <h1 className="font-inter-medium text-lg">
-                {product.title} -{" "}
-                <span className="uppercase text-sm text-gray-600 text-inter-regular">
-                  ( {product.conditionName} )
-                </span>
-              </h1>
+              <h1 className="font-inter-medium text-lg">{product.title}</h1>
               <p className="text-sm pt-2 uppercase">{product.description}</p>
               <div className="text-xs pt-1 flex items-center gap-2">
                 <p className="uppercase bg-gray-50 inline-flex p-1 rounded-md">
@@ -116,7 +111,7 @@ function LatestProductsList({
   };
 
   return (
-    <div className={`container mx-auto px-4 ${className}`}>
+    <div className={`container mx-auto px-4 lg:px-8 ${className}`}>
       <h1 className="text-xl font-inter-bold uppercase my-8">
         Latest Products
       </h1>

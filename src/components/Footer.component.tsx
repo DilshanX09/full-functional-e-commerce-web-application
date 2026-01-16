@@ -1,13 +1,21 @@
 import React, { type JSX } from "react";
-import Logo from "../assets/images/White-Logo.jpg";
+import Logo from "../../public/light-logo.svg";
 
 const FooterComponent: React.FC = (): JSX.Element => {
   return (
-    <footer className="bg-[#111111] text-white">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="bg-[#111111] text-white rounded-tl-[200px] rounded-tr-[200px]">
+      <div className="container mx-auto px-4 py-30">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-14">
           <div className="space-y-4 space-x-4 lg:col-span-6">
-            <img src={Logo} className="h-10 rounded-md" />
+            <div className="flex items-center gap-2 mb-10">
+              <img src={Logo} className="h-10 rounded-full" />
+              <div>
+                <p className="font-inter-bold text-md">SOUND CRAFTERS</p>
+                <p className="text-xs font-inter-regular text-gray-400">
+                  CRAFTED FOR SOUND
+                </p>
+              </div>
+            </div>
             <h3 className="text-lg font-inter-semi-bold">About Our Store</h3>
             <p className="text-sm text-neutral-400 font-inter-regular max-w-sm">
               Welcome to our store. where we pride ourselves on providing

@@ -52,13 +52,13 @@ const App = () => {
                 element={<CategoryByProductsView />}
               />
               <Route path="/order/invoice/:orderId" element={<InvoiceView />} />
+              <Route path="/admin-panel" element={<AdminPanelView />} />
             </Routes>
           </CartProvider>
         </UserProvider>
       </MetaInformationProvider>
 
       <Routes>
-        <Route path="/admin-panel" element={<AdminPanelView />} />
         <Route
           path="/admins/authenticate"
           element={<AdminAuthenticationView />}

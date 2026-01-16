@@ -11,6 +11,7 @@ import LoadingView from "./Loading.view";
 import type { Brand, Category, Condition } from "../types/MetaInformation.type";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import type { Product } from "../types/Product.type";
 
 const AdminPanelView = () => {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ const AdminPanelView = () => {
   const [brands, setBrands] = React.useState<Brand[]>([]);
   const [categories, setCategories] = React.useState<Category[]>([]);
   const [conditions, setConditions] = React.useState<Condition[]>([]);
+  const [product, setProduct] = React.useState<Product[]>([]);
 
   React.useEffect(() => {
     fetch("/api/admin/session", {
@@ -34,6 +36,7 @@ const AdminPanelView = () => {
         if (data.loggedIn) {
           setAdminSessionIsChecking(false);
           fetchProductMetaInformation();
+          fetchLatestProducts();
           return;
         } else {
           navigate("/admins/authenticate");
@@ -68,6 +71,29 @@ const AdminPanelView = () => {
       .finally(() => setIsLoading(false));
   };
 
+  const fetchLatestProducts = async () => {
+    setIsLoading(true);
+    await fetch("/api/products/get-all-products")
+      .then((response) => {
+        if (response.ok) return response.json();
+        else if (response.status === 401) {
+          navigate("/admins/authenticate");
+          return;
+        } else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        if (data.status) {
+          console.log(data);
+          setProduct(data.products);
+          return;
+        }
+      })
+      .catch(() => {
+        toast.error("Failed to fetch latest products");
+      })
+      .finally(() => setIsLoading(false));
+  };
+
   function renderContent() {
     switch (activeTab) {
       case "Dashboard":
@@ -75,7 +101,7 @@ const AdminPanelView = () => {
       case "Users":
         return <UserScreen />;
       case "Latest Products":
-        return <LatestProductsScreen />;
+        return <LatestProductsScreen product={product} isLoading={isLoading} />;
       case "Brand & Category Management":
         return (
           <ProductMetaManagement

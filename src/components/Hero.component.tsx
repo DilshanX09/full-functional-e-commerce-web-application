@@ -9,7 +9,7 @@ const HeroComponent = () => {
   return (
     <section className="container mx-auto px-4 lg:px-8 pt-12 pb-8">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
-        <div className="rounded-2xl flex items-center border border-gray-200 min-h-[320px] md:min-h-[370px] overflow-visible md:col-span-3 relative">
+        <div className="rounded-2xl flex items-center min-h-[320px] md:min-h-[370px] overflow-visible md:col-span-3 relative">
           <div className="w-full grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-4 items-center">
             <div className="flex flex-col justify-center pl-5">
               <h3 className="text-2xl md:text-3xl lg:text-3xl uppercase font-inter-bold mb-3">
