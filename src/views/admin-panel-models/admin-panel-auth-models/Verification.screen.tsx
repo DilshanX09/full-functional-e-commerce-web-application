@@ -52,7 +52,7 @@ const VerificationScreen: React.FC = () => {
       .then((data) => {
         if (data.status) {
           setServerResponse({ message: data.message, isError: false });
-          navigate("/admin-panel");
+          navigate("/admin-panel/");
           return;
         } else {
           setServerResponse({ message: data.message, isError: true });
@@ -83,7 +83,7 @@ const VerificationScreen: React.FC = () => {
           </div>
         </div>
 
-        <h2 className="text-xl font-inter-bold text-black mb-1">
+        <h2 className="text-xl font-inter-medium text-black mb-1">
           Administrator Verification
         </h2>
 

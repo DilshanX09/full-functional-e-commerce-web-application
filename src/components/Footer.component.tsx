@@ -1,10 +1,9 @@
-import React, { type JSX } from "react";
 import Logo from "../../public/light-logo.svg";
 
-const FooterComponent: React.FC = (): JSX.Element => {
+const FooterComponent = (): React.ReactNode => {
   return (
-    <footer className="bg-[#111111] text-white rounded-tl-[200px] rounded-tr-[200px]">
-      <div className="container mx-auto px-4 py-30">
+    <footer className="bg-[#111111] text-white rounded-[80px">
+      <div className="container mx-auto py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-14">
           <div className="space-y-4 space-x-4 lg:col-span-6">
             <div className="flex items-center gap-2 mb-10">
@@ -29,16 +28,16 @@ const FooterComponent: React.FC = (): JSX.Element => {
                 Store information
               </h4>
               <p className="text-sm font-inter-regular text-neutral-400">
-                Sound Crafters
+                SOUND CRAFTERS
               </p>
               <p className="text-sm font-inter-regular text-neutral-400">
-                NO 87/16 Colombo Street, Avissawella
+                Colombo Street, Avissawella
               </p>
               <p className="text-sm font-inter-regular text-neutral-400">
-                Call us : +94 71 897 1234
+                Call us : +94-71-897-1234
               </p>
               <p className="text-sm font-inter-regular text-neutral-400">
-                Email us : soundcrafters@compny.com
+                Email us : sc@soundcrafters.com
               </p>
             </div>
           </div>
