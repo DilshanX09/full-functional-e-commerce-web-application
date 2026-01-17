@@ -10,8 +10,7 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 
 import { userRegisterSchema } from "../../validation/schema";
 
-import Logo from "../../assets/images/Dark-Logo.jpg";
-import AuthSideBgImage from "../../assets/images/Auth-Side-Image.png";
+import Background from "../../assets/images/background.jpg";
 import LoadingView from "../Loading.view";
 
 const RegisterScreen = ({
@@ -102,32 +101,43 @@ const RegisterScreen = ({
     <div className="flex flex-col items-center justify-center md:flex-row h-screen bg-white">
       {isLoading && <LoadingView />}
 
-      <div className="relative hidden md:block md:w-[30%] w-full h-screen md:h-full bg-black">
+      <div className="relative hidden md:block md:w-[40%] w-full h-screen md:h-full bg-black">
         <img
           alt="Excellence in Every Sound"
           className="absolute inset-0 object-cover w-full h-full opacity-50"
-          src={AuthSideBgImage}
+          src={Background}
         />
-        <div className="absolute inset-0 flex flex-col px-5 pt-16">
-          <h1 className="text-4xl md:text-5xl font-inter-bold text-white">
-            Excellence in Every Sound
+        <div className="absolute inset-0 flex flex-col px-5 pt-16 space-y-2">
+          <h1 className="text-2xl font-inter-bold text-white flex flex-col">
+            <span>SOUND CRAFTERS </span>
+            <span className="text-sm font-inter-medium">CRAFTED FOR SOUND</span>
           </h1>
+          <h1 className="text-6xl md:text-5xl font-inter-bold text-white mt-4">
+            Excellence in Every Sound, Every Moment.
+          </h1>
+          <p className="text-white font-inter-regular text-lg mt-4 mx-6">
+            " Experience the art of audio perfection. From crystal-clear
+            headphones to powerful speakers, Sound Crafters brings you the best
+            in sound innovation and quality. Join us and elevate your listening
+            journey today. "
+          </p>
+          <p className="fixed bottom-0 text-white mb-4">
+            © 2024 Sound Crafters. All rights reserved.
+          </p>
         </div>
       </div>
 
       <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12">
-        <div className="w-full max-w-md" onSubmit={handleFormSubmit}>
-          <div className="mb-4">
-            <img src={Logo} className="h-16 rounded-md" />
-          </div>
-
-          <h2 className="text-2xl font-inter-bold text-black mb-1">
-            Create your new account
+        <div className="w-full max-w-lg" onSubmit={handleFormSubmit}>
+          <h2 className="text-2xl font-inter-bold text-black mb-3">
+            Create your account
           </h2>
 
           <p className="text-gray-500 mb-5 font-inter-regular text-base md:text-md">
             Create your account now. Unlock member benefits, track your orders,
-            and discover premium audio equipment tailored for you.
+            and discover premium audio equipment tailored for you. Enjoy a
+            seamless shopping experience and stay updated with the latest in
+            sound technology.
           </p>
 
           <div className="flex flex-col">
@@ -177,23 +187,23 @@ const RegisterScreen = ({
             )}
           </div>
 
-          <div className="space-y-5 mb-6 pt-5">
-            <div className="flex space-x-4">
+          <div className="space-y-3 mb-6 pt-5">
+            <div className="flex space-x-2">
               <input
                 {...register("firstName")}
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="First name"
-                className="w-1/2 py-3  border-b border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
+                className="w-1/2 py-3.5 px-4 border rounded-lg border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
               />
               <input
                 {...register("lastName")}
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
-                placeholder="Last mame"
-                className="w-1/2 py-3  border-b border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
+                placeholder="Last name"
+                className="w-1/2  py-3.5 px-4 border rounded-lg border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
               />
             </div>
             <input
@@ -202,9 +212,9 @@ const RegisterScreen = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
-              className="w-full py-3 border-b border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
+              className="w-full py-3.5 px-4 border rounded-lg border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
             />
-            <div className="flex space-x-4">
+            <div className="flex space-x-2">
               <div className="relative">
                 <input
                   {...register("password")}
@@ -212,18 +222,18 @@ const RegisterScreen = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full py-3 border-b border-[#e4e4e4] outline-none placeholder:text-gray-500 font-inter-regular"
+                  className="w-full py-3.5 px-4 border rounded-lg border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular"
                 />
                 {togglePasswordVisible ? (
                   <VscEye
-                    className="absolute right-2 top-4 text-xl cursor-pointer"
+                    className="absolute right-4 top-4.5 text-lg cursor-pointer"
                     onClick={() =>
                       setTogglePasswordVisible(!togglePasswordVisible)
                     }
                   />
                 ) : (
                   <VscEyeClosed
-                    className="absolute right-2 top-3.5 text-xl cursor-pointer"
+                    className="absolute right-4 top-4.5 text-lg cursor-pointer"
                     onClick={() =>
                       setTogglePasswordVisible(!togglePasswordVisible)
                     }
@@ -237,18 +247,18 @@ const RegisterScreen = ({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm Password"
-                  className="w-full py-3 border-b border-[#e4e4e4] outline-none placeholder:text-gray-500 font-inter-regular"
+                  className="w-full py-3.5 px-4 border rounded-lg border-[#e4e4e4] outline-none placeholder:text-gray-500 font-inter-regular"
                 />
                 {togglePasswordVisible ? (
                   <VscEye
-                    className="absolute right-2 top-4 text-xl cursor-pointer"
+                    className="absolute right-4 top-4.5 text-lg cursor-pointer"
                     onClick={() =>
                       setTogglePasswordVisible(!togglePasswordVisible)
                     }
                   />
                 ) : (
                   <VscEyeClosed
-                    className="absolute right-2 top-3.5 text-xl cursor-pointer"
+                    className="absolute right-4 top-4.5 text-lg cursor-pointer"
                     onClick={() =>
                       setTogglePasswordVisible(!togglePasswordVisible)
                     }
@@ -291,7 +301,7 @@ const RegisterScreen = ({
             onClick={handleFormSubmit}
             className="w-full bg-[#181818] text-white font-inter-medium text-[15px] text-lg py-4 rounded-[7px] hover:bg-[#2a2a2a] transition-colors mb-6"
           >
-            CREATE NEW ACCOUNT
+            CREATE YOUR ACCOUNT
           </button>
 
           <div className="flex items-center gap-2 text-base font-inter-regular">

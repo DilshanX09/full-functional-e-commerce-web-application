@@ -51,6 +51,7 @@ const ProductView = () => {
   const [productLink, setProductsLink] = React.useState<string>("");
 
   React.useEffect(() => {
+    document.title = `${title?.replaceAll("-", " ").toUpperCase()}`;
     setIsLoading(true);
     setReviewsIsLoading(true);
     fetchProductInformation();
@@ -179,7 +180,7 @@ const ProductView = () => {
         />
       )}
 
-      <div className="min-h-screen bg-white container mx-auto text-xs py-4">
+      <div className="min-h-screen bg-white container mx-auto px-8 text-xs py-4">
         <div className="mb-10 mt-5 contain-contenter mx-auto px-4 lg:px-6">
           {isLoading && (
             <div className="flex items-center gap-1">

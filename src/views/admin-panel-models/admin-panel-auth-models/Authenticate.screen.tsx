@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
-import Logo from "../../../assets/images/Text-Logo.svg";
+import Logo from "../../../../public/favicon.svg";
 import { VscEye, VscEyeClosed } from "react-icons/vsc";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -107,15 +107,21 @@ const AuthenticateScreen: React.FC = () => {
 
       <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12">
         <div className="w-full max-w-md">
-          <div className="mb-10">
-            <img src={Logo} className="h-10 rounded-md" />
+          <div className="flex items-center gap-2 mb-10">
+            <img src={Logo} className="h-12 rounded-full" />
+            <div>
+              <p className="font-inter-extra-bold text-lg">SOUND CRAFTERS</p>
+              <p className="text-sm font-inter-regular text-gray-600">
+                CRAFTED FOR SOUND
+              </p>
+            </div>
           </div>
 
-          <h2 className="text-xl font-inter-bold text-black mb-1">
+          <h2 className="text-lg font-inter-medium text-black mb-1">
             Welcome Back to Administrator
           </h2>
 
-          <p className="text-gray-500 mb-3 font-inter-regular text-base md:text-md">
+          <p className="text-gray-500 mb-3 font-inter-regular md:text-md">
             Verify your identity to continue. Enter your username & password to
             receive a secure verification code and access your dashboard.
           </p>
@@ -141,31 +147,54 @@ const AuthenticateScreen: React.FC = () => {
             )}
           </div>
 
-          <div className="space-y-2 mb-6 mt-4" onSubmit={handleFormSubmit}>
-            <input
-              {...register("username")}
-              type="email"
-              placeholder="@Username"
-              className={`w-full py-4 border rounded-lg px-5 border-[#e4e4e4] placeholder:text-gray-500  outline-none font-inter-regular`}
-            />
+          <div
+            className="space-y-3 mb-6 mt-4 border border-neutral-200 rounded-lg"
+            onSubmit={handleFormSubmit}
+          >
+            <div className="px-4 pt-3 group transition-colors rounded-lg">
+              <label
+                htmlFor="name"
+                className="block text-sm font-inter-medium mb-0.5"
+              >
+                Username
+              </label>
+              <input
+                {...register("username")}
+                type="text"
+                name="username"
+                id="username"
+                placeholder="@jhone_doe12"
+                className="w-full bg-transparent p-0 focus:outline-none focus:ring-0 border-none mt-0.5"
+              />
+            </div>
 
             <div className="relative">
-              <input
-                {...register("password")}
-                type={togglePasswordVisible ? "text" : "password"}
-                placeholder="Password"
-                className={`w-full py-4 border rounded-lg px-5 border-[#e4e4e4] placeholder:text-gray-500 outline-none font-inter-regular`}
-              />
+              <div className="px-4 py-3 group border-t border-neutral-200 transition-colors">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-inter-medium mb-0.5"
+                >
+                  Password
+                </label>
+                <input
+                  {...register("password")}
+                  type={togglePasswordVisible ? "text" : "password"}
+                  name="password"
+                  id="password"
+                  placeholder="********"
+                  className="w-full bg-transparent p-0 focus:outline-none focus:ring-0 border-none mt-0.5"
+                />
+              </div>
               {togglePasswordVisible ? (
                 <VscEye
-                  className="absolute right-4 top-5 text-xl cursor-pointer"
+                  className="absolute right-5 top-7 text-xl cursor-pointer"
                   onClick={() =>
                     setTogglePasswordVisible(!togglePasswordVisible)
                   }
                 />
               ) : (
                 <VscEyeClosed
-                  className="absolute right-4 top-5 text-xl cursor-pointer"
+                  className="absolute right-5 top-7 text-xl cursor-pointer"
                   onClick={() =>
                     setTogglePasswordVisible(!togglePasswordVisible)
                   }

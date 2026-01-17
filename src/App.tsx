@@ -41,7 +41,7 @@ const App = () => {
                 element={<ChangePasswordView />}
               />
               <Route
-                path="/product/:id/:category/:title"
+                path="/product/:category/:id/:title"
                 element={<ProductView />}
               />
               <Route path="/products/search/:page" element={<SearchView />} />
@@ -52,13 +52,13 @@ const App = () => {
                 element={<CategoryByProductsView />}
               />
               <Route path="/order/invoice/:orderId" element={<InvoiceView />} />
+              <Route path="/admin-panel" element={<AdminPanelView />} />
             </Routes>
           </CartProvider>
         </UserProvider>
       </MetaInformationProvider>
 
       <Routes>
-        <Route path="/admin-panel" element={<AdminPanelView />} />
         <Route
           path="/admins/authenticate"
           element={<AdminAuthenticationView />}

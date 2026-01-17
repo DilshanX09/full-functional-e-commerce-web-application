@@ -17,4 +17,5 @@ export interface InvoiceItem {
   title: string;
   quantity: number;
   rate: number;
+  description?: string;
 }

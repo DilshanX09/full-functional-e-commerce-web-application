@@ -70,7 +70,7 @@ const UserScreen: React.FC = () => {
       <div className="p-10">
         <div className="flex justify-between">
           <div>
-            <h1 className="text-2xl font-inter-bold">Recent Users</h1>
+            <h1 className="text-2xl font-inter-bold uppercase">Recent Users</h1>
             <p className="font-inter-regular text-gray-600 text-sm">
               Users overview and management
             </p>

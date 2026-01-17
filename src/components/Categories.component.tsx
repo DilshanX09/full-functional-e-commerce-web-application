@@ -46,6 +46,10 @@ const CategoriesComponent = () => {
         {!isLoading &&
           categories.map((category) => (
             <div
+              onClick={() =>
+                (window.location.href =
+                  "/products/category/" + category.name.toLowerCase() + "/1")
+              }
               key={category.id}
               className="px-4 py-1.5 text-[15px] bg-gray-50 border border-gray-100 rounded-lg hover:bg-gray-100 transition"
             >

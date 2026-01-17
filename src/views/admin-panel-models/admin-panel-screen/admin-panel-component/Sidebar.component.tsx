@@ -1,7 +1,7 @@
 import { CiBoxes } from "react-icons/ci";
 import { LuLayoutDashboard } from "react-icons/lu";
 import { TbUsers } from "react-icons/tb";
-import Logo from "../../../../assets/images/Text-Logo.svg";
+import Logo from "../../../../../public/favicon.svg";
 import {
   IoAddOutline,
   IoAnalyticsOutline,
@@ -9,6 +9,7 @@ import {
 } from "react-icons/io5";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { PiUsersFourLight } from "react-icons/pi";
+import { useNavigate } from "react-router-dom";
 
 type navigationItemsTypes = {
   name: string;
@@ -58,13 +59,20 @@ interface SidebarProps {
 }
 
 const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
+  const navigate = useNavigate();
+
   return (
     <>
-      <aside className="fixed top-0 left-0 h-full font-inter-regular w-80  border-r border-[#e4e4e4] flex flex-col p-4 overflow-y-auto">
-        <div className="flex items-center mb-10 space-x-3">
-          <img src={Logo} alt="Logo" className="h-10 w-auto" />
+      <aside className="fixed top-0 left-0 h-full font-inter-regular w-80 bg-neutral-100 border-r border-neutral-200 flex flex-col p-4 overflow-y-auto">
+        <div className="flex items-center gap-2 mb-10">
+          <img src={Logo} className="h-10 rounded-full" />
+          <div>
+            <p className="font-inter-extra-bold text-md">SOUND CRAFTERS</p>
+            <p className="text-xs font-inter-regular text-gray-600">
+              CRAFTED FOR SOUND
+            </p>
+          </div>
         </div>
-
         <nav className="flex flex-col space-y-2">
           <span className="text-gray-500 uppercase tracking-widest text-xs font-inter-medium mb-3 block">
             Navigation
@@ -77,13 +85,13 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
               <details className="mb-2" key={index}>
                 <summary
                   className={`
-                                             flex items-center justify-between w-full px-3 py-3 rounded-r-md ${
-                                               isActive &&
-                                               "border-l-4 border-black bg-gray-50 "
-                                             } hover:bg-gray-100 transition-colors cursor-pointer
+                                             flex items-center justify-between w-full px-3 py-3 rounded-lg ${
+                                               isActive && "bg-white"
+                                             } hover:bg-white transition-colors cursor-pointer
                                              `}
                   onClick={() => {
                     setActiveTab(item.name);
+                    navigate("?page=" + item.name.toLowerCase());
                   }}
                 >
                   <div className="flex items-center space-x-2">
@@ -103,13 +111,18 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
                         return (
                           <li
                             key={subIndex}
-                            onClick={() => setActiveTab(subItem)}
+                            onClick={() => {
+                              setActiveTab(subItem);
+                              navigate(
+                                `?page=${subItem
+                                  .replaceAll(" ", "-")
+                                  .toLowerCase()}`
+                              );
+                            }}
                           >
                             <button
-                              className={`flex items-center w-full text-left px-3 py-2 hover:bg-gray-100 transition ${
-                                isSubActive
-                                  ? "bg-gray-100 rounded-r-md border-l-3 border-[#212121]"
-                                  : ""
+                              className={`flex items-center w-full cursor-pointer rounded-lg text-left ml-5 pl-2 py-2 hover:bg-white transition ${
+                                isSubActive ? "bg-white rounded-lg" : ""
                               }`}
                             >
                               <IoAddOutline />
@@ -138,12 +151,13 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
               <details className="mb-2" key={index}>
                 <summary
                   className={`
-                                                   flex items-center justify-between w-full px-3 py-3 rounded-r-md ${
-                                                     isActive &&
-                                                     "border-l-4 border-black bg-gray-50 "
-                                                   } hover:bg-gray-100 transition-colors cursor-pointer
-                                                   `}
-                  onClick={() => setActiveTab(item.name)}
+                    flex items-center justify-between w-full px-3 py-3 rounded-lg 
+                    ${
+                      isActive && "bg-white"
+                    } hover:bg-white transition-colors cursor-pointer`}
+                  onClick={() => {
+                    setActiveTab(item.name);
+                  }}
                 >
                   <div className="flex items-center space-x-2">
                     <Icon className="w-5 h-5" />
@@ -159,16 +173,19 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
                     <ul className="flex flex-col space-y-1 mt-2">
                       {item.subItems.map((subItem, subIndex) => {
                         const isSubActive = activeTab === subItem;
+                        const subSource =
+                          "?page=" + subItem.toLowerCase().replaceAll(" ", "-");
                         return (
                           <li
                             key={subIndex}
-                            onClick={() => setActiveTab(subItem)}
+                            onClick={() => {
+                              setActiveTab(subItem);
+                              navigate(subSource);
+                            }}
                           >
                             <button
-                              className={`flex items-center w-full text-left px-3 py-2 hover:bg-gray-100 transition ${
-                                isSubActive
-                                  ? "bg-gray-100 rounded-r-md border-l-3 border-[#212121]"
-                                  : ""
+                              className={`flex items-center w-full text-left cursor-pointer ml-5 pl-2 py-2 hover:bg-white transition ${
+                                isSubActive ? "bg-white rounded-lg" : ""
                               }`}
                             >
                               <IoAddOutline />
@@ -195,12 +212,9 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
             return (
               <details className="mb-2" key={index}>
                 <summary
-                  className={`
-                                             flex items-center justify-between w-full px-3 py-3 rounded-r-md ${
-                                               item.current &&
-                                               "border-l-4 border-black bg-gray-50 "
-                                             } hover:bg-gray-100 transition-colors cursor-pointer
-                                             `}
+                  className={`flex items-center justify-between w-full px-3 py-3 rounded-r-md ${
+                    item.current && "border-l-4 border-black bg-gray-50 "
+                  } hover:bg-gray-100 transition-colors cursor-pointer`}
                 >
                   <div className="flex items-center space-x-2">
                     <Icon className="w-5 h-5" />

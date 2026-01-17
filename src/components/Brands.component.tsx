@@ -1,12 +1,12 @@
 import Slider from "react-slick";
 import MAudioLogo from "../assets/brand-logos/m-audio.png";
-import MackieLogo from "../assets/brand-logos/mackie.png";
-import OneODioLogo from "../assets/brand-logos/one-o-dio.png";
+import MackieLogo from "../assets/brand-logos/mackie-logo.png";
+import OneODioLogo from "../assets/brand-logos/one-odio.png";
 import RCFLogo from "../assets/brand-logos/rcf.png";
-import ShureLogo from "../assets/brand-logos/shure.png";
-import SoundkingLogo from "../assets/brand-logos/soundking.png";
-import SamsoneLogo from "../assets/brand-logos/samson.png";
-
+import RolandLogo from "../assets/brand-logos/roland-logo.jpg";
+import ShureLogo from "../assets/brand-logos/shure-logo.png";
+import SamsoneLogo from "../assets/brand-logos/samson-logo.png";
+import DBXLogo from "../assets/brand-logos/dbx-logo.png";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -15,11 +15,11 @@ const BrandsComponent = () => {
     dots: false,
     infinite: true,
     speed: 8000,
-    slidesToShow: 6,
+    slidesToShow: 7,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 1000,
-    arrows: false,
+    autoplaySpeed: 2000,
+    arrows: true,
     cssEase: "linear",
     pauseOnHover: false,
     responsive: [
@@ -43,62 +43,33 @@ const BrandsComponent = () => {
       },
     ],
   };
+
+  const logos = [
+    { logo: MackieLogo, alt: "Mackie" },
+    { logo: MAudioLogo, alt: "M-Audio" },
+    { logo: OneODioLogo, alt: "OneOdio" },
+    { logo: RCFLogo, alt: "RCF" },
+    { logo: ShureLogo, alt: "Shure" },
+    { logo: RolandLogo, alt: "Roland" },
+    { logo: SamsoneLogo, alt: "Samson" },
+    { logo: DBXLogo, alt: "DBX" },
+  ];
+
   return (
     <>
-      <div className="relative w-full py-10 font-inter-regular container mx-auto mt-10">
-        <h1 className="text-lg font-inter-medium uppercase text-center lg:text-left">
+      <div className="relative w-full py-10 font-inter-regular mt-10 container mx-auto px-4 lg:px-8">
+        <h1 className="text-xl font-inter-bold uppercase text-center pb-10">
           OUR TRUSTED BRANDS
         </h1>
         <Slider {...settings} className="w-full mt-5">
-          <div className="flex items-center justify-center px-2">
+          {logos.map((item, idx) => (
             <img
-              src={MackieLogo}
-              alt="Mackie"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
+              key={idx}
+              src={item.logo}
+              alt={item.alt}
+              className="h-16 lg:h-12 object-contain"
             />
-          </div>
-          <div className="flex items-center justify-center px-2">
-            <img
-              src={MAudioLogo}
-              alt="M-Audio"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-            />
-          </div>
-          <div className="flex items-center justify-center px-2">
-            <img
-              src={OneODioLogo}
-              alt="OneOdio"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-            />
-          </div>
-          <div className="flex items-center justify-center px-2">
-            <img
-              src={RCFLogo}
-              alt="RCF"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-            />
-          </div>
-          <div className="flex items-center justify-center px-2">
-            <img
-              src={ShureLogo}
-              alt="Shure"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-            />
-          </div>
-          <div className="flex items-center justify-center px-2">
-            <img
-              src={SoundkingLogo}
-              alt="Soundking"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-            />
-          </div>
-          <div className="flex items-center justify-center px-2">
-            <img
-              src={SamsoneLogo}
-              alt="Samson"
-              className="h-16 lg:h-20 object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
-            />
-          </div>
+          ))}
         </Slider>
       </div>
     </>

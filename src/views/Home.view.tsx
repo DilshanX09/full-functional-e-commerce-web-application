@@ -1,7 +1,5 @@
-// import CarouselComponent from "../components/Carousel.component";
 import HeaderComponent from "../components/Header.component";
-import SubHeroSectionComponent from "../components/SubHeroSection.component";
-import CategoriesComponent from "../components/Categories.component";
+import HeroComponent from "../components/Hero.component";
 import SpecialDealsCarouselComponent from "../components/SpecialDealsCarousel.component";
 import ProductListComponent from "../components/ProductsList.component";
 import ServicesComponent from "../components/Services.component";
@@ -16,6 +14,7 @@ import NewslettersComponent from "../components/Newsletters.component";
 import ToastComponent from "../components/Toast.component";
 import { toastComponentOptions } from "../util/Toast.options";
 import StaticCategoriesComponent from "../components/StaticCategories.component";
+import LatestProductsList from "../components/LatestProductsList.component";
 
 const HomeView = () => {
   const [productsIsLoading, setProductsIsLoading] =
@@ -49,17 +48,28 @@ const HomeView = () => {
     <div className="overflow-hidden">
       <ToastComponent />
       <HeaderComponent />
-      {/* <CarouselComponent /> */}
-      <SubHeroSectionComponent />
+      <HeroComponent />
       <StaticCategoriesComponent />
-      <CategoriesComponent />
-      <ProductListComponent isLoading={productsIsLoading} products={products} />
+      <LatestProductsList
+        className="mb-15"
+        products={products}
+        isLoading={productsIsLoading}
+      />
+      <ProductListComponent
+        className="px-8"
+        isLoading={productsIsLoading}
+        products={products}
+      />
       <SpecialDealsCarouselComponent />
-      <ProductListComponent isLoading={productsIsLoading} products={products} />
+      <ProductListComponent
+        className="px-8"
+        isLoading={productsIsLoading}
+        products={products}
+      />
       <ServicesComponent />
       <CustomerFeedbackCardComponent />
-      <EventComponent />
       <BrandsComponent />
+      <EventComponent />
       <NewslettersComponent />
       <FooterComponent />
     </div>

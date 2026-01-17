@@ -8,9 +8,9 @@ import type { Product } from "../types/Product.type";
 import type { Brand, Category, Condition } from "../types/MetaInformation.type";
 import FilterCheckbox from "../components/html-tag-component/FilterCheckbox.component";
 import { useNavigate, useParams } from "react-router-dom";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import ToastComponent from "../components/Toast.component";
 import NewslettersComponent from "../components/Newsletters.component";
+import Pagination from "../components/pagination.component";
 
 const formatPrice = (price: number): string => {
   return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -615,13 +615,12 @@ const SearchView = (): React.ReactNode => {
             )}
 
             {!productsIsLoading && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mb-12 border border-neutral-200 divide-y divide-neutral-100">
                 {paginatedProducts.map((product) => (
                   <ProductCardComponent key={product.id} product={product} />
                 ))}
               </div>
             )}
-
             <Pagination
               totalPages={totalPages}
               currentPage={currentPage}
@@ -638,52 +637,4 @@ const SearchView = (): React.ReactNode => {
   );
 };
 
-interface PaginationProps {
-  currentPage: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-}
-
-const Pagination = ({
-  currentPage,
-  totalPages,
-  onPageChange,
-}: PaginationProps) => {
-  return (
-    <div className="flex items-center justify-center gap-2 mt-4">
-      <button
-        className="p-3 border border-gray-200 rounded-full"
-        disabled={currentPage === 1}
-        onClick={() => onPageChange(currentPage - 1)}
-      >
-        <FiArrowLeft className={`${currentPage === 1 && "text-gray-400"}`} />
-      </button>
-
-      {[...Array(totalPages)].map((_, index) => {
-        const page = index + 1;
-        return (
-          <button
-            key={page}
-            className={`border px-4 py-2 rounded-full border-gray-200 ${
-              currentPage === page && "bg-[#212121] text-white"
-            }`}
-            onClick={() => onPageChange(page)}
-          >
-            {page}
-          </button>
-        );
-      })}
-
-      <button
-        className="p-3 border border-y border-r border-gray-200 rounded-full"
-        disabled={currentPage === totalPages}
-        onClick={() => onPageChange(currentPage + 1)}
-      >
-        <FiArrowRight
-          className={`${currentPage === totalPages && "text-gray-400"}`}
-        />
-      </button>
-    </div>
-  );
-};
 export default SearchView;

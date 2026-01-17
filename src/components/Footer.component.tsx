@@ -1,13 +1,20 @@
-import React, { type JSX } from "react";
-import Logo from "../assets/images/White-Logo.jpg";
+import Logo from "../../public/light-logo.svg";
 
-const FooterComponent: React.FC = (): JSX.Element => {
+const FooterComponent = (): React.ReactNode => {
   return (
-    <footer className="bg-[#111111] text-white">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="bg-[#111111] text-white rounded-[80px">
+      <div className="container mx-auto py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-14">
           <div className="space-y-4 space-x-4 lg:col-span-6">
-            <img src={Logo} className="h-10 rounded-md" />
+            <div className="flex items-center gap-2 mb-10">
+              <img src={Logo} className="h-10 rounded-full" />
+              <div>
+                <p className="font-inter-bold text-md">SOUND CRAFTERS</p>
+                <p className="text-xs font-inter-regular text-gray-400">
+                  CRAFTED FOR SOUND
+                </p>
+              </div>
+            </div>
             <h3 className="text-lg font-inter-semi-bold">About Our Store</h3>
             <p className="text-sm text-neutral-400 font-inter-regular max-w-sm">
               Welcome to our store. where we pride ourselves on providing
@@ -21,16 +28,16 @@ const FooterComponent: React.FC = (): JSX.Element => {
                 Store information
               </h4>
               <p className="text-sm font-inter-regular text-neutral-400">
-                Sound Crafters
+                SOUND CRAFTERS
               </p>
               <p className="text-sm font-inter-regular text-neutral-400">
-                NO 87/16 Colombo Street, Avissawella
+                Colombo Street, Avissawella
               </p>
               <p className="text-sm font-inter-regular text-neutral-400">
-                Call us : +94 71 897 1234
+                Call us : +94-71-897-1234
               </p>
               <p className="text-sm font-inter-regular text-neutral-400">
-                Email us : soundcrafters@compny.com
+                Email us : sc@soundcrafters.com
               </p>
             </div>
           </div>

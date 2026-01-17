@@ -33,12 +33,13 @@ export type Product = {
   specifications: string;
   description: string;
   warrantyPeriod: string;
+  categoryId?: number;
   categoryName: string;
   brandName: string;
   conditionName: string;
   totalReviews: number;
   averageRating?: number;
-  price?: number;
+  price: number;
   stock?: string;
   quantity: number;
   imageUrls: string[];

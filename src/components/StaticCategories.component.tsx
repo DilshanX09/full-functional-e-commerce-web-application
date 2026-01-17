@@ -9,26 +9,57 @@ import console from "../assets/static-categories-images/music-player.png";
 const StaticCategoriesComponent = () => {
   return (
     <div className="container mx-auto">
-      <div className="flex gap-4 p-6">
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+      <div className="flex gap-4 p-6 cursor-pointer">
+        <div
+          onClick={() => (window.location.href = "/products/category/mixer/1")}
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={mixer} alt="Category 1" className="w-17 h-17" />
         </div>
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+        <div
+          onClick={() =>
+            (window.location.href = "/products/category/speackers/1")
+          }
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={speaker} alt="Category 1" className="w-15 h-15" />
         </div>
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+        <div
+          onClick={() =>
+            (window.location.href = "/products/category/subwoofer/1")
+          }
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={subwoofer} alt="Category 1" className="w-15 h-15" />
         </div>
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+        <div
+          onClick={() =>
+            (window.location.href = "/products/category/amplifiers/1")
+          }
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={amplifier} alt="Category 1" className="w-17 h-17" />
         </div>
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+        <div
+          onClick={() =>
+            (window.location.href = "/products/category/headphone/1")
+          }
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={headphone} alt="Category 1" className="w-15 h-15" />
         </div>
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+        <div
+          onClick={() => (window.location.href = "/products/category/tool/1")}
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={tool} alt="Category 1" className="w-15 h-15" />
         </div>
-        <div className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-gray-300 overflow-hidden">
+        <div
+          onClick={() =>
+            (window.location.href = "/products/category/console/1")
+          }
+          className="rounded-full w-32 h-32 p-6 flex justify-center items-center border border-neutral-200 overflow-hidden"
+        >
           <img src={console} alt="Category 1" className="w-15 h-15" />
         </div>
       </div>

@@ -44,7 +44,7 @@ const MiniProductCardComponent = ({
         <div
           ref={panelRef}
           onClick={(e) => e.stopPropagation()}
-          className="relative max-w-2xl w-full h-full md:h-auto md:mx-4 bg-white md:rounded-xl"
+          className="relative max-w-2xl w-full h-full md:h-auto md:mx-4 bg-white md:rounded-3xl"
         >
           <div className="p-2 md:p-5">
             <IoClose
@@ -53,7 +53,7 @@ const MiniProductCardComponent = ({
             />
             <form
               onSubmit={onSubmit}
-              className="flex items-center w-full py-2 bg-[#FAFAFA] border border-[#f6f6f6] rounded-lg overflow-hidden"
+              className="flex items-center w-full py-2 border border-gray-100 rounded-full overflow-hidden"
             >
               <div className="relative hidden md:block">
                 <select className="pl-4 pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
@@ -65,11 +65,11 @@ const MiniProductCardComponent = ({
                   ))}
                 </select>
               </div>
-              <div className="w-px h-6 bg-neutral-300 mx-3"></div>
+              <div className="w-px h-6 bg-neutral-300 mx-3 hidden md:block"></div>
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="flex-grow font-inter-regular pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
+                className="flex-grow font-inter-regular px-4 md:px-2 pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
                 placeholder="Search product here..."
                 type="search"
               />
@@ -90,19 +90,19 @@ const MiniProductCardComponent = ({
                 <div className="flex flex-wrap gap-2 mt-3 font-inter-regular">
                   <button
                     onClick={() => setQuery("Mixers")}
-                    className="px-3 py-1 bg-neutral-100 rounded text-sm"
+                    className="px-3 py-1 bg-neutral-50 rounded"
                   >
                     Mixers
                   </button>
                   <button
                     onClick={() => setQuery("Speakers")}
-                    className="px-3 py-1 bg-neutral-100 rounded text-sm"
+                    className="px-3 py-1 bg-neutral-50 rounded"
                   >
                     Speakers
                   </button>
                   <button
                     onClick={() => setQuery("Amplifiers")}
-                    className="px-3 py-1 bg-neutral-100 rounded text-sm"
+                    className="px-3 py-1 bg-neutral-50 rounded"
                   >
                     Amplifiers
                   </button>
@@ -135,15 +135,19 @@ const MiniProductCardComponent = ({
                       {p.description}
                     </div>
                     <div className="flex items-center gap-1">
-                      <div className="text-xs bg-[#212121] font-inter-regular text-white inline-flex px-2 py-1 rounded-md uppercase">
+                      <div className="text-xs bg-neutral-50 font-inter-regular inline-flex px-2 py-1 rounded-md uppercase">
                         {p.brandName}
                       </div>
-                      <div className="text-xs bg-[#212121] font-inter-regular text-white inline-flex px-2 py-1 rounded-md uppercase">
+                      <div className="text-xs bg-neutral-50 font-inter-regular inline-flex px-2 py-1 rounded-md uppercase">
                         {p.categoryName}
                       </div>
                     </div>
-                    <div className="text-sm font-inter-regular text-neutral-900 mt-2">
-                      LKR {p.price?.toLocaleString()}
+                    <div className="font-inter-bold text-neutral-900 mt-2">
+                      LKR{" "}
+                      {p.price?.toLocaleString("en-LK", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
                     </div>
                   </div>
                 </div>

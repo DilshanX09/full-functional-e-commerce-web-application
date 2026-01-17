@@ -5,40 +5,37 @@ import { CiStar } from "react-icons/ci";
 import { AiOutlineSafety } from "react-icons/ai";
 import { TbTargetArrow } from "react-icons/tb";
 
-const SubHeroSectionComponent = () => {
+const HeroComponent = () => {
   return (
     <section className="container mx-auto px-4 lg:px-8 pt-12 pb-8">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
         <div className="rounded-2xl flex items-center min-h-[320px] md:min-h-[370px] overflow-visible md:col-span-3 relative">
           <div className="w-full grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-4 items-center">
-            <div className="flex flex-col justify-center">
-              <button className="bg-[#151515] w-25 rounded-full inline-block text-white text-[13px] px-3 py-1 font-inter-regular shadow-md tracking-wide mb-2">
-                SOLUTION
-              </button>
-
+            <div className="flex flex-col justify-center pl-5">
               <h3 className="text-2xl md:text-3xl lg:text-3xl uppercase font-inter-bold mb-3">
-                Professional Line Array Systems
+                # Drive with Crystal-Clear Audio
               </h3>
               <p className="text-[15px] font-inter-regular text-gray-500 max-w-lg leading-relaxed">
-                Powerful line array systems engineered for superior clarity,
-                consistent coverage, and impactful sound delivery—ideal for live
-                performances, corporate conferences, concerts, festivals, and
-                large-scale professional audio events worldwide.
+                Welcome to Sound Crafters — your trusted partner for premium
+                audio solutions. We deliver cutting-edge sound systems for
+                events, vehicles, and professional installations, ensuring
+                crystal-clear audio and unforgettable experiences.
               </p>
 
               <ul className="text-[14px] font-inter-regular text-gray-500 my-2 space-y-1">
-                <li>✓ Professional audio coverage</li>
-                <li>✓ High-performance systems</li>
-                <li>✓ Expert installation & support</li>
+                <li> - Event Audio Solutions</li>
+                <li> - Vehicle Sound Systems</li>
+                <li> - Professional Installation & Support</li>
+                <li> - Custom Audio Consulting</li>
               </ul>
 
               <div className="mt-3 flex gap-3">
-                <button className="inline-flex items-center gap-2 text-white bg-[#212121] hover:bg-[#111] text-sm px-4 py-2 rounded-full transition-all duration-200 font-inter-semibold">
-                  <span>Explore</span>
+                <button className="inline-flex items-center gap-2 text-white bg-[#212121] hover:bg-[#111] text-sm px-4 py-3 rounded-full transition-all duration-200 font-inter-semibold">
+                  <span>Find Your Sound</span>
                   <BiChevronRight className="w-4 h-4" />
                 </button>
-                <button className="inline-flex items-center gap-2 text-[#212121] bg-white border border-[#e4e4e4] hover:bg-[#f3f3f3] text-sm px-4 py-2 rounded-full transition-all duration-200 font-inter-semibold">
-                  <span>Shop now</span>
+                <button className="inline-flex items-center gap-2 text-[#212121] bg-white border border-[#e4e4e4] hover:bg-[#f3f3f3] text-sm px-4 py-3 rounded-full transition-all duration-200 font-inter-semibold">
+                  <span>Inquire Now</span>
                   <BiChevronRight className="w-4 h-4" />
                 </button>
               </div>
@@ -53,10 +50,7 @@ const SubHeroSectionComponent = () => {
                 />
               </div>
             </div>
-            <div
-              className="absolute right-14 top-12 bg-[#212121] rounded-xl p-3 animate-bounce scale-75 md:scale-100"
-              style={{ animationDuration: "2s" }}
-            >
+            <div className="absolute right-14 top-12 bg-[#212121] rounded-xl p-3 scale-75 md:scale-100">
               <div className="flex items-center gap-3">
                 <CiStar className="text-white text-2xl" />
                 <div>
@@ -67,10 +61,7 @@ const SubHeroSectionComponent = () => {
                 </div>
               </div>
             </div>
-            <div
-              className="absolute right-82 bottom-38 bg-[#212121] rounded-xl p-3 animate-bounce scale-75 md:scale-100"
-              style={{ animationDelay: "0.3s", animationDuration: "2s" }}
-            >
+            <div className="absolute right-82 bottom-38 bg-[#212121] rounded-xl p-3 scale-75 md:scale-100">
               <div className="flex items-center gap-3">
                 <AiOutlineSafety className="text-white text-2xl" />
                 <div>
@@ -83,10 +74,7 @@ const SubHeroSectionComponent = () => {
                 </div>
               </div>
             </div>
-            <div
-              className="absolute right-6 bottom-8 bg-[#212121] rounded-xl p-3 animate-bounce scale-75 md:scale-100"
-              style={{ animationDelay: "0.6s", animationDuration: "2s" }}
-            >
+            <div className="absolute right-6 bottom-8 bg-[#212121] rounded-xl p-3 scale-75 md:scale-100">
               <div className="flex items-center gap-3">
                 <TbTargetArrow className="text-white text-2xl" />
                 <div>
@@ -139,4 +127,4 @@ const SubHeroSectionComponent = () => {
   );
 };
 
-export default SubHeroSectionComponent;
+export default HeroComponent;

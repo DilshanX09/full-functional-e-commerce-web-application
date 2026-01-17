@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import OTPInput from "react-otp-input";
-import Logo from "../../../assets/images/Text-Logo.svg";
+import Logo from "../../../../public/favicon.svg";
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import LoadingView from "../../Loading.view";
@@ -52,7 +52,7 @@ const VerificationScreen: React.FC = () => {
       .then((data) => {
         if (data.status) {
           setServerResponse({ message: data.message, isError: false });
-          navigate("/admin-panel");
+          navigate("/admin-panel/");
           return;
         } else {
           setServerResponse({ message: data.message, isError: true });
@@ -73,11 +73,17 @@ const VerificationScreen: React.FC = () => {
       {isLoading && <LoadingView />}
 
       <div className="w-[500px]">
-        <div className="mb-6">
-          <img src={Logo} className="h-10 rounded-md" />
+        <div className="flex items-center gap-2 mb-10">
+          <img src={Logo} className="h-12 rounded-full" />
+          <div>
+            <p className="font-inter-extra-bold text-lg">SOUND CRAFTERS</p>
+            <p className="text-sm font-inter-regular text-gray-600">
+              CRAFTED FOR SOUND
+            </p>
+          </div>
         </div>
 
-        <h2 className="text-xl font-inter-bold text-black mb-1">
+        <h2 className="text-xl font-inter-medium text-black mb-1">
           Administrator Verification
         </h2>
 

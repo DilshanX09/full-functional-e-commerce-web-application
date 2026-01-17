@@ -105,7 +105,7 @@ const HeaderNavigationLinksComponent = ({
 
   return (
     <>
-      <div className="md:block border-neutral-100 dark:border-neutral-700 border-t border-b md:border-none my-3">
+      <div className="md:block border-neutral-100 dark:border-neutral-700 my-2 pl-8">
         <div
           ref={navScrollRef}
           onMouseDown={onMouseDownNav}
@@ -115,36 +115,20 @@ const HeaderNavigationLinksComponent = ({
           onTouchStart={onTouchStartNav}
           onTouchMove={onTouchMoveNav}
           onTouchEnd={onTouchEndNav}
-          className={`container no-scrollbar overflow-x-auto mx-auto sm:px-6 lg:px-8 ${
+          className={`container no-scrollbar overflow-x-auto mx-auto px-4 ${
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
-          <div className="inline-flex text-sm font-inter-medium md:bg-[#212121] md:px-10 md:py-4 md:rounded-full">
+          <div className="inline-flex text-sm font-inter-medium md:border md:border-neutral-100 md:px-8 py-5 md:py-4 md:rounded-full">
             <div className="flex items-center space-x-8">
-              <button className="flex items-center space-x-2 transition-color text-white">
+              <button className="flex items-center space-x-2 transition-color">
                 <HiOutlineBars3BottomRight className="text-2xl mt-1 cursor-pointer" />
-
-                <select className="text-[14px] outline-none pr-5 font-inter-regular">
-                  <option className="text-left text-black">
-                    SHOP BY CATEGORY
-                  </option>
-
-                  {categories.map((c, index) => (
-                    <option key={index} className="text-left text-black">
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
               </button>
 
-              <div className="w-px h-5 bg-neutral-300 dark:bg-neutral-600"></div>
+              {/* <div className="w-px h-5 bg-neutral-300 dark:bg-neutral-600"></div> */}
               <nav className="flex items-center cursor-pointer space-x-8 relative">
-                <p onClick={() => navigate("/")} className="text-white">
-                  HOME
-                </p>
-                <a href="#" className="text-white">
-                  SHOP
-                </a>
+                <p onClick={() => navigate("/")}>HOME</p>
+                <a href="#">SHOP</a>
                 <div className="relative">
                   <button
                     ref={menuButtonRef}
@@ -158,7 +142,7 @@ const HeaderNavigationLinksComponent = ({
                         openMenu === "categories" ? null : "categories"
                       );
                     }}
-                    className="inline-flex items-center cursor-pointer text-white"
+                    className="inline-flex items-center cursor-pointer"
                   >
                     CATEGORIES
                   </button>
@@ -281,7 +265,7 @@ const HeaderNavigationLinksComponent = ({
                       e.preventDefault();
                       setOpenMenu(openMenu === "products" ? null : "products");
                     }}
-                    className="inline-flex items-center cursor-pointer text-white"
+                    className="inline-flex items-center cursor-pointer"
                   >
                     PRODUCTS
                   </a>
@@ -377,9 +361,7 @@ const HeaderNavigationLinksComponent = ({
                   </div>
                 </div>
 
-                <a href="#" className="text-white">
-                  DEALS
-                </a>
+                <a href="#">DEALS</a>
               </nav>
             </div>
             {/* <div className="items-center md:hidden text-gray-500 cursor-pointer underline font-inter-medium space-x-2 hidden lg:flex">

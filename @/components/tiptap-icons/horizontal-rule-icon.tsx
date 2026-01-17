@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { SVGProps } from "react"
+import { type SVGProps } from "react";
 
 export const HorizontalRuleIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -17,4 +17,4 @@ export const HorizontalRuleIcon = (props: SVGProps<SVGSVGElement>) => (
   >
     <path d="M3 12h18" />
   </svg>
-)
+);

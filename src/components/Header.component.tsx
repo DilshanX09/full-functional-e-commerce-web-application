@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { FiSearch } from "react-icons/fi";
-import Logo from "../assets/images/Text-Logo.svg";
 import { CiBookmark } from "react-icons/ci";
 import { LiaShoppingBagSolid } from "react-icons/lia";
 import React, { useState } from "react";
@@ -9,13 +8,15 @@ import CartModel from "../models/Cart.model";
 import DropdownComponent from "./html-tag-component/Dropdown.component";
 import type { Product } from "../types/Product.type";
 import HeaderNavigationLinksComponent from "./HeaderNavigationLinks.component";
-import UserInformationDropdownComponent from "./html-tag-component/UserInformationDropdown.component";
 import { useUser } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useCart } from "../context/CartContext";
 import { toastComponentOptions } from "../util/Toast.options";
 import { useMetaInformation } from "../context/MetaInformationContext";
+import UserInformationDropdown from "./html-tag-component/UserInformationDropdown.component";
+
+import LogoImage from "../../public/favicon.svg";
 
 const HeaderComponent = () => {
   const { isLoggedIn } = useUser();
@@ -90,7 +91,7 @@ const HeaderComponent = () => {
       <div className={`flex-1 lg:max-w-xl w-full`}>
         <form
           onSubmit={onSubmit}
-          className="flex items-center w-full py-1.5 bg-[#FAFAFA] border border-[#f6f6f6] rounded-lg overflow-hidden"
+          className="flex items-center w-full py-1.5 border border-gray-100 rounded-full overflow-hidden"
         >
           <div className="relative hidden md:block">
             <select className="pl-4 outline-none pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
@@ -102,12 +103,12 @@ const HeaderComponent = () => {
               ))}
             </select>
           </div>
-          <div className="w-px h-6 bg-neutral-300 mx-3"></div>
+          <div className="w-px h-6 bg-neutral-300 mx-3 hidden md:block"></div>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setIsOpen(true)}
-            className="flex-grow font-inter-regular pr-2 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
+            className="flex-grow font-inter-regular px-5 md:px-2 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
             placeholder="Search product here..."
             type="search"
             aria-label="Search products"
@@ -143,50 +144,64 @@ const HeaderComponent = () => {
         </div>
       </div>
 
-      <div className="container lg:hidden py-4 px-4 mx-auto">
-        <div className="flex justify-between items-center mb-3">
-          <img
-            className="h-10 cursor-pointer"
-            src={Logo}
-            alt="#Sound-Crafters-Logo"
-            onClick={() => (window.location.href = "/")}
-          />
-
-          <DropdownComponent
-            list={[
-              { id: 1, value: "Log in" },
-              { id: 2, value: "Create new account" },
-            ]}
-          />
-        </div>
-
-        <SearchInputComponent />
-      </div>
-
-      <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex justify-between items-center">
-          <div className="shrink-0">
-            <img
-              src={Logo}
-              alt="#Sound-Crafters-Logo"
-              onClick={() => (window.location.href = "/")}
-              className="cursor-pointer h-11"
-            />
+      <div className="container mx-auto px-4 lg:px-8 lg:hidden py-4">
+        <div className="flex justify-between items-center mb-6">
+          <div className="flex items-center gap-2">
+            <img src={LogoImage} className="h-10 rounded-full" />
+            <div>
+              <p className="font-inter-extra-bold text-md">SOUND CRAFTERS</p>
+              <p className="text-xs font-inter-regular text-gray-600">
+                CRAFTED FOR SOUND
+              </p>
+            </div>
           </div>
 
-          <SearchInputComponent />
-
-          <div className="xl:hidden">
+          {!isLoggedIn ? (
             <DropdownComponent
               list={[
                 { id: 1, value: "Log in" },
                 { id: 2, value: "Create new account" },
               ]}
             />
+          ) : (
+            <UserInformationDropdown />
+          )}
+        </div>
+
+        <SearchInputComponent />
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 hidden lg:block py-6">
+        <div className="flex justify-between items-center">
+          <div className="shrink-0">
+            <div className="flex items-center gap-2">
+              <img src={LogoImage} className="h-12 rounded-full" />
+              <div>
+                <p className="font-inter-extra-bold text-lg">SOUND CRAFTERS</p>
+                <p className="text-sm font-inter-regular text-gray-600">
+                  CRAFTED FOR SOUND
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <SearchInputComponent />
+
+          <div className="xl:hidden">
+            {!isLoggedIn ? (
+              <DropdownComponent
+                list={[
+                  { id: 1, value: "Log in" },
+                  { id: 2, value: "Create new account" },
+                ]}
+              />
+            ) : (
+              <UserInformationDropdown />
+            )}
           </div>
 
           <div className="items-center hidden xl:flex xl:space-x-6">
-            {isLoggedIn && <UserInformationDropdownComponent />}
+            {isLoggedIn && <UserInformationDropdown />}
 
             {!isLoggedIn && (
               <button
