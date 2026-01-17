@@ -5,6 +5,7 @@ interface ProductsListProps {
   title?: string;
   isLoading?: boolean;
   products?: Product[];
+  className?: string;
   visibleUserFunction?: boolean;
 }
 
@@ -12,10 +13,11 @@ const ProductListComponent = ({
   title = undefined,
   isLoading = true,
   products = [],
+  className,
   visibleUserFunction = true,
 }: ProductsListProps) => {
   return (
-    <div className="container mx-auto px-8">
+    <div className={`container mx-auto ${className}`}>
       {title && (
         <h1 className="text-xl font-inter-bold uppercase my-8">{title}</h1>
       )}

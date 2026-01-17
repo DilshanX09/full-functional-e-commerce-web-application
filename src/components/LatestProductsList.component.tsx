@@ -51,7 +51,7 @@ function LatestProductsList({
             .toLocaleLowerCase()}`;
         }}
       >
-        <div className="border-r rounded-lg border-neutral-200 px-6 py-3 h-full min-h-[175px] max-h-[170px]">
+        <div className="border-r border-neutral-200 px-6 py-3 h-full min-h-[200px] max-h-[170px]">
           <div className="flex items-center gap-6">
             <img
               src={import.meta.env.VITE_IMAGE_BASE_URL + product.imageUrl}
@@ -69,7 +69,7 @@ function LatestProductsList({
                   {product.brandName}
                 </p>
               </div>
-              <p className="py-1">
+              <div className="py-1">
                 <div className="flex items-center gap-1">
                   <div className="flex">
                     <IoIosStar className="text-[#F4E32C]" />
@@ -86,7 +86,7 @@ function LatestProductsList({
                     {product.totalReviews}
                   </span>
                 </div>
-              </p>
+              </div>
               <div className="flex items-center gap-3">
                 <h1 className="text-inter-medium text-sm text-gray-500 line-through">
                   LKR{" "}
@@ -125,7 +125,9 @@ function LatestProductsList({
       {!isLoading && (
         <Slider {...settings} className="my-5 w-full mx-0">
           {products.slice(0, 5).map((product, idx) => (
-            <div key={idx}>{productCard(product)}</div>
+            <div className="w-[400px]" key={idx}>
+              {productCard(product)}
+            </div>
           ))}
         </Slider>
       )}

@@ -12,6 +12,7 @@ import type { Brand, Category, Condition } from "../types/MetaInformation.type";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import type { Product } from "../types/Product.type";
+import type { AdminSideOrder } from "../types/Order.type";
 
 const AdminPanelView = () => {
   const navigate = useNavigate();
@@ -26,6 +27,7 @@ const AdminPanelView = () => {
   const [categories, setCategories] = React.useState<Category[]>([]);
   const [conditions, setConditions] = React.useState<Condition[]>([]);
   const [product, setProduct] = React.useState<Product[]>([]);
+  const [orders, setOrders] = React.useState<AdminSideOrder[]>([]);
 
   React.useEffect(() => {
     fetch("/api/admin/session", {
@@ -37,6 +39,7 @@ const AdminPanelView = () => {
           setAdminSessionIsChecking(false);
           fetchProductMetaInformation();
           fetchLatestProducts();
+          loadRecentOrders();
           return;
         } else {
           navigate("/admins/authenticate");
@@ -47,8 +50,22 @@ const AdminPanelView = () => {
       });
   }, []);
 
+  React.useEffect(() => {
+    const queryParams = new URLSearchParams(window.location.search);
+    if (queryParams.get("page")) {
+      setActiveTab(
+        queryParams
+          .get("page")!
+          .replaceAll("-", " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase())
+      );
+      return;
+    }
+  }, []);
+
   const fetchProductMetaInformation = async () => {
     setIsLoading(true);
+    document.title = "Sound Crafters - Admin Panel";
     await fetch("/api/products/meta-information")
       .then((response) => {
         if (response.ok) return response.json();
@@ -94,10 +111,33 @@ const AdminPanelView = () => {
       .finally(() => setIsLoading(false));
   };
 
+  const loadRecentOrders = async (): Promise<void> => {
+    setIsLoading(true);
+    await fetch("/api/admin/orders", { credentials: "include" })
+      .then((response) => {
+        if (response.ok) return response.json();
+        else if (response.status === 401) {
+          navigate("/admins/authenticate");
+          return;
+        } else throw new Error("Network response was not ok.");
+      })
+      .then((data) => {
+        console.log(data);
+        if (data.status) {
+          if (data.orders) setOrders(data.orders);
+          return;
+        }
+      })
+      .catch(() => {
+        toast.error("Failed to fetch recent orders");
+      })
+      .finally(() => setIsLoading(false));
+  };
+
   function renderContent() {
     switch (activeTab) {
       case "Dashboard":
-        return <DashboardScreen />;
+        return <DashboardScreen orders={orders} isLoading={isLoading} />;
       case "Users":
         return <UserScreen />;
       case "Latest Products":
@@ -119,7 +159,7 @@ const AdminPanelView = () => {
           />
         );
       default:
-        return <DashboardScreen />;
+        return <DashboardScreen orders={orders} isLoading={isLoading} />;
     }
   }
 

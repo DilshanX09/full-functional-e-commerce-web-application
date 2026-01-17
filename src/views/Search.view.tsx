@@ -615,13 +615,12 @@ const SearchView = (): React.ReactNode => {
             )}
 
             {!productsIsLoading && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mb-12 border border-neutral-200 divide-y divide-neutral-100">
                 {paginatedProducts.map((product) => (
                   <ProductCardComponent key={product.id} product={product} />
                 ))}
               </div>
             )}
-
             <Pagination
               totalPages={totalPages}
               currentPage={currentPage}

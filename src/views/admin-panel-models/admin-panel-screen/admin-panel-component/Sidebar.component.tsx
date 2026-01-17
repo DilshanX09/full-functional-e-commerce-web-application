@@ -91,7 +91,7 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
                                              `}
                   onClick={() => {
                     setActiveTab(item.name);
-                    navigate("?dir=" + item.name.toLowerCase());
+                    navigate("?page=" + item.name.toLowerCase());
                   }}
                 >
                   <div className="flex items-center space-x-2">
@@ -114,11 +114,9 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
                             onClick={() => {
                               setActiveTab(subItem);
                               navigate(
-                                `?dir=${item.name
-                                  .toLowerCase()
-                                  .replaceAll(" ", "-")}` +
-                                  "?sub-dir=" +
-                                  subItem.toLowerCase().replaceAll(" ", "-")
+                                `?page=${subItem
+                                  .replaceAll(" ", "-")
+                                  .toLowerCase()}`
                               );
                             }}
                           >
@@ -149,9 +147,6 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
           {managementItems.map((item, index) => {
             const Icon = item.icon;
             const isActive = activeTab === item.name;
-            const source = `?dir=${item.name}`
-              .toLowerCase()
-              .replaceAll(" ", "-");
             return (
               <details className="mb-2" key={index}>
                 <summary
@@ -162,7 +157,6 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
                     } hover:bg-white transition-colors cursor-pointer`}
                   onClick={() => {
                     setActiveTab(item.name);
-                    navigate(source);
                   }}
                 >
                   <div className="flex items-center space-x-2">
@@ -180,9 +174,7 @@ const SidebarComponent = ({ activeTab, setActiveTab }: SidebarProps) => {
                       {item.subItems.map((subItem, subIndex) => {
                         const isSubActive = activeTab === subItem;
                         const subSource =
-                          `${source}` +
-                          "?sub-dir=" +
-                          subItem.toLowerCase().replaceAll(" ", "-");
+                          "?page=" + subItem.toLowerCase().replaceAll(" ", "-");
                         return (
                           <li
                             key={subIndex}

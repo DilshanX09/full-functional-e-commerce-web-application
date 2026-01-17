@@ -51,6 +51,7 @@ const ProductView = () => {
   const [productLink, setProductsLink] = React.useState<string>("");
 
   React.useEffect(() => {
+    document.title = `${title?.replaceAll("-", " ").toUpperCase()}`;
     setIsLoading(true);
     setReviewsIsLoading(true);
     fetchProductInformation();

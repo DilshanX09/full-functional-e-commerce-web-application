@@ -12,3 +12,22 @@ export interface OrderItem {
   rate: number;
   quantity: number;
 }
+
+export interface AdminSideOrder {
+  orderId: number;
+  customerName: string;
+  customerEmail: string;
+  date: string;
+  status: "COMPLETED" | "REJECTED" | "DELIVERED" | "CANCELLED";
+  totalItems: number;
+  totalAmount: number;
+  orderItems: AdminOrderItem[];
+}
+
+export interface AdminOrderItem {
+  itemId: number;
+  productName: string;
+  quantity: number;
+  price: number;
+  description: string;
+}

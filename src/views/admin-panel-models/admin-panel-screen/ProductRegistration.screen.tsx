@@ -396,12 +396,20 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({
 
       <div className="flex justify-between">
         <div>
-          <h1 className="text-2xl font-inter-bold">Product Registration</h1>
+          <h1 className="text-2xl font-inter-bold uppercase">
+            Product Registration
+          </h1>
           <p className="font-inter-regular text-gray-600 text-sm">
             Product Management Section
           </p>
         </div>
-        <BreadcrumbsComponent list={[{ label: "Product Registration" }]} />
+        <BreadcrumbsComponent
+          list={[
+            { label: "Dashboard", href: "/admin-panel/" },
+            { label: "Product Management" },
+            { label: "Product Registration" },
+          ]}
+        />
       </div>
 
       <div className="grid md:grid-cols-1 xl:grid-cols-2 my-10">
