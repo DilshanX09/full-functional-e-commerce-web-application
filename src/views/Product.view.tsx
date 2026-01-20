@@ -196,7 +196,9 @@ const ProductView = () => {
                 { label: "Home", href: "/" },
                 { label: "Product" },
                 { label: category?.replaceAll("-", " ") || "" },
-                { label: title?.replaceAll("-", " ") || "" },
+                {
+                  label: product?.title || "",
+                },
               ]}
             />
           )}
