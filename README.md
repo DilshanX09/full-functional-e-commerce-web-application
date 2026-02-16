@@ -12,7 +12,7 @@ Headless UI - Accessible components
 
 Features
 
-Fast HMR-enabled development\
-Type-safe codebase\
-Responsive design\
-Accessible UI components
+- Fast HMR-enabled development
+- Type-safe codebase
+- Responsive design
+- Accessible UI components
