@@ -36,12 +36,12 @@ const CartModel = ({
 
         <div className="fixed inset-0 overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">
-            <div className="pointer-events-none fixed inset-y-0 right-5 top-5 bottom-5 flex max-w-lg lg:pl-10 sm:pl-16">
+            <div className="pointer-events-none fixed inset-y-0 right-0 top-0 bottom-0 flex max-w-lg lg:pl-10 sm:pl-16">
               <DialogPanel
                 transition
                 className="pointer-events-auto w-screen max-w-xl transform transition duration-500 ease-in-out data-closed:translate-x-full sm:duration-700"
               >
-                <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl rounded-3xl">
+                <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl rounded-tl-3xl rounded-bl-3xl">
                   <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                     <div className="flex items-start justify-between">
                       <div className="flex flex-col mt-2">
@@ -99,10 +99,16 @@ const CartModel = ({
                   </div>
 
                   {cartItemCount !== 0 && (
-                    <div className="border border-gray-200 px-4 py-6 sm:px-6 m-2 rounded-3xl">
+                    <div className="px-4 py-6 sm:px-6 m-2">
                       <div className="flex justify-between text-base font-inter-medium text-gray-900">
                         <p>Subtotal</p>
-                        <p>LKR {total.toLocaleString()}</p>
+                        <p>
+                          LKR{" "}
+                          {total.toLocaleString("en-LK", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
+                        </p>
                       </div>
                       <p className="mt-0.5 text-sm font-inter-regular text-gray-500">
                         Shipping and taxes calculated at checkout.

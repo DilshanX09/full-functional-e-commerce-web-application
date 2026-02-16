@@ -4,11 +4,11 @@ E-commerce web client for high-performance sound systems. Built with React, Type
 
 Tech Stack
 
-- React - UI library
-- TypeScript - Type safety
-- Vite - Build tool and dev server
-- Tailwind CSS - Utility-first styling
-- Headless UI - Accessible components
+React - UI library\
+TypeScript - Type safety\
+Vite - Build tool and dev server\
+Tailwind CSS - Utility-first styling\
+Headless UI - Accessible components
 
 Features
 

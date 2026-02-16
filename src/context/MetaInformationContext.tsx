@@ -1,6 +1,12 @@
-/*
- * this context used to load cities, provinces, and product conditions metadata*/
+/* eslint-disable react-refresh/only-export-components */
 
+/*
+ * this context used to load cities, provinces, and product conditions metadata
+ * @types, City[], Province[], Condition[]
+ * @fetchMetaInformation, function to fetch meta information from the server
+ * @isLoading, boolean to indicate if the meta information is loading
+ * @errors, string[] to store any errors that occur during fetching
+ */
 import React, { createContext } from "react";
 import type {
   Brand,

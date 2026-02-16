@@ -13,7 +13,7 @@ const HeroComponent = () => {
           <div className="w-full grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-4 items-center">
             <div className="flex flex-col justify-center pl-5">
               <h3 className="text-2xl md:text-3xl lg:text-3xl uppercase font-inter-bold mb-3">
-                # Drive with Crystal-Clear Audio
+                @ Drive with Crystal-Clear Audio
               </h3>
               <p className="text-[15px] font-inter-regular text-gray-500 max-w-lg leading-relaxed">
                 Welcome to Sound Crafters — your trusted partner for premium

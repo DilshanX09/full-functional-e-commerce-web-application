@@ -36,16 +36,15 @@ const CustomerFeedbackCardComponent = () => {
       <h1 className="text-lg font-inter-medium uppercase pl-3 md:pl-3">
         What Our Clients Say
       </h1>
-      <Slider {...settings} className="my-5 w-full mx-0">
+      <Slider {...settings} className="my-5 w-full mx-0 space-x-2">
         <div className="px-2">
           <div className="border border-[#e4e4e4] px-6 py-5 rounded-xl h-full">
             <h1 className="font-inter-medium text-lg">
-              “Impressive quality, durable and reliable”
+              Outstanding service and quality products
             </h1>
             <p className="text-sm pt-2 text-gray-600">
-              lorem Ipsum many variations of passages of there are available but
-              the have in some form by injected humour or randomised words
-              blievable.
+              The product exceeded my expectations. Highly recommend to anyone
+              looking for quality and reliability. Great customer service too!
             </p>
             <div className="flex items-center gap-3 mt-5">
               <img
@@ -54,7 +53,7 @@ const CustomerFeedbackCardComponent = () => {
                 className="w-13 h-13 rounded-full"
               />
               <div>
-                <p className="font-inter-medium text-[14px]">John Doe</p>
+                <p className="font-inter-medium text-[14px]">Chamod Dilshan</p>
                 <p className="text-sm text-gray-500">*****dilsh@gmail.com</p>
               </div>
             </div>
@@ -63,12 +62,12 @@ const CustomerFeedbackCardComponent = () => {
         <div className="px-2">
           <div className="border border-[#e4e4e4] px-6 py-5 rounded-xl h-full">
             <h1 className="font-inter-medium text-lg">
-              “Impressive quality, durable and reliable”
+              Excellent product with great support
             </h1>
             <p className="text-sm pt-2 text-gray-600">
-              lorem Ipsum many variations of passages of there are available but
-              the have in some form by injected humour or randomised words
-              blievable.
+              Best purchase I've made in a long time. The quality is exceptional
+              and the customer support team was very responsive. Would
+              definitely order again!
             </p>
             <div className="flex items-center gap-3 mt-5">
               <img
@@ -86,12 +85,12 @@ const CustomerFeedbackCardComponent = () => {
         <div className="px-2">
           <div className="border border-[#e4e4e4] px-6 py-5 rounded-xl h-full">
             <h1 className="font-inter-medium text-lg">
-              “Impressive quality, durable and reliable”
+              Professional and efficient service
             </h1>
             <p className="text-sm pt-2 text-gray-600">
-              lorem Ipsum many variations of passages of there are available but
-              the have in some form by injected humour or randomised words
-              blievable.
+              Amazing experience from start to finish. The team was
+              professional, punctual, and delivered exactly what was promised.
+              Highly satisfied with the results!
             </p>
             <div className="flex items-center gap-3 mt-5">
               <img
@@ -109,12 +108,12 @@ const CustomerFeedbackCardComponent = () => {
         <div className="px-2">
           <div className="border border-[#e4e4e4] px-6 py-5 rounded-xl h-full">
             <h1 className="font-inter-medium text-lg">
-              “Impressive quality, durable and reliable”
+              Best decision for our business
             </h1>
             <p className="text-sm pt-2 text-gray-600">
-              lorem Ipsum many variations of passages of there are available but
-              the have in some form by injected humour or randomised words
-              blievable.
+              Transformed the way we operate. The solution was intuitive,
+              scalable, and the support team went above and beyond. Worth every
+              penny!
             </p>
             <div className="flex items-center gap-3 mt-5">
               <img
