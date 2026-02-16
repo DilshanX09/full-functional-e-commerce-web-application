@@ -6,7 +6,7 @@ const CartProductComponent = ({ cartItem }: { cartItem: CartItem }) => {
   const { removeProductInCart } = useCart();
 
   return (
-    <li className="flex py-2 relative border border-gray-100 rounded-md">
+    <li className="flex py-3 relative border-b border-gray-100 rounded-md">
       <div className="size-22 shrink-0 overflow-hidden rounded-md">
         <div className="relative w-full h-full rounded-md ml-1.5 mt-2">
           <img

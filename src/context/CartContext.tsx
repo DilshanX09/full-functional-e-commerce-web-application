@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { createContext, useContext, type ReactNode } from "react";
 import type { CartItem } from "../types/Cart.type";
@@ -5,6 +6,12 @@ import { useUser } from "./UserContext";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
 
+/**
+ * CartContext provides a centralized state management for the shopping cart across the application.
+ * It includes cart items, total price, item count, loading states, and functions to manipulate the cart such as adding products, removing products, and refreshing the cart.
+ * The context interacts with the backend API to perform cart operations and updates the state accordingly.
+ * It also provides user feedback through toast notifications for successful or failed operations.
+ */
 interface CartContextType {
   cartItems: CartItem[];
   cartItemCount: number;

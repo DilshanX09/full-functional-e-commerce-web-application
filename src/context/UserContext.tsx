@@ -1,5 +1,13 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { User } from "../types/User.type";
+
+/**
+ * UserContext provides a centralized state management for user authentication and information across the application.
+ * It includes user data, login status, and user ID, along with functions to update these states and handle logout.
+ * The context also implements persistence using localStorage, allowing users to stay signed in across sessions if they choose to do so.
+ * The logout function ensures a complete sign-out process by clearing all relevant data from both the context and localStorage.
+ */
 
 type UserContextType = {
   user: User | null;
@@ -47,7 +55,6 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
       return null;
     }
   });
-
   const setUser = (user: User | null, staySignedIn = false) => {
     setUserState(user);
 
@@ -80,7 +87,6 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const setIsLoggedIn = (status: boolean) => {
     setIsLoggedInState(status);
     localStorage.setItem("isLoggedIn", String(status));
-
     if (!status) {
       setUserState(null);
       setUserIdState(null);
@@ -100,6 +106,11 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  /**
+   * Logout function to clear user state and localStorage, ensuring a complete sign-out process.
+   * This function resets the user context and removes all related data from localStorage to prevent unauthorized access after logout.
+   * It also ensures that the "staySignedIn" flag is cleared, so the user won't be automatically logged in on the next visit.
+   */
   const logout = () => {
     setUserState(null);
     setIsLoggedInState(false);
@@ -129,7 +140,6 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
 
 export const useUser = () => {
   const context = useContext(UserContext);
-
   if (!context) {
     throw new Error("useUser must be used within a UserProvider");
   }

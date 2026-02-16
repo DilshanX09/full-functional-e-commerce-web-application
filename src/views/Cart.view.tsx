@@ -157,7 +157,11 @@ const CartView: React.FC = () => {
                         <QuantityComponent quantity={item.quantity} />
 
                         <p className="font-inter-medium text-[15px]">
-                          LKR {item.price.toLocaleString()}
+                          LKR{" "}
+                          {item.price.toLocaleString("en-LK", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                          })}
                         </p>
                       </div>
                     </div>
@@ -233,13 +237,21 @@ const CartView: React.FC = () => {
                 <div className="mt-5 flex justify-between items-center">
                   <span className="font-inter-medium">Total</span>
                   <span className="font-inter-medium">
-                    LKR {total.toLocaleString()}
+                    LKR{" "}
+                    {total.toLocaleString("en-LK", {
+                      maximumFractionDigits: 2,
+                      minimumFractionDigits: 2,
+                    })}
                   </span>
                 </div>
                 <div className="mt-3 flex justify-between items-center">
                   <span className="font-inter-medium">Delivery fee</span>
                   <span className="font-inter-medium">
-                    LKR {deliveryFee.toLocaleString()}
+                    LKR{" "}
+                    {(deliveryFee * cartItemCount).toLocaleString("en-LK", {
+                      maximumFractionDigits: 2,
+                      minimumFractionDigits: 2,
+                    })}
                   </span>
                 </div>
                 <div className="mt-3 flex justify-between items-center">
@@ -252,7 +264,14 @@ const CartView: React.FC = () => {
                 <div className="mt-3 flex justify-between items-center">
                   <span className="font-inter-medium">Subtotal</span>
                   <span className="font-inter-medium">
-                    LKR {(total + deliveryFee).toLocaleString()}
+                    LKR{" "}
+                    {(total + deliveryFee * cartItemCount).toLocaleString(
+                      "en-LK",
+                      {
+                        maximumFractionDigits: 2,
+                        minimumFractionDigits: 2,
+                      }
+                    )}
                   </span>
                 </div>
 

@@ -89,7 +89,7 @@ const ProductMetaManagement: React.FC<DashboardScreenProps> = ({
     <div className="p-10">
       <div className="flex justify-between">
         <div>
-          <h1 className="text-2xl font-inter-bold">
+          <h1 className="text-2xl font-inter-bold uppercase">
             Brand & Category Management
           </h1>
           <p className="font-inter-regular text-gray-600 text-sm">

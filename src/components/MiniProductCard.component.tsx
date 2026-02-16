@@ -33,7 +33,7 @@ const MiniProductCardComponent = ({
   return (
     <>
       <div
-        className="fixed inset-0 z-50 flex items-start justify-center md:pt-14"
+        className="fixed inset-0 z-50 flex items-start justify-center pt-2"
         aria-modal="true"
         role="dialog"
       >
@@ -117,7 +117,7 @@ const MiniProductCardComponent = ({
               </div>
             </div>
 
-            <div className="mt-6 divide-y divide-neutral-100">
+            <div className="mt-6 divide-y divide-neutral-100 overflow-y-scroll">
               {filtered.slice(0, 5).map((p) => (
                 <div key={p.id} className="py-4 flex items-start gap-4">
                   <div className="w-25 h-25 rounded flex items-center justify-center">
