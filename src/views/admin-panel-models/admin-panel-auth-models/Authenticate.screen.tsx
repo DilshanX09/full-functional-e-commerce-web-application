@@ -59,6 +59,7 @@ const AuthenticateScreen: React.FC = () => {
     setIsLoading(true);
 
     await fetch("/api/admin/authenticate", {
+      credentials: "include",
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),

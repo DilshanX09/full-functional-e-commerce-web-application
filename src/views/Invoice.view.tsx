@@ -27,7 +27,8 @@ const InvoiceView = () => {
   };
 
   const loadInvoiceInformation = async (): Promise<void> => {
-    await fetch(`/api/invoice/${orderId}/information`)
+    await fetch(`/api/invoice/${orderId}/information`, {
+      credentials: "include",  })
       .then((response) => response.json())
       .then((data) => {
         console.log(data);

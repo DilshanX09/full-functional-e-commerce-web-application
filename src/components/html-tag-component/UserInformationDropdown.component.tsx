@@ -3,6 +3,7 @@ import {
   IoIosHelpCircleOutline,
   IoMdNotificationsOutline,
 } from "react-icons/io";
+
 import { IoSettingsOutline } from "react-icons/io5";
 import { MdOutlinePrivacyTip } from "react-icons/md";
 import { PiSignOut } from "react-icons/pi";
@@ -13,8 +14,38 @@ import { useUser } from "../../context/UserContext";
 import User from "../../assets/images/user.svg";
 
 const UserInformationDropdown = () => {
-  const { user, setUser } = useUser();
+  const { user, logout } = useUser();
   const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("/api/users/logout", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data.status === true) {
+          logout();
+          navigate("/users/authenticate");
+        } else {
+          logout();
+          navigate("/users/authenticate");
+        }
+      } else {
+        logout();
+        navigate("/users/authenticate");
+      }
+    } catch (e) {
+      console.error("Logout failed", e);
+      logout();
+      navigate("/users/authenticate");
+    }
+  };
 
   return (
     <>
@@ -91,7 +122,7 @@ const UserInformationDropdown = () => {
           <div className="pt-2">
             <MenuItem>
               <p
-                onClick={() => setUser(null)}
+                onClick={handleLogout}
                 className="px-4 py-2 text-[14px] cursor-pointer rounded-lg text-red-500 data-focus:bg-red-100 data-focus:text-red-500 data-focus:outline-hidden flex items-center gap-2"
               >
                 <PiSignOut /> <span>Sign out</span>

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
 import HeaderComponent from "../components/Header.component";
 import { useCart } from "../context/CartContext";
@@ -8,8 +7,6 @@ import EmptyCartImage from "../assets/images/empty-image.png";
 import ToastComponent from "../components/Toast.component";
 import { Link } from "react-router-dom";
 import QuantityComponent from "../components/html-tag-component/Quantity.component";
-import { useUser } from "../context/UserContext";
-import { isAuthorize } from "../util/Authorize.util";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
 import ServicesComponent from "../components/Services.component";
@@ -24,17 +21,16 @@ const CartView: React.FC = () => {
     total,
   } = useCart();
 
-  const { userId } = useUser();
   const [deliveryFee, setDeliveryFee] = React.useState<number>(0);
 
   React.useEffect(() => {
-    if (isAuthorize()) {
-      findUserDeliveryFee();
-    }
-  }, [userId]);
+    findUserDeliveryFee();
+  }, []);
 
   const findUserDeliveryFee = async (): Promise<void> => {
-    await fetch(`/api/checkout/${userId}/delivery-fee`)
+    await fetch(`/api/checkout/delivery-fee`, {
+      credentials: "include",
+    })
       .then((response) => {
         if (response.ok) return response.json();
         else throw new Error("Network response was not ok.");

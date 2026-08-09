@@ -30,6 +30,7 @@ const RegisterCategoriesModel: React.FC<RegisterCategoriesModelProps> = ({ open,
           setIsLoading(true);
 
           await fetch('/api/admin/categories/register', {
+      credentials: "include",
                method: 'POST',
                headers: { 'Content-Type': 'application/json' },
                body: JSON.stringify({

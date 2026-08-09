@@ -14,7 +14,8 @@ const HeaderComponent = () => {
 
   const fetchAdminInformation = async () => {
     setIsLoading(true);
-    await fetch("/api/admin/admin-information", { credentials: "include" })
+    await fetch("/api/admin/admin-information", {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         else throw new Error("Failed to load admin information..!");

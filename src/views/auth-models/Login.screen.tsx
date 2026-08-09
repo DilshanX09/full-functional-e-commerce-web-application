@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { userLoginSchema } from "../../validation/schema";
 
-import Background from "../../assets/images/background.jpg";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
 import LoadingView from "../Loading.view";
@@ -19,8 +18,8 @@ const LoginScreen = ({
 }) => {
   const navigator = useNavigate();
 
-  const [email, setEmail] = useState<string>("chamoddilshan@gmail.com");
-  const [password, setPassword] = useState<string>("Dilshan@123");
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
   const [staySignedIn, setStaySignedIn] = useState<boolean>(false);
   const [togglePasswordVisible, setTogglePasswordVisible] =
     useState<boolean>(false);
@@ -32,17 +31,20 @@ const LoginScreen = ({
   const { setUser, setUserId, setIsLoggedIn } = useUser();
 
   const handleLogin = async (
-    formData: z.infer<typeof userLoginSchema>
+    formData: z.infer<typeof userLoginSchema>,
   ): Promise<void> => {
     setIsLoading(true);
 
+    const payload: { email: string; password: string } = {
+      email: email,
+      password: password,
+    };
+
     await fetch("/api/users/login", {
+      credentials: "include",
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: formData.email,
-        password: formData.password,
-      }),
+      body: JSON.stringify(payload),
     })
       .then((response) => {
         if (response.ok) return response.json();
@@ -95,53 +97,36 @@ const LoginScreen = ({
     })(e);
   };
 
+  const greetings = (): string => {
+    const currentHour = new Date().getHours();
+    if (currentHour < 12) {
+      return "Good morning";
+    } else if (currentHour < 18) {
+      return "Good afternoon";
+    } else {
+      return "Good evening";
+    }
+  };
+
   return (
     <div className="flex flex-col items-center justify-center md:flex-row h-screen bg-white">
       {isLoading && <LoadingView />}
 
-      <div className="relative hidden md:block md:w-[40%] w-full h-screen md:h-full bg-black">
-        <img
-          alt="Excellence in Every Sound"
-          className="absolute inset-0 object-cover w-full h-full opacity-50"
-          src={Background}
-        />
-        <div className="absolute inset-0 flex flex-col px-5 pt-16 space-y-2">
-          <h1 className="text-2xl font-inter-bold text-white flex flex-col">
-            <span>SOUND CRAFTERS </span>
-            <span className="text-sm font-inter-medium">CRAFTED FOR SOUND</span>
-          </h1>
-          <h1 className="text-6xl md:text-5xl font-inter-bold text-white mt-4">
-            Excellence in Every Sound, Every Moment.
-          </h1>
-          <p className="text-white font-inter-regular text-lg mt-4 mx-6">
-            " Experience the art of audio perfection. From crystal-clear
-            headphones to powerful speakers, Sound Crafters brings you the best
-            in sound innovation and quality. Join us and elevate your listening
-            journey today. "
-          </p>
-          <p className="fixed bottom-0 text-white mb-4">
-            © 2024 Sound Crafters. All rights reserved.
-          </p>
-        </div>
-      </div>
-
-      <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12 mt-5">
+      <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12">
         <div className="w-full max-w-lg" onSubmit={handleFormSubmit}>
-          <h2 className="text-2xl font-inter-bold text-black mb-2">
-            Welcome Back!
+          <h1 className="text-2xl font-inter-bold text-black flex flex-col">
+            <span>SOUND CRAFTERS </span>
+            <span className="text-sm font-inter-medium text-gray-600">
+              CRAFTED FOR SOUND
+            </span>
+          </h1>
+
+          <h2 className="text-2xl font-inter-medium text-black mb-2 mt-10">
+            {greetings()}, welcome back!
           </h2>
           <p className="text-gray-700 font-inter-regular mb-4">
             Sign in to your Sound Crafters account to access exclusive features
             and manage your audio journey.
-          </p>
-
-          <p className="text-gray-600 mb-3 font-inter-regular text-sm">
-            Continue your audio journey with Sound Crafters. Log in to easily
-            track your orders, manage your wishlists, and unlock exclusive
-            member-only pricing and offers. Enjoy a seamless experience as you
-            explore our latest products, receive personalized recommendations,
-            and access your account details securely. Your next level of sound
-            innovation awaits—sign in to get started.
           </p>
 
           <div className={`flex flex-col space-y-1`}>

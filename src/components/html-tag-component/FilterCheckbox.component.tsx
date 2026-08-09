@@ -8,7 +8,7 @@ const FilterCheckbox = ({ label, checked, onChange }: FilterCheckboxProps) => {
   return (
     <div className="flex items-center gap-3 cursor-pointer" onClick={onChange}>
       <div
-        className={`size-[16px] rounded-sm border border-[gainsboro] flex items-center justify-center transition-colors ${
+        className={`size-4 rounded-sm border border-[gainsboro] flex items-center justify-center transition-colors ${
           checked ? "bg-[#33363F]" : "bg-neutral-100"
         }`}
       >

@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import type { User } from "../types/User.type";
 
 /**
@@ -12,6 +12,7 @@ import type { User } from "../types/User.type";
 type UserContextType = {
   user: User | null;
   isLoggedIn: boolean;
+  isInitializing: boolean;
   userId: string | null;
   setUser: (user: User | null, staySignedIn?: boolean) => void;
   setIsLoggedIn: (status: boolean) => void;
@@ -22,12 +23,16 @@ type UserContextType = {
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const UserProvider = ({ children }: { children: ReactNode }) => {
+  const [isInitializing, setIsInitializing] = useState<boolean>(true);
+  
   const [user, setUserState] = useState<User | null>(() => {
     try {
       const shouldPersist = localStorage.getItem("staySignedIn");
       if (shouldPersist === "true") {
         const saved = localStorage.getItem("user");
-        return saved ? JSON.parse(saved) : null;
+        if (saved && saved !== "undefined" && saved !== "null") {
+          return JSON.parse(saved);
+        }
       }
       return null;
     } catch (e) {
@@ -49,12 +54,16 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
   const [userId, setUserIdState] = useState<string | null>(() => {
     try {
       const saved = localStorage.getItem("userId");
-      return saved || null;
+      if (saved && saved !== "undefined" && saved !== "null") {
+        return saved;
+      }
+      return null;
     } catch (e) {
       console.error("Failed to parse userId from localStorage", e);
       return null;
     }
   });
+  
   const setUser = (user: User | null, staySignedIn = false) => {
     setUserState(user);
 
@@ -121,11 +130,56 @@ export const UserProvider = ({ children }: { children: ReactNode }) => {
     localStorage.removeItem("userId");
   };
 
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      logout();
+      window.location.href = "/users/authenticate";
+    };
+    window.addEventListener("unauthorized", handleUnauthorized);
+
+    const verifySession = async () => {
+      if (localStorage.getItem("isLoggedIn") === "true") {
+        try {
+          const response = await fetch("/api/users/profile", {
+            credentials: "include",
+          });
+          if (response.ok) {
+            const data = await response.json();
+            if (data.status && data.user) {
+              try {
+                const jsonData = typeof data.user === 'string' ? JSON.parse(data.user) as User : data.user as User;
+                setUserState(jsonData);
+              } catch (e) {
+                console.error("Failed to parse user profile from backend", e);
+                logout();
+              }
+            } else {
+              logout();
+            }
+          } else {
+            logout();
+          }
+        } catch (error) {
+          console.error("Session verification failed", error);
+          logout();
+        }
+      }
+      setIsInitializing(false);
+    };
+
+    verifySession();
+
+    return () => {
+      window.removeEventListener("unauthorized", handleUnauthorized);
+    };
+  }, []);
+
   return (
     <UserContext.Provider
       value={{
         user,
         isLoggedIn,
+        isInitializing,
         userId,
         setUser,
         setIsLoggedIn,

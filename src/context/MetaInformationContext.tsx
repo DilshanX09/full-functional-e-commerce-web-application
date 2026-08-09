@@ -62,9 +62,12 @@ export const MetaInformationProvider: React.FC<{
   const loadMetaInformation = async (): Promise<void> => {
     try {
       const [cities, provinces, metaData] = await Promise.all([
-        fetch("/api/data/cities").then((res) => res.json()),
-        fetch("/api/data/provinces").then((res) => res.json()),
-        fetch("/api/products/meta-information").then((res) => res.json()),
+        fetch("/api/data/cities", {
+      credentials: "include",  }).then((res) => res.json()),
+        fetch("/api/data/provinces", {
+      credentials: "include",  }).then((res) => res.json()),
+        fetch("/api/products/meta-information", {
+      credentials: "include",  }).then((res) => res.json()),
       ]);
 
       setCities(cities.cities);

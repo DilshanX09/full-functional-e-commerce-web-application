@@ -108,6 +108,7 @@ const ProductsRegistrationScreen: React.FC<MetaInformationTypes> = ({
     });
 
     await fetch("/api/products/register", {
+      credentials: "include",
       method: "POST",
       body: form,
     })

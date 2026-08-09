@@ -41,6 +41,7 @@ const VerificationScreen: React.FC = () => {
     setIsLoading(true);
 
     await fetch("/api/admin/verify-account", {
+      credentials: "include",
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: email, verificationCode: code }),

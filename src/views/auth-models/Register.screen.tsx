@@ -51,6 +51,7 @@ const RegisterScreen = ({
     setIsLoading(true);
 
     await fetch("/api/users/register", {
+      credentials: "include",
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

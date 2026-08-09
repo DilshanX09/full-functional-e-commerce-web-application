@@ -15,12 +15,11 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import { useCart } from "../context/CartContext";
 import LoadingView from "./Loading.view";
 import { useMetaInformation } from "../context/MetaInformationContext";
-import { isAuthorize } from "../util/Authorize.util";
 import EmptyCartImage from "../assets/images/empty-image.png";
 import ServicesComponent from "../components/Services.component";
 
 const CheckoutView = () => {
-  const { userId } = useUser();
+  const {} = useUser();
   const { provinces, cities } = useMetaInformation();
   const { cartItems, cartItemsIsLoading, total, cartItemCount, refreshCart } =
     useCart();
@@ -49,7 +48,7 @@ const CheckoutView = () => {
       cityId: newAddressInformation.cityId || 0,
       postalCode: newAddressInformation.postalCode || null,
       mobile: newAddressInformation.mobile || null,
-      userId: userId,
+
     };
 
     await fetch("/api/checkout/process", {
@@ -97,7 +96,7 @@ const CheckoutView = () => {
   };
 
   const loadUserAddresses = async (): Promise<void> => {
-    await fetch(`/api/users/addresses/${userId}`)
+    await fetch(`/api/users/addresses`, { credentials: "include" })
       .then((response) => {
         if (response.ok) return response.json();
         else throw new Error("Network response was not ok.");
@@ -119,7 +118,7 @@ const CheckoutView = () => {
   };
 
   const findUserDeliveryFee = async (): Promise<void> => {
-    await fetch(`/api/checkout/${userId}/delivery-fee`)
+    await fetch(`/api/checkout/delivery-fee`, { credentials: "include" })
       .then((response) => {
         if (response.ok) return response.json();
         else throw new Error("Network response was not ok.");
@@ -143,12 +142,9 @@ const CheckoutView = () => {
 
   React.useEffect(() => {
     setPageIsLoading(true);
-    if (isAuthorize()) {
-      loadUserAddresses();
+    loadUserAddresses();
       findUserDeliveryFee();
       setPageIsLoading(false);
-      return;
-    } else window.location.href = "/";
   }, []);
 
   if (pageIsLoading) return <LoadingView />;
@@ -362,7 +358,7 @@ const CheckoutView = () => {
                         id="terms"
                         checked={agreedToTerms}
                         onChange={(e) => setAgreedToTerms(e.target.checked)}
-                        className="w-4 h-4 rounded border-1 border-slate-200 accent-[#212121] cursor-pointer"
+                        className="w-4 h-4 rounded border border-slate-200 accent-[#212121] cursor-pointer"
                       />
                       <label
                         htmlFor="terms"

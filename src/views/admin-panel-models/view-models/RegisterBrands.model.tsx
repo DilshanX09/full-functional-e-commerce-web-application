@@ -38,6 +38,7 @@ const RegisterBrandsModel: React.FC<RegisterBrandsModelProps> = ({ open, setOpen
           setIsLoading(true);
 
           await fetch('/api/admin/brands/register', {
+      credentials: "include",
                method: 'POST',
                headers: { 'Content-Type': 'application/json' },
                body: JSON.stringify({

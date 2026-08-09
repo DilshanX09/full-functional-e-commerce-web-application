@@ -64,7 +64,8 @@ const ProductView = () => {
   const fetchProductInformation = async (): Promise<void> => {
     console.log("[LOG]: fetching product information: " + id);
 
-    await fetch(`/api/products/product-information/${id}`)
+    await fetch(`/api/products/product-information/${id}`, {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         throw new Error("Failed to fetch product information");
@@ -85,7 +86,8 @@ const ProductView = () => {
 
   const fetchProductReviews = async (): Promise<void> => {
     console.log("[LOG]: fetching product reviews: " + id);
-    await fetch(`/api/products/product-reviews/${id}`)
+    await fetch(`/api/products/product-reviews/${id}`, {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         throw new Error("Failed to fetch product reviews");
@@ -106,7 +108,8 @@ const ProductView = () => {
   const fetchRelatedProducts = async (): Promise<void> => {
     setRelatedProductsIsLoading(true);
     console.log("[LOG]: fetching related products: " + id);
-    await fetch(`/api/products/related-products/${id}`)
+    await fetch(`/api/products/related-products/${id}`, {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         throw new Error("Failed to fetch related products");

@@ -9,7 +9,8 @@ const CategoriesComponent = () => {
     setIsLoading(true);
 
     const loadCategories = async () => {
-      await fetch("/api/products/categories")
+      await fetch("/api/products/categories", {
+      credentials: "include",  })
         .then((response) => {
           if (response.ok) return response.json();
           else throw new Error("Network response was not ok.");

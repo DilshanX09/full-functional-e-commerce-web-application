@@ -36,7 +36,7 @@ const AddressModel = ({
   selectedAddress,
   mode,
 }: AddressModelProps) => {
-  const { userId } = useUser();
+  const {} = useUser();
   const [isPrimary, setIsPrimary] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
@@ -71,15 +71,15 @@ const AddressModel = ({
         ? cityList.find((c) => c.id === data.cityId)?.name || ""
         : "",
       mobile: data.mobile,
-      userId: parseInt(userId || "0"),
+      userId: 0,
     };
 
     await fetch("/api/users/address/register", {
+      credentials: "include",
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
-        userId: parseInt(userId || "0"),
         isPrimary: isPrimary,
       }),
     })
@@ -146,13 +146,15 @@ const AddressModel = ({
       cityId: data.cityId,
       postalCode: data.postalCode,
       mobile: data.mobile,
-      userId: parseInt(userId || "0"),
+      userId: 0,
     };
 
+    const { userId: _, ...payload } = editedAddress;
     await fetch("/api/users/address/update", {
+      credentials: "include",
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...editedAddress }),
+      body: JSON.stringify({ ...payload }),
     })
       .then((response) => {
         if (response.ok) return response.json();

@@ -30,7 +30,6 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import UserLogo from "../assets/images/user.svg";
 import ToastComponent from "../components/Toast.component";
 import { useMetaInformation } from "../context/MetaInformationContext";
-import { isAuthorize } from "../util/Authorize.util";
 import type { Order } from "../types/Order.type";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
@@ -55,7 +54,7 @@ const navigationItems: {
 const ProfileView = () => {
   const navigate = useNavigate();
 
-  const { user, userId, setUser } = useUser();
+  const { user, setUser } = useUser();
   const { cities, provinces } = useMetaInformation();
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -72,15 +71,10 @@ const ProfileView = () => {
   const [orders, setOrders] = React.useState<Order[]>([]);
 
   const fetchData = async () => {
-    if (isAuthorize()) {
-      setIsLoading(true);
-      await loadUserProfile();
-      await loadUserAddresses();
-      await loadRecentOrders();
-      return;
-    } else {
-      navigate("/users/authenticate");
-    }
+    setIsLoading(true);
+    await loadUserProfile();
+    await loadUserAddresses();
+    await loadRecentOrders();
   };
 
   React.useEffect(() => {
@@ -90,7 +84,7 @@ const ProfileView = () => {
   }, []);
 
   const loadUserProfile = async () => {
-    await fetch(`/api/users/profile/${userId}`)
+    await fetch(`/api/users/profile`, { credentials: "include" })
       .then((response) => {
         if (response.ok) return response.json();
         else throw new Error("Network response was not ok.");
@@ -124,7 +118,7 @@ const ProfileView = () => {
   };
 
   const loadUserAddresses = async () => {
-    await fetch(`/api/users/addresses/${user?.id}`)
+    await fetch(`/api/users/addresses`, { credentials: "include" })
       .then((response) => {
         if (response.ok) return response.json();
         else throw new Error("Network response was not ok.");
@@ -150,7 +144,7 @@ const ProfileView = () => {
 
   const loadRecentOrders = async (): Promise<void> => {
     setIsLoading(true);
-    await fetch(`/api/orders/${userId}/recent-orders`)
+    await fetch(`/api/orders/recent-orders`, { credentials: "include" })
       .then((response) => response.json())
       .then((data) => {
         if (data.status) setOrders(data.orders);

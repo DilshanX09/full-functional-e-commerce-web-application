@@ -15,7 +15,8 @@ const CategoryByProductsView = () => {
 
   const loadCategoryProducts = async (): Promise<void> => {
     setIsLoading(true);
-    await fetch(`/api/products/get-all-products?category=${category}`)
+    await fetch(`/api/products/get-all-products?category=${category}`, {
+      credentials: "include",  })
       .then((response) => response.json())
       .then((data) => {
         if (data.status) setProducts(data.products);

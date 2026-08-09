@@ -119,7 +119,7 @@ const ProductCard = ({
           </div>
 
           {/* Details Section */}
-          <div className="p-5 flex flex-col flex-grow bg-white border-t border-gray-50">
+          <div className="p-5 flex flex-col grow bg-white border-t border-gray-50">
             <h1 className="font-inter-medium text-[15px] text-gray-900 line-clamp-2 leading-snug mb-2">
               {product.title}
             </h1>

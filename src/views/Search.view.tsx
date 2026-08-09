@@ -261,7 +261,8 @@ const SearchView = (): React.ReactNode => {
     (async () => {
       setMetaLoading(true);
       try {
-        const res = await fetch("/api/products/meta-information");
+        const res = await fetch("/api/products/meta-information", {
+      credentials: "include",  });
         if (!res.ok) throw new Error("Network response was not ok.");
         const data = await res.json();
         if (cancelled) return;
@@ -331,6 +332,7 @@ const SearchView = (): React.ReactNode => {
 
       try {
         const res = await fetch("/api/products/advanced-search", {
+      credentials: "include",
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

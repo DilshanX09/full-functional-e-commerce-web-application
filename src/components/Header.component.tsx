@@ -49,7 +49,8 @@ const HeaderComponent = () => {
 
   React.useEffect(() => {
     const loadProducts = async () => {
-      await fetch("/api/products/get-all-products")
+      await fetch("/api/products/get-all-products", {
+      credentials: "include",  })
         .then((response) => {
           if (response.ok) return response.json();
           throw new Error("Failed to fetch products");
@@ -106,7 +107,7 @@ const HeaderComponent = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setIsOpen(true)}
-            className="flex-grow font-inter-regular px-5 md:px-2 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
+            className="grow font-inter-regular px-5 md:px-2 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
             placeholder="Search product here..."
             type="search"
             aria-label="Search products"

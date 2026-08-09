@@ -22,7 +22,8 @@ const HomeView = () => {
   React.useEffect(() => {
     setProductsIsLoading(true);
     const loadProducts = async () => {
-      await fetch("/api/products/get-all-products")
+      await fetch("/api/products/get-all-products", {
+      credentials: "include",  })
         .then((response) => {
           if (response.ok) return response.json();
           throw new Error("Failed to fetch products");
@@ -49,8 +50,6 @@ const HomeView = () => {
       <HeaderComponent />
       <CarouselComponent />
 
-      {/* <HeroComponent /> */}
-
       <StaticCategoriesComponent />
 
       <LatestProductsList
@@ -65,17 +64,7 @@ const HomeView = () => {
         products={products}
       />
 
-      {/* <SpecialDealsCarouselComponent /> */}
-
-      {/* <ProductListComponent
-        className="px-8"
-        isLoading={productsIsLoading}
-        products={products}
-      /> */}
-
       <CustomerFeedbackCardComponent />
-
-      {/* <BrandsComponent /> */}
 
       <EventComponent />
       <ServicesComponent />

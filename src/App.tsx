@@ -18,6 +18,8 @@ import CheckoutView from "./views/Checkout.view";
 import CategoryByProductsView from "./views/CategorieByProducts.view";
 import { MetaInformationProvider } from "./context/MetaInformationContext";
 import InvoiceView from "./views/Invoice.view";
+import { ProtectedRoute } from "./guards/ProtectedRoute.guard";
+import { PublicRoute } from "./guards/PublicRoute.guard";
 
 const App = () => {
   return (
@@ -29,13 +31,24 @@ const App = () => {
               <Route path="/" element={<HomeView />} />
               <Route
                 path="/users/authenticate"
-                element={<AuthenticationView />}
+                element={
+                  <PublicRoute>
+                    <AuthenticationView />
+                  </PublicRoute>
+                }
               />
               <Route
                 path="/users/account-verification"
                 element={<AccountVerificationView />}
               />
-              <Route path="/users/profile" element={<ProfileView />} />
+              <Route
+                path="/users/profile"
+                element={
+                  <ProtectedRoute>
+                    <ProfileView />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/users/change-password"
                 element={<ChangePasswordView />}
@@ -45,8 +58,22 @@ const App = () => {
                 element={<ProductView />}
               />
               <Route path="/products/search/:page" element={<SearchView />} />
-              <Route path="/users/cart" element={<CartView />} />
-              <Route path="/users/checkout" element={<CheckoutView />} />
+              <Route
+                path="/users/cart"
+                element={
+                  <ProtectedRoute>
+                    <CartView />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/users/checkout"
+                element={
+                  <ProtectedRoute>
+                    <CheckoutView />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/products/category/:category/:page"
                 element={<CategoryByProductsView />}

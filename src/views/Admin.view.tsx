@@ -66,7 +66,8 @@ const AdminPanelView = () => {
   const fetchProductMetaInformation = async () => {
     setIsLoading(true);
     document.title = "Sound Crafters - Admin Panel";
-    await fetch("/api/products/meta-information")
+    await fetch("/api/products/meta-information", {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         else if (response.status === 401) {
@@ -90,7 +91,8 @@ const AdminPanelView = () => {
 
   const fetchLatestProducts = async () => {
     setIsLoading(true);
-    await fetch("/api/products/get-all-products")
+    await fetch("/api/products/get-all-products", {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         else if (response.status === 401) {
@@ -113,7 +115,8 @@ const AdminPanelView = () => {
 
   const loadRecentOrders = async (): Promise<void> => {
     setIsLoading(true);
-    await fetch("/api/admin/orders", { credentials: "include" })
+    await fetch("/api/admin/orders", {
+      credentials: "include",  })
       .then((response) => {
         if (response.ok) return response.json();
         else if (response.status === 401) {

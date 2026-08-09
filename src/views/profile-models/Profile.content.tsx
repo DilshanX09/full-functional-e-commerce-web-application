@@ -56,6 +56,7 @@ export const ProfileContent = ({
   ) => {
     setIsLoading(true);
     await fetch("/api/users/update-profile", {
+      credentials: "include",
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

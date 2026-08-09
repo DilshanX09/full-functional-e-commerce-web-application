@@ -2,7 +2,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import React, { createContext, useContext, type ReactNode } from "react";
 import type { CartItem } from "../types/Cart.type";
-import { useUser } from "./UserContext";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
 
@@ -30,8 +29,6 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const { userId } = useUser();
-
   const [cartItems, setCartItems] = React.useState<CartItem[]>([]);
 
   const [cartItemsIsLoading, setCartItemsIsLoading] =
@@ -47,7 +44,6 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({
       method: "POST",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: userId }),
     })
       .then((response) => {
         if (response.ok) return response.json();
@@ -79,10 +75,9 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({
       setProductisAdding(true);
       await fetch(`/api/cart/add-product`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         credentials: "include",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userId: userId,
           productId: productId,
           quantity: quantity,
         }),
@@ -105,15 +100,15 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({
           loadCartItems();
         });
     },
-    [userId]
+    []
   );
 
   const removeProductInCart = async (id: number) => {
     await fetch(`/api/cart/delete-product`, {
       method: "DELETE",
-      headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify({ userId: userId, cartItemId: id }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cartItemId: id }),
     })
       .then((response) => {
         if (response.ok) return response.json();
