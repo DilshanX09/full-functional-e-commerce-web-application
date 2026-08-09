@@ -20,15 +20,15 @@ const ProductCardComponent: React.FC<{
   const generateLink = (
     productId: number,
     category: string,
-    title: string
+    title: string,
   ): void => {
     setGenerateModalIsOpen(true);
     setProductsLink(
-      `http://localhost:5173/product/${category.toLocaleLowerCase()}/${productId}/${title.toLocaleLowerCase()}`
+      `http://localhost:5173/product/${category.toLocaleLowerCase()}/${productId}/${title.toLocaleLowerCase()}`,
     );
   };
 
-  const goToPreview = () =>
+  const preview = () =>
     (window.location.href = `/product/${product.categoryName
       .replace(/\s+/g, "-")
       .toLocaleLowerCase()}/${product.id}/${product.title
@@ -48,7 +48,7 @@ const ProductCardComponent: React.FC<{
 
         <div
           className="rounded-[7px] p-10 cursor-pointer relative aspect-square mb-2"
-          onClick={goToPreview}
+          onClick={preview}
         >
           <img
             src={import.meta.env.VITE_IMAGE_BASE_URL + product.imageUrl}
@@ -77,12 +77,14 @@ const ProductCardComponent: React.FC<{
           </div>
         </div>
 
-        <div className="pb-2 cursor-pointer px-2" onClick={goToPreview}>
+        <div className="pb-2 cursor-pointer px-2" onClick={preview}>
           <h3 className="font-inter-medium text-[17px] text-black mt-1">
             {product.title}
           </h3>
           <p className="font-inter-regular text-[13px] mb-2 text-[#8e8e8e] uppercase">
-            {product.description}
+            {product.description.length > 50
+              ? `${product.description.slice(0, 50)}...`
+              : product.description}
           </p>
           <div className="flex items-center gap-3">
             <p className="font-inter-medium text-gray-500 line-through text-sm">
@@ -109,7 +111,7 @@ const ProductCardComponent: React.FC<{
                 icon: <FiShoppingCart className="text-gray-700 text-lg" />,
                 label: "Add to cart",
                 onClick: () => {
-                  productAddToCart(product?.id.toString(), 1);
+                  productAddToCart(String(product?.id), 1);
                 },
               },
               {

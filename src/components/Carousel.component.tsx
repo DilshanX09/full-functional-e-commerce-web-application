@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from "react";
-import { BiChevronRight } from "react-icons/bi";
+import { GoArrowLeft, GoArrowRight } from "react-icons/go";
 
 import Mixer from "../assets/images/Mixer.png";
 import Moniter from "../assets/images/Moniters.png";
 import Speacker from "../assets/images/Speacker-boxes.png";
 import Bin from "../assets/images/bin.png";
 import type { SlideData } from "../types/Slidebar.type";
-import { GoArrowLeft, GoArrowRight } from "react-icons/go";
 
 const slides: SlideData[] = [
   {
@@ -39,12 +38,21 @@ const slides: SlideData[] = [
   },
 ];
 
+const HERO_TITLES: string[] = [
+  "DRIVE WITH CRYSTAL-CLEAR AUDIO",
+  "ELEVATE YOUR AUDIO EXPERIENCE",
+  "PROFESSIONAL SOUND FOR EVERY EVENT",
+  "YOUR SOUND. PERFECTLY CRAFTED.",
+  "EXPERT AUDIO SOLUTIONS, UNBEATABLE QUALITY",
+  "IMMERSIVE SOUND FOR UNFORGETTABLE MOMENTS",
+  "SOUND CRAFTERS — YOUR AUDIO PARTNER",
+  "UNLEASH THE POWER OF PREMIUM SOUND",
+];
+
 const CarouselComponent = () => {
   const [currentSlide, setCurrentSlide] = useState(3);
   const [isAnimating, setIsAnimating] = useState(false);
-  const slidesContainerRef = useRef(null);
   const animationTimeoutRef = useRef<number | null>(null);
-
   const isAnimatingRef = useRef(false);
 
   const goToSlide = (index: number) => {
@@ -54,197 +62,202 @@ const CarouselComponent = () => {
     setIsAnimating(true);
     setCurrentSlide(index);
 
-    // Clear any existing timeout
     if (animationTimeoutRef.current) {
       clearTimeout(animationTimeoutRef.current);
     }
 
-    // Set timeout to match CSS transition duration
     animationTimeoutRef.current = window.setTimeout(() => {
       isAnimatingRef.current = false;
       setIsAnimating(false);
-    }, 650);
+    }, 800);
   };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return;
-      if (isAnimatingRef.current) return;
+      if (e.repeat || isAnimatingRef.current) return;
 
       if (e.key === "ArrowLeft") {
-        const prevIndex = (currentSlide - 1 + slides.length) % slides.length;
-        goToSlide(prevIndex);
+        goToSlide((currentSlide - 1 + slides.length) % slides.length);
       } else if (e.key === "ArrowRight") {
-        const nextIndex = (currentSlide + 1) % slides.length;
-        goToSlide(nextIndex);
+        goToSlide((currentSlide + 1) % slides.length);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [currentSlide]);
 
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [animatingText, setAnimatingText] = useState<boolean>(false);
+
+  const ROTATE_INTERVAL_MS = 5000;
+  const SLIDE_DURATION_MS = 700;
+
   useEffect(() => {
-    return () => {
-      if (animationTimeoutRef.current) {
-        clearTimeout(animationTimeoutRef.current);
-      }
-    };
+    const interval = setInterval(() => {
+      setAnimatingText(true);
+      const cleanup = setTimeout(() => {
+        setActiveIndex((prev) => (prev + 1) % HERO_TITLES.length);
+        setAnimatingText(false);
+      }, SLIDE_DURATION_MS);
+      return () => clearTimeout(cleanup);
+    }, ROTATE_INTERVAL_MS);
+
+    return () => clearInterval(interval);
   }, []);
 
+  const nextIndex = (activeIndex + 1) % HERO_TITLES.length;
+  const SLOT_HEIGHT = "4rem";
+
   return (
-    <div className="relative w-full h-screen min-h-[550px] bg-[#151515] overflow-hidden">
-      <div className="relative w-full h-full flex items-center justify-center">
-        <div className="relative w-full h-full max-w-[1440px] mx-auto">
-          <div className="absolute inset-0 flex flex-col lg:flex-row items-center justify-between px-6 py-12 lg:py-0">
-            {/* Left Content */}
-            <div className="w-full lg:w-1/2 z-10 space-y-6 lg:space-y-8 text-center lg:text-left">
-              {/* Title with decorative line */}
-              <div className="space-y-4">
+    <div className="relative w-full min-h-screen bg-[#151515] overflow-hidden flex flex-col justify-between pt-16 pb-12">
+      {/* 1. TOP ANIMATED TEXT (Fixed layout) */}
+      <div className="w-full text-center z-30 shrink-0 mb-4 lg:mb-10">
+        <div
+          className="overflow-hidden mx-auto px-4"
+          style={{ height: SLOT_HEIGHT }}
+        >
+          <div
+            className="flex flex-col"
+            style={{
+              transform: animatingText
+                ? `translateY(-${SLOT_HEIGHT})`
+                : "translateY(0)",
+              transition: animatingText
+                ? `transform ${SLIDE_DURATION_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`
+                : "none",
+            }}
+          >
+            <h1
+              className="text-2xl md:text-4xl lg:text-5xl font-inter-bold uppercase tracking-tight text-white shrink-0 flex items-center justify-center"
+              style={{ height: SLOT_HEIGHT }}
+            >
+              {HERO_TITLES[activeIndex]}
+            </h1>
+            <h1
+              aria-hidden="true"
+              className="text-2xl md:text-4xl lg:text-5xl font-inter-bold uppercase tracking-tight text-white shrink-0 flex items-center justify-center"
+              style={{ height: SLOT_HEIGHT }}
+            >
+              {HERO_TITLES[nextIndex]}
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. MIDDLE CAROUSEL WITH SIDE ARROWS */}
+      <div className="relative w-full max-w-[1600px] mx-auto flex-1 flex items-center justify-center px-4 md:px-16">
+        {/* Left Arrow */}
+        <button
+          onClick={() =>
+            goToSlide((currentSlide - 1 + slides.length) % slides.length)
+          }
+          disabled={isAnimating}
+          className="absolute left-4 md:left-10 z-40 w-12 h-12 md:w-14 md:h-14 rounded-full bg-black/50 flex items-center justify-center hover:bg-[#3A3A3A] hover:border-white transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
+          aria-label="Previous slide"
+        >
+          <GoArrowLeft className="w-6 h-6 text-white group-hover:text-white transition-colors" />
+        </button>
+
+        {/* 3D Image Container */}
+        <div
+          className="relative w-full max-w-[900px] h-[350px] md:h-[450px]"
+          style={{ perspective: "2000px" }}
+        >
+          {slides.map((slide, index) => {
+            // Infinite loop wrapping logic for 4 items
+            let offset = index - currentSlide;
+            if (offset === 3) offset = -1;
+            if (offset === -3) offset = 1;
+
+            const isActive = offset === 0;
+            const absOffset = Math.abs(offset);
+
+            return (
+              <div
+                key={slide.id}
+                className="absolute inset-0 flex items-center justify-center"
+                style={{
+                  transform: `
+                    translateX(${offset * 80}%)
+                    translateZ(${isActive ? "50px" : "-100px"})
+                    scale(${isActive ? 1.05 : 0.8})
+                  `,
+                  opacity: absOffset > 1 ? 0 : isActive ? 1 : 0.3,
+                  zIndex: isActive ? 20 : 10,
+                  transformStyle: "preserve-3d",
+                  pointerEvents: isActive ? "auto" : "none",
+                  transition:
+                    "transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease-out",
+                }}
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  loading="lazy"
+                  className="w-full h-full object-contain drop-shadow-2xl"
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Right Arrow */}
+        <button
+          onClick={() => goToSlide((currentSlide + 1) % slides.length)}
+          disabled={isAnimating}
+          className="absolute right-4 md:right-10 z-40 w-12 h-12 md:w-14 md:h-14 rounded-full bg-black/50 flex items-center justify-center hover:bg-[#3A3A3A] hover:border-white transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
+          aria-label="Next slide"
+        >
+          <GoArrowRight className="w-6 h-6 text-white group-hover:text-white transition-colors" />
+        </button>
+      </div>
+
+      {/* 3. BOTTOM CENTERED TEXT & INDICATORS */}
+      <div className="w-full z-30 mt-8 md:mt-12 flex flex-col items-center">
+        {/* Cross-fading Centered Text Container */}
+        <div className="relative h-[200px] md:h-[160px] w-full max-w-3xl mx-auto px-6">
+          {slides.map((slide, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <div
+                key={slide.id}
+                className={`absolute inset-0 flex flex-col items-center text-center transition-all duration-700 ease-in-out ${
+                  isActive
+                    ? "opacity-100 translate-y-0 z-10 pointer-events-auto"
+                    : "opacity-0 translate-y-6 z-0 pointer-events-none"
+                }`}
+              >
                 <h1
-                  key={`title-${currentSlide}`}
-                  className="text-white text-3xl md:text-3xl gap-3 font-inter-extra-bold lg:text-[46px] max-w-full mx-auto lg:mx-0 animate-fadeIn"
+                  className="text-white text-2xl uppercase md:text-[38px] font-inter-medium tracking-tight mb-4 md:mb-6"
+                  style={{ lineHeight: 1.2 }}
                 >
-                  {slides[currentSlide].title}
+                  {slide.title}
                 </h1>
 
-                <svg
-                  width="120"
-                  height="8"
-                  viewBox="0 0 120 8"
-                  fill="none"
-                  className="animate-fadeIn"
-                >
-                  <path
-                    d="M2 6C20 2 40 2 60 4C80 6 100 6 118 4"
-                    stroke="white"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <p className="text-[#b3adad] font-inter-regular text-[15px] md:text-lg leading-relaxed max-w-2xl">
+                  {slide.description}
+                </p>
               </div>
+            );
+          })}
+        </div>
 
-              {/* Description */}
-              <p
-                key={`desc-${currentSlide}`}
-                className="text-[#b3adad] md:text-xl max-w-full mx-auto lg:mx-0 leading-relaxed animate-fadeIn"
-              >
-                {slides[currentSlide].description}
-              </p>
-
-              {/* Buttons */}
-              <div className="flex gap-3 justify-center lg:justify-start">
-                <button className="inline-flex items-center gap-2 text-white text-[15px] hover:gap-3 transition-all duration-300">
-                  <span>Explore</span>
-                  <BiChevronRight className="w-4 h-4" />
-                </button>
-
-                <button className="inline-flex items-center gap-2 text-white text-[15px] hover:gap-3 transition-all duration-300">
-                  <span>Shop now</span>
-                  <BiChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Navigation Arrows */}
-              <div className="flex items-center gap-3 justify-center lg:justify-start pt-4">
-                <button
-                  onClick={() => {
-                    const prevIndex =
-                      (currentSlide - 1 + slides.length) % slides.length;
-                    goToSlide(prevIndex);
-                  }}
-                  disabled={isAnimating}
-                  className="w-11 h-11 rounded-full bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  aria-label="Previous slide"
-                >
-                  <GoArrowLeft className="w-5 h-5 text-white" />
-                </button>
-                <button
-                  onClick={() => {
-                    const nextIndex = (currentSlide + 1) % slides.length;
-                    goToSlide(nextIndex);
-                  }}
-                  disabled={isAnimating}
-                  className="w-11 h-11 rounded-full bg-[#3A3A3A] flex items-center justify-center hover:bg-[#4A4A4A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  aria-label="Next slide"
-                >
-                  <GoArrowRight className="w-5 h-5 text-white" />
-                </button>
-              </div>
-
-              {/* Slide Indicators */}
-              <div className="flex items-center gap-2 justify-center lg:justify-start">
-                {slides.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => goToSlide(index)}
-                    disabled={isAnimating}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      index === currentSlide
-                        ? "w-8 bg-white"
-                        : "w-2 bg-[#3A3A3A] hover:bg-[#4A4A4A]"
-                    } disabled:cursor-not-allowed`}
-                    aria-label={`Go to slide ${index + 1}`}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Right Image Section with 3D Effect */}
-            <div
-              className="w-full lg:w-1/2 h-[500px] lg:h-full flex items-center justify-center mt-8 lg:mt-0"
-              style={{ perspective: "2000px" }}
-            >
-              <div
-                ref={slidesContainerRef}
-                className="relative w-full h-full max-w-[600px] lg:max-w-none"
-              >
-                {slides.map((slide, index) => {
-                  const offset = index - currentSlide;
-                  const isActive = index === currentSlide;
-                  const absOffset = Math.abs(offset);
-
-                  return (
-                    <div
-                      key={slide.id}
-                      className="absolute inset-0 ease-out"
-                      style={{
-                        transform: `
-                          translateX(${offset * 100}%)
-                          translateZ(${isActive ? "50px" : "0px"})
-                          rotateY(${offset * -15}deg)
-                          scale(${isActive ? 1.05 : 0.9})
-                        `,
-                        opacity: absOffset > 1 ? 0 : isActive ? 1 : 0.3,
-                        zIndex: isActive ? 10 : 1,
-                        transformStyle: "preserve-3d",
-                        pointerEvents: isActive ? "auto" : "none",
-                        transition:
-                          "transform 0.6s ease-out, opacity 0.6s ease-out",
-                      }}
-                    >
-                      <div className="w-full h-full flex items-center justify-center">
-                        <img
-                          src={slide.image}
-                          alt={slide.title}
-                          loading="lazy"
-                          className="w-full h-full object-contain"
-                          style={{
-                            filter: isActive
-                              ? "drop-shadow(0 25px 50px rgba(0,0,0,0.5))"
-                              : "drop-shadow(0 10px 25px rgba(0,0,0,0.3))",
-                            transition: "filter 0.6s ease-out",
-                          }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+        {/* Bottom Slide Indicators (Centered) */}
+        <div className="flex items-center gap-2 mt-4 md:mt-8">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              disabled={isAnimating}
+              className={`h-3 rounded-full transition-all duration-500 ${
+                index === currentSlide
+                  ? "w-8 bg-white"
+                  : "w-3 bg-[#212121] hover:bg-gray-400"
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
         </div>
       </div>
     </div>

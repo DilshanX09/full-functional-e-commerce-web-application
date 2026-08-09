@@ -1,6 +1,5 @@
-"use client";
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   IoIosArrowRoundBack,
   IoIosArrowRoundForward,
@@ -25,13 +24,26 @@ const ProductDetailModalComponent = ({
 }: ProductDetailModalProps) => {
   const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
   const [quantity, setQuantity] = useState<number>(1);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
 
   const { productAddToCart, productIsAdding } = useCart();
 
+  if (!isOpen || !mounted) return null;
+
   const images =
-    product.imageUrls && product.imageUrls.length > 1
+    product.imageUrls && product.imageUrls.length > 0
       ? product.imageUrls
-      : product.imageUrls;
+      : [product.imageUrl || ""];
 
   const handlePrevImage = (): void => {
     setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -41,10 +53,8 @@ const ProductDetailModalComponent = ({
     setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
-  if (!isOpen) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-[5px] p-4">
+  const modalContent = (
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/20 backdrop-blur-[5px] p-4">
       <div className="relative w-full max-w-5xl rounded-2xl bg-white shadow-2xl">
         <button
           onClick={onClose}
@@ -208,6 +218,8 @@ const ProductDetailModalComponent = ({
       </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 };
 
 export default ProductDetailModalComponent;

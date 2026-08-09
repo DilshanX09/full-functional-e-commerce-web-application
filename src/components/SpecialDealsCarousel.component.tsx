@@ -98,11 +98,11 @@ const SpecialDealsCarouselComponent = ({
 
   const visibleProducts = specialDeals.slice(
     currentIndex,
-    currentIndex + itemsPerView
+    currentIndex + itemsPerView,
   );
 
   return (
-    <section className="py-12">
+    <section id="special-deals" className="py-12">
       <div className="container mx-auto px-4 lg:px-8 mb-8">
         <h1 className="text-lg font-inter-medium uppercase my-8">
           Special Deals

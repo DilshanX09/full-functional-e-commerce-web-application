@@ -1,156 +1,153 @@
-import Logo from "../../public/light-logo.svg";
+import { FaApple, FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa";
+import { SiGoogleplay } from "react-icons/si";
 
 const FooterComponent = (): React.ReactNode => {
   return (
-    <footer className="bg-[#111111] text-white rounded-[80px">
-      <div className="container mx-auto py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-14">
-          <div className="space-y-4 space-x-4 lg:col-span-6">
-            <div className="flex items-center gap-2 mb-10">
-              <img src={Logo} className="h-10 rounded-full" />
-              <div>
-                <p className="font-inter-bold text-md">SOUND CRAFTERS</p>
-                <p className="text-xs font-inter-regular text-gray-400">
-                  CRAFTED FOR SOUND
-                </p>
-              </div>
-            </div>
-            <h3 className="text-lg font-inter-semi-bold">About Our Store</h3>
-            <p className="text-sm text-neutral-400 font-inter-regular max-w-sm">
-              Welcome to our store. where we pride ourselves on providing
-              exceptional products and unparalleled customer service our store
-              is a haven for those who appreciate quality, style, and
-              innovation.
+    <footer className="text-black">
+      <div className="mx-auto container px-4 py-14 lg:px-8 lg:py-16">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <h3 className="text-[28px] font-inter-bold leading-tight uppercase text-black sm:text-[34px]">
+              Sound Crafters
+            </h3>
+            <p className="mt-4 max-w-[400px] text-sm font-inter-regular text-black/70">
+              Studio monitors, headphones, mixers, microphones, cables, and pro
+              audio gear built for creators, performers, and sound engineers.
             </p>
 
-            <div className="mt-10">
-              <h4 className="text-lg font-inter-medium mb-2">
-                Store information
-              </h4>
-              <p className="text-sm font-inter-regular text-neutral-400">
-                SOUND CRAFTERS
-              </p>
-              <p className="text-sm font-inter-regular text-neutral-400">
-                Colombo Street, Avissawella
-              </p>
-              <p className="text-sm font-inter-regular text-neutral-400">
-                Call us : +94-71-897-1234
-              </p>
-              <p className="text-sm font-inter-regular text-neutral-400">
-                Email us : sc@soundcrafters.com
-              </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-full border border-black/20 px-5 py-4 text-sm font-inter-medium text-black/90 transition-colors hover:border-neutral-300 hover:bg-black/10"
+              >
+                <FaApple className="text-base" size={18} />
+                Download on the App Store
+              </button>
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-full border border-black/20 px-5 py-4 text-sm font-inter-medium text-black/90 transition-colors hover:border-neutral-300 hover:bg-black/10"
+              >
+                <SiGoogleplay className="text-base" size={18} />
+                Available on Google Play
+              </button>
             </div>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-lg font-inter-semi-bold mb-3">Products</h3>
-            <ul className="space-y-2 text-sm font-inter-regular text-neutral-300">
+            <h3 className="text-[18px] font-inter-bold text-black uppercase sm:text-[20px]">
+              Navigation
+            </h3>
+            <ul className="mt-5 space-y-4 text-sm font-inter-regular text-black/60">
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Price drop
+                <a className="transition-colors hover:text-black" href="#">
+                  Home
                 </a>
               </li>
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  New products
+                <a className="transition-colors hover:text-black" href="#shop">
+                  Shop
                 </a>
               </li>
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Sitemap
+                <a
+                  className="transition-colors hover:text-black"
+                  href="#categories"
+                >
+                  Categories
                 </a>
               </li>
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Stores
+                <a
+                  className="transition-colors hover:text-black"
+                  href="#products"
+                >
+                  Products
                 </a>
               </li>
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Accessories
+                <a
+                  className="transition-colors hover:text-black"
+                  href="#special-deals"
+                >
+                  Deals
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-lg font-inter-semi-bold mb-3">Our company</h3>
-            <ul className="space-y-2 text-sm font-inter-regular text-neutral-300">
+          <div className="lg:col-span-3">
+            <h3 className="text-[18px] font-inter-bold uppercase text-black sm:text-[20px]">
+              Support
+            </h3>
+            <ul className="mt-5 space-y-4 text-sm font-inter-regular text-black/60">
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Delivery
+                <a className="transition-colors hover:text-black" href="#">
+                  Shipping & returns
                 </a>
               </li>
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Legal Notice
+                <a className="transition-colors hover:text-black" href="#">
+                  FAQ
                 </a>
               </li>
               <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Terms &amp; conditions
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Secure payment
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
+                <a className="transition-colors hover:text-black" href="#">
                   Contact us
                 </a>
               </li>
+              <li>
+                <a className="transition-colors hover:text-black" href="#">
+                  Warranty service
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-lg font-inter-semi-bold mb-3">Your account</h3>
-            <ul className="space-y-2 text-sm font-inter-regular text-neutral-300">
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Order tracking
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Sign in
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Create account
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Discount
-                </a>
-              </li>
-              <li>
-                <a className="hover:text-white text-neutral-400" href="#">
-                  Wishlist
-                </a>
-              </li>
-            </ul>
+          <div className="lg:col-span-3">
+            <h3 className="text-[18px] font-inter-bold uppercase text-black sm:text-[20px]">
+              Store info
+            </h3>
+            <p className="mt-5 max-w-sm text-sm font-inter-regular text-black/70">
+              Need help choosing the right audio gear? Our team is ready to
+              guide you with product details, compatibility, and setup advice.
+            </p>
+
+            <div className="mt-8 flex items-center gap-4">
+              <a
+                href="#"
+                aria-label="Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-black transition-colors hover:bg-black hover:text-white"
+              >
+                <FaFacebookF />
+              </a>
+              <a
+                href="#"
+                aria-label="Twitter"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-black transition-colors hover:bg-black hover:text-white"
+              >
+                <FaTwitter />
+              </a>
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-black transition-colors hover:bg-black hover:text-white"
+              >
+                <FaInstagram />
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-neutral-800 font-inter-regular mt-8 pt-6 text-sm text-neutral-400 flex flex-col md:flex-row md:justify-between md:items-center">
-          <p className="mb-3 md:mb-0">
-            © {new Date().getFullYear()} Sound Crafters. All rights reserved.
-          </p>
-          <nav className="flex space-x-4">
-            <a className="hover:text-white" href="#">
-              Privacy
-            </a>
-            <a className="hover:text-white" href="#">
-              Terms
-            </a>
-            <a className="hover:text-white" href="#">
-              Help
-            </a>
-          </nav>
+        <div className="mt-14 border-t border-black/10 pt-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm font-inter-medium text-black/60">
+              @ {new Date().getFullYear()} Sound Crafters. All rights reserved.
+            </p>
+
+            <p className="text-sm font-inter-regular text-black/60">
+              Premium sound gear for creators and professionals.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

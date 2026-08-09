@@ -1,20 +1,18 @@
 import HeaderComponent from "../components/Header.component";
-import HeroComponent from "../components/Hero.component";
-import SpecialDealsCarouselComponent from "../components/SpecialDealsCarousel.component";
 import ProductListComponent from "../components/ProductsList.component";
-import ServicesComponent from "../components/Services.component";
+import ServicesComponent from "../components/Services.component.tsx";
 import EventComponent from "../components/Events.component";
 import CustomerFeedbackCardComponent from "../components/CustomerFeedbackCard.component";
-import BrandsComponent from "../components/Brands.component";
-import FooterComponent from "../components/Footer.component";
+import FooterComponent from "../components/Footer.component.tsx";
 import React from "react";
 import type { Product } from "../types/Product.type";
-import { toast } from "react-toastify";
-import NewslettersComponent from "../components/Newsletters.component";
+// import { toast } from "react-toastify";
 import ToastComponent from "../components/Toast.component";
-import { toastComponentOptions } from "../util/Toast.options";
+// import { toastComponentOptions } from "../util/Toast.options";
 import StaticCategoriesComponent from "../components/StaticCategories.component";
 import LatestProductsList from "../components/LatestProductsList.component";
+import NewslettersComponent from "../components/Newsletters.component.tsx";
+import CarouselComponent from "../components/Carousel.component.tsx";
 
 const HomeView = () => {
   const [productsIsLoading, setProductsIsLoading] =
@@ -36,8 +34,9 @@ const HomeView = () => {
             return;
           }
         })
-        .catch(() =>
-          toast.error("Failed to load products", toastComponentOptions)
+        .catch(
+          () => console.log("Failed to load products"),
+          // toast.error("Failed to load products", toastComponentOptions),
         );
     };
 
@@ -48,28 +47,38 @@ const HomeView = () => {
     <div className="overflow-hidden">
       <ToastComponent />
       <HeaderComponent />
-      <HeroComponent />
+      <CarouselComponent />
+
+      {/* <HeroComponent /> */}
+
       <StaticCategoriesComponent />
+
       <LatestProductsList
         className="mb-15"
         products={products}
         isLoading={productsIsLoading}
       />
+
       <ProductListComponent
         className="px-8"
         isLoading={productsIsLoading}
         products={products}
       />
-      <SpecialDealsCarouselComponent />
-      <ProductListComponent
+
+      {/* <SpecialDealsCarouselComponent /> */}
+
+      {/* <ProductListComponent
         className="px-8"
         isLoading={productsIsLoading}
         products={products}
-      />
-      <ServicesComponent />
+      /> */}
+
       <CustomerFeedbackCardComponent />
-      <BrandsComponent />
+
+      {/* <BrandsComponent /> */}
+
       <EventComponent />
+      <ServicesComponent />
       <NewslettersComponent />
       <FooterComponent />
     </div>

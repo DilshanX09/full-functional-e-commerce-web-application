@@ -107,26 +107,44 @@
   width: 30px;
   aspect-ratio: 1;
   --c: no-repeat linear-gradient(#000 0 0);
-  background: var(--c) 0% 50%, var(--c) 50% 50%, var(--c) 100% 50%;
+  background:
+    var(--c) 0% 50%,
+    var(--c) 50% 50%,
+    var(--c) 100% 50%;
   background-size: 20% 100%;
   animation: l1 1s infinite linear;
 }
 
 @keyframes l1 {
   0% {
-    background-size: 20% 100%, 20% 100%, 20% 100%;
+    background-size:
+      20% 100%,
+      20% 100%,
+      20% 100%;
   }
   33% {
-    background-size: 20% 10%, 20% 100%, 20% 100%;
+    background-size:
+      20% 10%,
+      20% 100%,
+      20% 100%;
   }
   50% {
-    background-size: 20% 100%, 20% 10%, 20% 100%;
+    background-size:
+      20% 100%,
+      20% 10%,
+      20% 100%;
   }
   66% {
-    background-size: 20% 100%, 20% 100%, 20% 10%;
+    background-size:
+      20% 100%,
+      20% 100%,
+      20% 10%;
   }
   100% {
-    background-size: 20% 100%, 20% 100%, 20% 100%;
+    background-size:
+      20% 100%,
+      20% 100%,
+      20% 100%;
   }
 }
 
@@ -160,7 +178,9 @@ details summary::-webkit-details-marker {
 .content ul li {
   opacity: 0;
   transform: translateY(-6px);
-  transition: opacity 260ms ease, transform 260ms ease;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
 }
 
 details[open] .content ul li {
@@ -180,7 +200,9 @@ details[open] .content ul li:nth-child(3) {
 }
 
 summary {
-  transition: background-color 180ms ease, color 180ms ease;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .__html_content h1 {
@@ -263,5 +285,7 @@ summary {
 
 /* Smooth transitions for theme changes */
 body {
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }

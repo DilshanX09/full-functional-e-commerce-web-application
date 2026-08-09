@@ -8,11 +8,12 @@ import EmptyCartImage from "../assets/images/empty-image.png";
 import ToastComponent from "../components/Toast.component";
 import { Link } from "react-router-dom";
 import QuantityComponent from "../components/html-tag-component/Quantity.component";
-import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 import { useUser } from "../context/UserContext";
 import { isAuthorize } from "../util/Authorize.util";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
+import ServicesComponent from "../components/Services.component";
+import FooterComponent from "../components/Footer.component";
 
 const CartView: React.FC = () => {
   const {
@@ -50,7 +51,7 @@ const CartView: React.FC = () => {
       .catch(() => {
         toast.error(
           "Failed to fetch delivery fee. Please try again later.",
-          toastComponentOptions
+          toastComponentOptions,
         );
       });
   };
@@ -60,14 +61,7 @@ const CartView: React.FC = () => {
       <HeaderComponent />
       <ToastComponent />
 
-      <div className="container hidden lg:block mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <BreadcrumbsComponent
-          list={[
-            { label: "Home", href: "/" },
-            { label: "Cart", href: "/users/cart" },
-          ]}
-        />
-
+      <div className="container hidden lg:block mx-auto px-4 sm:px-6">
         <h1 className="text-2xl font-inter-medium mt-6">Shopping cart</h1>
         <p className="text-sm text-gray-600">
           Take a moment to review products in your cart.
@@ -270,7 +264,7 @@ const CartView: React.FC = () => {
                       {
                         maximumFractionDigits: 2,
                         minimumFractionDigits: 2,
-                      }
+                      },
                     )}
                   </span>
                 </div>
@@ -285,6 +279,9 @@ const CartView: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <ServicesComponent />
+      <FooterComponent />
     </>
   );
 };

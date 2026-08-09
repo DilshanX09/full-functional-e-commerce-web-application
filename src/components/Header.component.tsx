@@ -7,7 +7,6 @@ import MiniProductCardComponent from "./MiniProductCard.component";
 import CartModel from "../models/Cart.model";
 import DropdownComponent from "./html-tag-component/Dropdown.component";
 import type { Product } from "../types/Product.type";
-import HeaderNavigationLinksComponent from "./HeaderNavigationLinks.component";
 import { useUser } from "../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -15,8 +14,7 @@ import { useCart } from "../context/CartContext";
 import { toastComponentOptions } from "../util/Toast.options";
 import { useMetaInformation } from "../context/MetaInformationContext";
 import UserInformationDropdown from "./html-tag-component/UserInformationDropdown.component";
-
-import LogoImage from "../../public/favicon.svg";
+import NavigationLinks from "./HeaderNavigationLinks.component";
 
 const HeaderComponent = () => {
   const { isLoggedIn } = useUser();
@@ -61,7 +59,7 @@ const HeaderComponent = () => {
           return;
         })
         .catch(() =>
-          toast.error("Failed to load products", toastComponentOptions)
+          toast.error("Failed to load products", toastComponentOptions),
         );
     };
 
@@ -77,7 +75,7 @@ const HeaderComponent = () => {
     ? products.filter(
         (p) =>
           p.title.toLowerCase().includes(query.toLowerCase()) ||
-          p.categoryName.toLowerCase().includes(query.toLowerCase())
+          p.categoryName.toLowerCase().includes(query.toLowerCase()),
       )
     : products;
 
@@ -127,32 +125,15 @@ const HeaderComponent = () => {
 
   return (
     <header>
-      <div className="bg-[#212121] text-white">
-        <div className="container mx-auto px-4 lg:px-8 text-xs py-4">
-          <div className="flex justify-between items-center">
-            <p className="font-inter-medium text-[13px]">
-              Tell a friends about Sound Crafters &amp; get 30% off your next
-              order
-            </p>
-            <nav className="md:flex text-[13px] hidden font-inter-medium items-center md:space-x-4">
-              <a href="#">Track Order</a>
-              <a href="#">Help Center</a>
-              <a href="#">English</a>
-              <a href="#">LKR</a>
-            </nav>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 lg:px-8 lg:hidden py-4">
+      <div className="container mx-auto lg:hidden py-4">
         <div className="flex justify-between items-center mb-6">
           <div className="flex items-center gap-2">
-            <img src={LogoImage} className="h-10 rounded-full" />
+            {/* <img src={LogoImage} className="h-10 rounded-full" /> */}
             <div>
-              <p className="font-inter-extra-bold text-md">SOUND CRAFTERS</p>
-              <p className="text-xs font-inter-regular text-gray-600">
+              <p className="font-inter-bold text-2xl">SOUND CRAFTERS</p>
+              {/* <p className="text-xs font-inter-regular text-gray-600">
                 CRAFTED FOR SOUND
-              </p>
+              </p> */}
             </div>
           </div>
 
@@ -171,14 +152,14 @@ const HeaderComponent = () => {
         <SearchInputComponent />
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 hidden lg:block py-6">
+      <div className="container mx-auto sm:px-6 hidden lg:block py-6">
         <div className="flex justify-between items-center">
           <div className="shrink-0">
             <div className="flex items-center gap-2">
-              <img src={LogoImage} className="h-12 rounded-full" />
+              {/* <img src={LogoImage} className="h-12 rounded-full" /> */}
               <div>
-                <p className="font-inter-extra-bold text-lg">SOUND CRAFTERS</p>
-                <p className="text-sm font-inter-regular text-gray-600">
+                <p className="font-inter-bold text-2xl">SOUND CRAFTERS</p>
+                <p className="text-sm font-inter-medium text-gray-700">
                   CRAFTED FOR SOUND
                 </p>
               </div>
@@ -258,7 +239,7 @@ const HeaderComponent = () => {
         </div>
       </div>
 
-      <HeaderNavigationLinksComponent products={products} />
+      <NavigationLinks products={products} />
 
       <CartModel cartIsOpen={cartIsOpen} setCartIsOpen={setCartIsOpen} />
 

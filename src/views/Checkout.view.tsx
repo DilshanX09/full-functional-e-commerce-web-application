@@ -4,7 +4,6 @@ import { Lock } from "lucide-react";
 import HeaderComponent from "../components/Header.component";
 import FooterComponent from "../components/Footer.component";
 import { IoClose } from "react-icons/io5";
-import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 import type { UserAddress } from "../types/User.type";
 import { useUser } from "../context/UserContext";
 import AddressCardComponent from "../components/AddressCard.component";
@@ -18,6 +17,7 @@ import LoadingView from "./Loading.view";
 import { useMetaInformation } from "../context/MetaInformationContext";
 import { isAuthorize } from "../util/Authorize.util";
 import EmptyCartImage from "../assets/images/empty-image.png";
+import ServicesComponent from "../components/Services.component";
 
 const CheckoutView = () => {
   const { userId } = useUser();
@@ -74,13 +74,13 @@ const CheckoutView = () => {
           window.payhere.onError = () => {
             toast.error(
               "Payment process was interrupted. Please try again.",
-              toastComponentOptions
+              toastComponentOptions,
             );
           };
           window.payhere.onDismissed = () => {
             toast.info(
               "You have dismissed the payment window.",
-              toastComponentOptions
+              toastComponentOptions,
             );
           };
 
@@ -90,8 +90,8 @@ const CheckoutView = () => {
       .catch(() =>
         toast.error(
           "Internal server error. Please try again later.",
-          toastComponentOptions
-        )
+          toastComponentOptions,
+        ),
       )
       .finally(() => setPaymentProcessing(false));
   };
@@ -113,7 +113,7 @@ const CheckoutView = () => {
       .catch(() => {
         toast.error(
           "Failed to fetch user addresses. Please try again later.",
-          toastComponentOptions
+          toastComponentOptions,
         );
       });
   };
@@ -136,7 +136,7 @@ const CheckoutView = () => {
       .catch(() => {
         toast.error(
           "Failed to fetch delivery fee. Please try again later.",
-          toastComponentOptions
+          toastComponentOptions,
         );
       });
   };
@@ -158,17 +158,7 @@ const CheckoutView = () => {
       <HeaderComponent />
       <ToastComponent />
 
-      <div className="container mx-auto mt-5 px-10">
-        <div className="bg-gray-50 rounded-md px-4 py-2 inline-block">
-          <BreadcrumbsComponent
-            list={[
-              { label: "Home", href: "/" },
-              { label: "Cart", href: "/users/cart?_frm=checkout" },
-              { label: "Checkout", href: "/users/checkout" },
-            ]}
-          />
-        </div>
-
+      <div className="container mx-auto mt-5 px-6">
         <h1 className="text-2xl font-inter-medium mt-5">Checkout</h1>
         <p className="text-sm text-gray-600">
           Complete your order securely. All transactions are encrypted and
@@ -500,7 +490,7 @@ const CheckoutView = () => {
                             {
                               minimumFractionDigits: 2,
                               maximumFractionDigits: 2,
-                            }
+                            },
                           )}
                         </span>
                       </div>
@@ -533,7 +523,7 @@ const CheckoutView = () => {
                         {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,
-                        }
+                        },
                       )}
                     </span>
                   </div>
@@ -550,14 +540,14 @@ const CheckoutView = () => {
                     className={`w-full py-4 rounded-xl font-inter-medium text-lg ${
                       agreedToTerms
                         ? "bg-[#212121] text-white cursor-pointer"
-                        : "bg-slate-100 text-slate-500 cursor-not-allowed"
+                        : "bg-gray-50 text-slate-800 cursor-not-allowed"
                     }`}
                   >
                     {paymentProcessing ? "Processing..." : "Proceed to Pay"}
                   </button>
                 )}
 
-                <div className="mt-6 p-4 bg-slate-100 rounded-xl">
+                <div className="mt-6 p-4 bg-gray-50 rounded-xl">
                   <div className="flex items-center gap-2 mb-2">
                     <Lock className="w-4 h-4 text-slate-600" />
                     <span className="text-sm font-inter-medium text-slate-900">
@@ -634,6 +624,7 @@ const CheckoutView = () => {
         </div>
       )}
 
+      <ServicesComponent />
       <FooterComponent />
     </div>
   );

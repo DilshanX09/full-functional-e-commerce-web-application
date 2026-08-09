@@ -27,7 +27,7 @@ const CartModel = ({
       <Dialog
         open={cartIsOpen}
         onClose={setCartIsOpen}
-        className="relative z-10"
+        className="relative z-100"
       >
         <DialogBackdrop
           transition
@@ -41,7 +41,7 @@ const CartModel = ({
                 transition
                 className="pointer-events-auto w-screen max-w-xl transform transition duration-500 ease-in-out data-closed:translate-x-full sm:duration-700"
               >
-                <div className="flex h-full flex-col overflow-y-auto bg-white shadow-xl rounded-tl-3xl rounded-bl-3xl">
+                <div className="flex h-full flex-col overflow-y-auto bg-white">
                   <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                     <div className="flex items-start justify-between">
                       <div className="flex flex-col mt-2">

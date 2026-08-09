@@ -2,13 +2,13 @@
 import React, { useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import BreadcrumbsComponent from "../components/Breadcrumbs.component";
 import type { Invoice } from "../types/Invoice.type";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
 import HeaderComponent from "../components/Header.component";
 import FooterComponent from "../components/Footer.component";
 import { IoArrowBackCircleOutline } from "react-icons/io5";
+import ServicesComponent from "../components/Services.component";
 
 const InvoiceView = () => {
   const { orderId } = useParams();
@@ -30,13 +30,14 @@ const InvoiceView = () => {
     await fetch(`/api/invoice/${orderId}/information`)
       .then((response) => response.json())
       .then((data) => {
+        console.log(data);
         if (data.status) setInvoiceInfo(data.information);
         return;
       })
       .catch(() => {
         toast.error(
           "Failed to load invoice information. Please try again later.",
-          toastComponentOptions
+          toastComponentOptions,
         );
       });
   };
@@ -48,13 +49,13 @@ const InvoiceView = () => {
   return (
     <main>
       <HeaderComponent />
-      <div className="bg-neutral-50 p-5 mt-10">
+      {/* <div className="bg-neutral-50 p-5 mt-10">
         <h1 className="max-w-5xl uppercase mx-auto text-2xl font-medium">
           INV-#{orderId}
         </h1>
-      </div>
+      </div> */}
 
-      <div className="max-w-5xl mx-auto container mt-10 flex items-center gap-2 underline">
+      <div className="max-w-5xl mx-auto container mt-10 flex items-center gap-2">
         <IoArrowBackCircleOutline size={18} />
         <p
           onClick={() => navigate("/users/profile?tab=orders")}
@@ -64,7 +65,7 @@ const InvoiceView = () => {
         </p>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-8 mb-4 flex items-center justify-between">
+      <div className="max-w-5xl mx-auto mt-8 flex items-center justify-between">
         <div className="flex gap-4">
           <div className="bg-white border border-gray-200 rounded-lg px-4 py-2 flex flex-col items-center">
             <span className="text-xs text-gray-500">Status</span>
@@ -92,30 +93,16 @@ const InvoiceView = () => {
             </span>
           </div>
         </div>
-      </div>
-      <div className="flex justify-between items-center max-w-5xl mx-auto my-6">
-        <div className="bg-gray-50 px-3 py-1.5 rounded-md cursor-pointer">
-          <BreadcrumbsComponent
-            list={[
-              { label: "Home", href: "/" },
-              { label: "Orders", href: "/users/profile?tab=orders" },
-              { label: "Invoice" },
-              { label: "#" + orderId },
-            ]}
-          />
-        </div>
-        <div className="flex justify-end gap-3 no-print">
-          <button
-            onClick={print}
-            className="flex items-center cursor-pointer gap-2 bg-[#212121] text-white font-medium text-sm px-4 py-2.5 rounded-full"
-          >
-            Print Invoice
-          </button>
-        </div>
+        <button
+          onClick={print}
+          className="flex items-center cursor-pointer gap-2 bg-[#212121] text-white font-medium text-sm px-4 py-2.5 rounded-full"
+        >
+          Print Invoice
+        </button>
       </div>
 
       <div
-        className="max-w-5xl mx-auto border border-gray-100 rounded-lg my-10 shadow-lg"
+        className="max-w-5xl mx-auto border border-gray-300 rounded-lg my-10 shadow-lg"
         ref={invoiceContent}
       >
         <div className="accent-line"></div>
@@ -131,11 +118,7 @@ const InvoiceView = () => {
             <div className="text-right">
               <h2 className="text-4xl font-bold mb-2 uppercase">Invoice</h2>
               <div className="space-y-1">
-                <p className="text-sm text-gray-500 font-medium">
-                  Invoice Number:
-                </p>
                 <p className="text-lg font-bold">INV-#{orderId}</p>
-                <p className="text-sm text-gray-500 font-medium mt-4">Date:</p>
                 <p className="text-gray-800 font-medium">{invoiceInfo.date}</p>
               </div>
             </div>
@@ -325,6 +308,7 @@ const InvoiceView = () => {
         </div>
       </div>
 
+      <ServicesComponent />
       <FooterComponent />
     </main>
   );

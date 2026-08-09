@@ -34,6 +34,7 @@ import { isAuthorize } from "../util/Authorize.util";
 import type { Order } from "../types/Order.type";
 import { toast } from "react-toastify";
 import { toastComponentOptions } from "../util/Toast.options";
+import ServicesComponent from "../components/Services.component";
 
 const navigationItems: {
   id: string;
@@ -65,7 +66,7 @@ const ProfileView = () => {
   const [isError, setIsError] = React.useState<boolean>(false);
 
   const [userProfile, setUserProfile] = React.useState<UserProfile | null>(
-    null
+    null,
   );
   const [userAddresses, setUserAddresses] = React.useState<UserAddress[]>([]);
   const [orders, setOrders] = React.useState<Order[]>([]);
@@ -117,7 +118,7 @@ const ProfileView = () => {
       .catch(() => {
         setIsError(true);
         setResponseMessage(
-          "Failed to fetch user profile. Please try again later."
+          "Failed to fetch user profile. Please try again later.",
         );
       });
   };
@@ -141,7 +142,7 @@ const ProfileView = () => {
       .catch(() => {
         setIsError(true);
         setResponseMessage(
-          "Failed to fetch user addresses. Please try again later."
+          "Failed to fetch user addresses. Please try again later.",
         );
         setIsLoading(false);
       });
@@ -197,7 +198,6 @@ const ProfileView = () => {
   return (
     <>
       <HeaderComponent />
-
       <ToastComponent />
 
       <div className="min-h-screen">
@@ -265,7 +265,8 @@ const ProfileView = () => {
                         />
                         <div style={{ lineHeight: "19px" }}>
                           <h4 className="text-start text-[14px]">
-                            {userProfile?.firstName} {userProfile?.lastName}{" "}
+                            {userProfile?.firstName}{" "}
+                            {userProfile?.lastName}{" "}
                           </h4>
                           <p className="text-[13px] text-gray-500">
                             {userProfile?.email}
@@ -351,6 +352,8 @@ const ProfileView = () => {
           </div>
         </div>
       </div>
+
+      <ServicesComponent />
       <FooterComponent />
     </>
   );

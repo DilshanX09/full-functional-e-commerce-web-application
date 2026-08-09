@@ -8,7 +8,7 @@ const CartProductComponent = ({ cartItem }: { cartItem: CartItem }) => {
   return (
     <li className="flex py-3 relative border-b border-gray-100 rounded-md">
       <div className="size-22 shrink-0 overflow-hidden rounded-md">
-        <div className="relative w-full h-full rounded-md ml-1.5 mt-2">
+        <div className="relative w-full h-full">
           <img
             src={import.meta.env.VITE_IMAGE_BASE_URL + cartItem.imageUrl}
             alt={cartItem.title}
@@ -21,7 +21,7 @@ const CartProductComponent = ({ cartItem }: { cartItem: CartItem }) => {
         <div>
           <a className="font-inter-medium text-[15px]">{cartItem.title}</a>
           <p className="text-sm font-inter-regular text-gray-500 mt-1 uppercase">
-            {cartItem.description}
+            {cartItem.description.slice(0, 30)}...
           </p>
         </div>
 
@@ -33,7 +33,7 @@ const CartProductComponent = ({ cartItem }: { cartItem: CartItem }) => {
 
       <LuTrash
         onClick={() => removeProductInCart(cartItem.cartId)}
-        className="absolute bottom-1 right-1 text-3xl p-1.5 cursor-pointer text-red-500"
+        className="absolute bg-red-100 rounded-full bottom-1 right-1 text-4xl p-2.5 cursor-pointer text-red-500"
       />
     </li>
   );

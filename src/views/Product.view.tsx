@@ -24,6 +24,7 @@ import LinkPreviewComponent from "../components/LinkPreview.component";
 import { useCart } from "../context/CartContext";
 import { toastComponentOptions } from "../util/Toast.options";
 import QuantityComponent from "../components/html-tag-component/Quantity.component";
+import NewslettersComponent from "../components/Newsletters.component";
 
 const ProductView = () => {
   const [selectedImage, setSelectedImage] = useState(0);
@@ -42,7 +43,7 @@ const ProductView = () => {
   const [product, setProduct] = useState<Product>();
   const [reviewList, setReviewList] = useState<Review[]>([]);
   const [reviewSummary, setReviewSummary] = useState<ReviewSummary>(
-    {} as ReviewSummary
+    {} as ReviewSummary,
   );
   const [showMoveButtons, setShowMoveButtons] = useState<boolean>(false);
 
@@ -76,8 +77,8 @@ const ProductView = () => {
       .catch(() =>
         toast.error(
           "Failed to fetch product information",
-          toastComponentOptions
-        )
+          toastComponentOptions,
+        ),
       )
       .finally(() => setIsLoading(false));
   };
@@ -97,7 +98,7 @@ const ProductView = () => {
         return;
       })
       .catch(() =>
-        toast.error("Failed to fetch product reviews", toastComponentOptions)
+        toast.error("Failed to fetch product reviews", toastComponentOptions),
       )
       .finally(() => setReviewsIsLoading(false));
   };
@@ -116,7 +117,7 @@ const ProductView = () => {
         return;
       })
       .catch(() =>
-        toast.error("Failed to fetch related products", toastComponentOptions)
+        toast.error("Failed to fetch related products", toastComponentOptions),
       )
       .finally(() => setRelatedProductsIsLoading(false));
   };
@@ -162,14 +163,13 @@ const ProductView = () => {
     setSelectedImage(
       (prev) =>
         (prev - 1 + (product?.imageUrls.length || 0)) %
-        (product?.imageUrls.length || 0)
+        (product?.imageUrls.length || 0),
     );
   };
 
   return (
     <>
       <HeaderComponent />
-
       <ToastComponent />
 
       {generateModalIsOpen && (
@@ -180,7 +180,7 @@ const ProductView = () => {
         />
       )}
 
-      <div className="min-h-screen bg-white container mx-auto px-8 text-xs py-4">
+      <div className="min-h-screen bg-white container mx-auto text-xs py-4">
         <div className="mb-10 mt-5 contain-contenter mx-auto px-4 lg:px-6">
           {isLoading && (
             <div className="flex items-center gap-1">
@@ -682,6 +682,7 @@ const ProductView = () => {
         )}
       </div>
 
+      <NewslettersComponent />
       <FooterComponent />
     </>
   );

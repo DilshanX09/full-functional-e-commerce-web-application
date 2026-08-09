@@ -27,12 +27,11 @@ const UserInformationDropdown = () => {
 
         <MenuItems
           transition
-          className="absolute font-inter-regular right-0 z-10 mt-2 w-72 origin-top-right divide-y divide-black/10 rounded-xl bg-white p-2 border border-[#e4e4e4] outline-1 -outline-offset-1 outline-white/10 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
+          className="absolute font-inter-regular right-0 z-100 mt-2 w-72 origin-top-right divide-y divide-black/10 rounded-xl bg-white p-2 border border-[#e4e4e4] outline-1 -outline-offset-1 outline-white/10 transition data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in"
         >
           <div className="py-1">
             <MenuItem>
-              <div className="bg-gray-100 mb-2 rounded-lg font-inter-regular p-2 flex items-center gap-2">
-                <img src={User} className="w-10 h-10 rounded-full" />
+              <div className="font-inter-regular p-2 flex items-center gap-2">
                 <div style={{ lineHeight: "17px" }}>
                   <h4>
                     {user?.firstName} {user?.lastName}
@@ -43,7 +42,7 @@ const UserInformationDropdown = () => {
             </MenuItem>
           </div>
 
-          <div className="py-3">
+          <div className="py-3 cursor-pointer">
             <MenuItem>
               <a
                 onClick={() => navigate("/users/profile")}

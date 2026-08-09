@@ -1,8 +1,8 @@
 {
   "name": "sound-crafters",
-  "author": "@dilshan-x01",
+  "author": "www.dilshanxo.dev",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -34,7 +34,6 @@
     "@tiptap/starter-kit": "^3.11.0",
     "@types/react-slick": "^0.23.13",
     "apexcharts": "^5.3.6",
-    "axios": "^1.13.2",
     "lodash.throttle": "^4.1.1",
     "lucide-react": "^0.554.0",
     "react": "^19.1.1",
@@ -59,6 +58,7 @@
     "@types/react-dom": "^19.1.9",
     "@types/react-router-dom": "^5.3.3",
     "@vitejs/plugin-react": "^5.0.4",
+    "baseline-browser-mapping": "^2.10.33",
     "eslint": "^9.36.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.22",

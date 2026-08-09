@@ -15,7 +15,7 @@ const BrandsComponent = () => {
     dots: false,
     infinite: true,
     speed: 8000,
-    slidesToShow: 7,
+    slidesToShow: 5,
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 2000,
@@ -57,7 +57,7 @@ const BrandsComponent = () => {
 
   return (
     <>
-      <div className="relative w-full py-10 font-inter-regular mt-10 container mx-auto px-4 lg:px-8">
+      <div className="relative w-full pt-10 pb-30 font-inter-regular mt-10 container mx-auto px-4 lg:px-8">
         <h1 className="text-xl font-inter-bold uppercase text-center pb-10">
           OUR TRUSTED BRANDS
         </h1>
