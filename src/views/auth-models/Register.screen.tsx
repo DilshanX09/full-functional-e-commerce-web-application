@@ -10,7 +10,6 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 
 import { userRegisterSchema } from "../../validation/schema";
 
-import Background from "../../assets/images/background.jpg";
 import LoadingView from "../Loading.view";
 
 const RegisterScreen = ({
@@ -39,14 +38,14 @@ const RegisterScreen = ({
     formState: { errors },
   } = useForm({
     resolver: zodResolver(userRegisterSchema),
-    mode: "onTouched",
+    mode: "onSubmit",
     defaultValues: {
       agreeToTerms: false,
     },
   });
 
   const handleRegister = async (
-    formData: z.infer<typeof userRegisterSchema>
+    formData: z.infer<typeof userRegisterSchema>,
   ) => {
     setIsLoading(true);
 
@@ -86,7 +85,7 @@ const RegisterScreen = ({
         setIsLoading(false);
         setIsError(true);
         setServerResponse(
-          "An error occurred while processing your request. Please try again later."
+          "An error occurred while processing your request. Please try again later.",
         );
       });
   };
@@ -102,35 +101,16 @@ const RegisterScreen = ({
     <div className="flex flex-col items-center justify-center md:flex-row h-screen bg-white">
       {isLoading && <LoadingView />}
 
-      <div className="relative hidden md:block md:w-[40%] w-full h-screen md:h-full bg-black">
-        <img
-          alt="Excellence in Every Sound"
-          className="absolute inset-0 object-cover w-full h-full opacity-50"
-          src={Background}
-        />
-        <div className="absolute inset-0 flex flex-col px-5 pt-16 space-y-2">
-          <h1 className="text-2xl font-inter-bold text-white flex flex-col">
-            <span>SOUND CRAFTERS </span>
-            <span className="text-sm font-inter-medium">CRAFTED FOR SOUND</span>
-          </h1>
-          <h1 className="text-6xl md:text-5xl font-inter-bold text-white mt-4">
-            Excellence in Every Sound, Every Moment.
-          </h1>
-          <p className="text-white font-inter-regular text-lg mt-4 mx-6">
-            " Experience the art of audio perfection. From crystal-clear
-            headphones to powerful speakers, Sound Crafters brings you the best
-            in sound innovation and quality. Join us and elevate your listening
-            journey today. "
-          </p>
-          <p className="fixed bottom-0 text-white mb-4">
-            © 2024 Sound Crafters. All rights reserved.
-          </p>
-        </div>
-      </div>
-
       <div className="w-full md:w-[70%] h-full flex items-center justify-center p-6 md:p-12">
         <div className="w-full max-w-lg" onSubmit={handleFormSubmit}>
-          <h2 className="text-2xl font-inter-bold text-black mb-3">
+          <h1 className="text-2xl font-inter-bold text-black flex flex-col">
+            <span>SOUND CRAFTERS </span>
+            <span className="text-sm font-inter-medium text-gray-600">
+              CRAFTED FOR SOUND
+            </span>
+          </h1>
+
+          <h2 className="text-xl font-inter-medium text-black mb-3 mt-10">
             Create your account
           </h2>
 

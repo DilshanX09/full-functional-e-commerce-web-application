@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -11,7 +10,7 @@ import { IoArrowBackCircleOutline } from "react-icons/io5";
 import ServicesComponent from "../components/Services.component";
 
 const InvoiceView = () => {
-  const { orderId } = useParams();
+  const { orderId  } = useParams();
   const navigate = useNavigate();
   const invoiceContent = useRef<HTMLDivElement>(null);
   const [invoiceInfo, setInvoiceInfo] = React.useState<Invoice>({} as Invoice);
@@ -26,35 +25,33 @@ const InvoiceView = () => {
     }
   };
 
-  const loadInvoiceInformation = async (): Promise<void> => {
-    await fetch(`/api/invoice/${orderId}/information`, {
-      credentials: "include",  })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log(data);
-        if (data.status) setInvoiceInfo(data.information);
-        return;
-      })
-      .catch(() => {
-        toast.error(
-          "Failed to load invoice information. Please try again later.",
-          toastComponentOptions,
-        );
-      });
-  };
-
   React.useEffect(() => {
-    loadInvoiceInformation();
+    (async (): Promise<void> => {
+      await fetch(`/api/invoice/${orderId}/information`, {
+        credentials: "include",
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch invoice information");
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (data.status) setInvoiceInfo(data.information);
+          return;
+        })
+        .catch(() => {
+          toast.error(
+            "Failed to load invoice information. Please try again later.",
+            toastComponentOptions,
+          );
+        });
+    })();
   }, [orderId]);
 
   return (
     <main>
       <HeaderComponent />
-      {/* <div className="bg-neutral-50 p-5 mt-10">
-        <h1 className="max-w-5xl uppercase mx-auto text-2xl font-medium">
-          INV-#{orderId}
-        </h1>
-      </div> */}
 
       <div className="max-w-5xl mx-auto container mt-10 flex items-center gap-2">
         <IoArrowBackCircleOutline size={18} />
@@ -126,7 +123,7 @@ const InvoiceView = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-8 mb-12">
-            <div className="bg-gradient-to-br from-gray-50 to-white p-6 rounded-lg border border-gray-100">
+            <div className="bg-gray-50 p-6 rounded-lg">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                 Bill To:
               </h3>
@@ -146,7 +143,7 @@ const InvoiceView = () => {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-gray-50 to-white p-6 rounded-lg border border-gray-100">
+            <div className="bg-gray-50 p-6 rounded-lg">
               <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">
                 Bill From:
               </h3>
@@ -262,7 +259,7 @@ const InvoiceView = () => {
                     </span>
                   </div>
 
-                  <div className="border-t-1 border-gray-200 pt-3"></div>
+                  <div className="border-t border-gray-200 pt-3"></div>
 
                   <div className="flex justify-between items-center">
                     <span className="text-gray-900 font-bold uppercase tracking-wide">

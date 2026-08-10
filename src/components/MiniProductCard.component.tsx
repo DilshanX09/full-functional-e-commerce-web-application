@@ -3,7 +3,6 @@ import type { FormEvent } from "react";
 import type { Product } from "../types/Product.type";
 import { IoClose } from "react-icons/io5";
 import { useMetaInformation } from "../context/MetaInformationContext";
-import { CiCircleChevRight } from "react-icons/ci";
 
 type MiniProductCardProps = {
   setIsOpen: (e: boolean) => void;
@@ -12,6 +11,8 @@ type MiniProductCardProps = {
   setQuery: (q: string) => void;
   onSubmit: (e: FormEvent) => void;
   filtered: Product[];
+  selectedCategory?: string;
+  setSelectedCategory?: (c: string) => void;
 };
 
 const MiniProductCardComponent = ({
@@ -21,14 +22,18 @@ const MiniProductCardComponent = ({
   setQuery,
   onSubmit,
   filtered,
+  selectedCategory,
+  setSelectedCategory,
 }: MiniProductCardProps) => {
   const { categories } = useMetaInformation();
 
-  const searchHandler = () =>
-    (window.location.href = `/products/search/1/?query=${query.replaceAll(
-      "-",
-      " "
-    )}`);
+  const searchHandler = () => {
+    let url = `/products/search/1/?query=${query.replaceAll("-", " ")}`;
+    if (selectedCategory) {
+      url += `&category=${selectedCategory}`;
+    }
+    window.location.href = url;
+  };
 
   return (
     <>
@@ -56,10 +61,10 @@ const MiniProductCardComponent = ({
               className="flex items-center w-full py-2 border border-gray-100 rounded-full overflow-hidden"
             >
               <div className="relative hidden md:block">
-                <select className="pl-4 pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
-                  <option>SHOP BY CATEGORIES</option>
+                <select value={selectedCategory || ""} onChange={(e) => setSelectedCategory?.(e.target.value)} className="pl-4 outline-none pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
+                  <option value="">SHOP BY CATEGORIES</option>
                   {categories.map((category) => (
-                    <option key={category.id} value={category.name}>
+                    <option key={category.id} value={category.id}>
                       {category.name}
                     </option>
                   ))}
@@ -69,7 +74,7 @@ const MiniProductCardComponent = ({
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="flex-grow font-inter-regular px-4 md:px-2 pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
+                className="grow font-inter-regular px-4 md:px-2 pr-1 py-2.5 text-sm bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
                 placeholder="Search product here..."
                 type="search"
               />
@@ -82,38 +87,30 @@ const MiniProductCardComponent = ({
               </button>
             </form>
 
-            <div className="mt-4">
-              <h4 className="text-black font-inter-medium">
+            <div className="mt-5">
+              <h4 className="text-black font-inter-regular text-sm md:text-base">
                 Popular search terms
               </h4>
-              <div className="flex items-center justify-between mt-2">
-                <div className="flex flex-wrap gap-2 mt-3 font-inter-regular">
-                  <button
-                    onClick={() => setQuery("Mixers")}
-                    className="px-3 py-1 bg-neutral-50 rounded"
-                  >
-                    Mixers
-                  </button>
-                  <button
-                    onClick={() => setQuery("Speakers")}
-                    className="px-3 py-1 bg-neutral-50 rounded"
-                  >
-                    Speakers
-                  </button>
-                  <button
-                    onClick={() => setQuery("Amplifiers")}
-                    className="px-3 py-1 bg-neutral-50 rounded"
-                  >
-                    Amplifiers
-                  </button>
-                </div>
-                <div
-                  onClick={() => (window.location.href = "/products/search/1")}
-                  className="underline cursor-pointer inline-flex items-center gap-3 pt-2"
+
+              <div className="flex flex-wrap gap-2 mt-3 font-inter-regular">
+                <button
+                  onClick={() => setQuery("Mixers")}
+                  className="px-3 py-1 bg-neutral-50 rounded"
                 >
-                  <p>Deep Search</p>
-                  <CiCircleChevRight className="text-xl" />
-                </div>
+                  Mixers
+                </button>
+                <button
+                  onClick={() => setQuery("Speakers")}
+                  className="px-3 py-1 bg-neutral-50 rounded"
+                >
+                  Speakers
+                </button>
+                <button
+                  onClick={() => setQuery("Amplifiers")}
+                  className="px-3 py-1 bg-neutral-50 rounded"
+                >
+                  Amplifiers
+                </button>
               </div>
             </div>
 

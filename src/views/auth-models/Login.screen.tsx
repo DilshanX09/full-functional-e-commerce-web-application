@@ -88,6 +88,7 @@ const LoginScreen = ({
     formState: { errors },
   } = useForm({
     resolver: zodResolver(userLoginSchema),
+    mode: 'onSubmit'
   });
 
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -95,17 +96,6 @@ const LoginScreen = ({
     handleSubmit((data) => {
       handleLogin(data);
     })(e);
-  };
-
-  const greetings = (): string => {
-    const currentHour = new Date().getHours();
-    if (currentHour < 12) {
-      return "Good morning";
-    } else if (currentHour < 18) {
-      return "Good afternoon";
-    } else {
-      return "Good evening";
-    }
   };
 
   return (
@@ -121,8 +111,8 @@ const LoginScreen = ({
             </span>
           </h1>
 
-          <h2 className="text-2xl font-inter-medium text-black mb-2 mt-10">
-            {greetings()}, welcome back!
+          <h2 className="text-xl font-inter-medium text-black mb-2 mt-10">
+            Welcome back!
           </h2>
           <p className="text-gray-700 font-inter-regular mb-4">
             Sign in to your Sound Crafters account to access exclusive features

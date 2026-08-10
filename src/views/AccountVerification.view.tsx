@@ -1,5 +1,4 @@
 import OTPInput from "react-otp-input";
-import Logo from "../assets/images/Dark-Logo.jpg";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import LoadingView from "./Loading.view";
@@ -29,7 +28,7 @@ const AccountVerificationView = () => {
 
     setIsError(false);
 
-    await fetch("/users-verification/verify-account", {
+    await fetch("/api/users-verification/verify-account", {
       credentials: "include",
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -56,7 +55,7 @@ const AccountVerificationView = () => {
       })
       .catch(() => {
         setResponseMessage(
-          "An error occurred while processing your request. Please try again later."
+          "An error occurred while processing your request. Please try again later.",
         );
         setIsError(true);
       })
@@ -68,11 +67,14 @@ const AccountVerificationView = () => {
       {isLoading && <LoadingView />}
 
       <div className="w-[500px]">
-        <div className="mb-4">
-          <img src={Logo} className="h-16 rounded-md" />
-        </div>
+        <h1 className="text-2xl font-inter-bold text-black flex flex-col">
+          <span>SOUND CRAFTERS </span>
+          <span className="text-sm font-inter-medium text-gray-600">
+            CRAFTED FOR SOUND
+          </span>
+        </h1>
 
-        <h2 className="text-2xl font-inter-bold text-black mb-1">
+        <h2 className="text-xl font-inter-medium text-black mb-1 mt-10">
           Account Verification
         </h2>
 
@@ -128,8 +130,8 @@ const AccountVerificationView = () => {
           SUBMIT
         </button>
 
-        <p className="font-inter-regular">
-          ** Your verification code is valid for 10 minutes. Not received code?
+        <p className="font-inter-regular text-gray-500 text-sm">
+          Your verification code is valid for 10 minutes. Not received code?
           Check your spam folder.
         </p>
 

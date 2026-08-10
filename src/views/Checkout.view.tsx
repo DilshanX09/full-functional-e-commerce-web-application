@@ -5,7 +5,6 @@ import HeaderComponent from "../components/Header.component";
 import FooterComponent from "../components/Footer.component";
 import { IoClose } from "react-icons/io5";
 import type { UserAddress } from "../types/User.type";
-import { useUser } from "../context/UserContext";
 import AddressCardComponent from "../components/AddressCard.component";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -19,7 +18,6 @@ import EmptyCartImage from "../assets/images/empty-image.png";
 import ServicesComponent from "../components/Services.component";
 
 const CheckoutView = () => {
-  const {} = useUser();
   const { provinces, cities } = useMetaInformation();
   const { cartItems, cartItemsIsLoading, total, cartItemCount, refreshCart } =
     useCart();
@@ -200,7 +198,7 @@ const CheckoutView = () => {
                   )}
 
                   {userAddresses.length > 0 && !addressIsLoading && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                       {!addressIsLoading &&
                         userAddresses.map((address, index) => (
                           <AddressCardComponent
@@ -533,7 +531,7 @@ const CheckoutView = () => {
                   <button
                     onClick={handleSubmit}
                     disabled={!agreedToTerms}
-                    className={`w-full py-4 rounded-xl font-inter-medium text-lg ${
+                    className={`w-full py-4 rounded-full font-inter-medium text-lg ${
                       agreedToTerms
                         ? "bg-[#212121] text-white cursor-pointer"
                         : "bg-gray-50 text-slate-800 cursor-not-allowed"

@@ -11,7 +11,7 @@ import FooterComponent from "../components/Footer.component";
 import type { Product } from "../types/Product.type";
 import type { Brand, Category, Condition } from "../types/MetaInformation.type";
 import FilterCheckbox from "../components/html-tag-component/FilterCheckbox.component";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import ToastComponent from "../components/Toast.component";
 import NewslettersComponent from "../components/Newsletters.component";
 import Pagination from "../components/pagination.component";
@@ -50,19 +50,15 @@ const ShimmerBox = ({
   </div>
 );
 
-/** Sidebar filter skeleton — mirrors the real sidebar section-by-section. */
 const FilterSkeleton = (): React.ReactElement => (
   <div>
-    {/* "FILTER BY" title */}
     <div className="mb-10">
       <ShimmerBox className="h-7 w-28 mb-2" />
       <ShimmerBox className="h-1 w-14 rounded-full" />
     </div>
 
-    {/* Five filter sections */}
     {[3, 4, 1, 2, 0].map((checkboxCount, i) => (
       <div key={i} className="mb-2">
-        {/* Section header row */}
         <div className="flex justify-between items-center py-3 border-b border-[#e4e4e4]">
           <ShimmerBox
             className="h-4 rounded-md"
@@ -70,8 +66,6 @@ const FilterSkeleton = (): React.ReactElement => (
           />
           <ShimmerBox className="h-4 w-4 rounded" />
         </div>
-
-        {/* Checkbox rows — only shown for sections that normally have items */}
         {checkboxCount > 0 && (
           <div className="space-y-3 mt-4 pb-2">
             {Array.from({ length: checkboxCount }).map((_, j) => (
@@ -90,30 +84,26 @@ const FilterSkeleton = (): React.ReactElement => (
   </div>
 );
 
-/** Single product card skeleton — shimmer image + staggered content lines. */
 const ProductCardSkeleton = ({
   index,
 }: {
   index: number;
 }): React.ReactElement => (
   <div className="bg-white p-3" style={{ animationDelay: `${index * 60}ms` }}>
-    {/* Product image area */}
+
     <ShimmerBox className="rounded-lg mb-4" style={{ height: "180px" }} />
 
-    {/* Badge row */}
     <div className="flex items-center gap-2 mb-3">
       <ShimmerBox className="h-6 w-14 rounded-full" />
       <ShimmerBox className="h-6 w-16 rounded-full" />
     </div>
 
-    {/* Title lines — three lines, each slightly shorter */}
     <div className="space-y-2 mb-3">
       <ShimmerBox className="h-3 rounded-md w-full" />
       <ShimmerBox className="h-3 rounded-md" style={{ width: "85%" }} />
       <ShimmerBox className="h-3 rounded-md" style={{ width: "65%" }} />
     </div>
 
-    {/* Price */}
     <ShimmerBox className="h-5 rounded-md" style={{ width: "40%" }} />
   </div>
 );
@@ -158,19 +148,25 @@ const FilterSection = ({
 const SearchView = (): React.ReactNode => {
   const navigate = useNavigate();
   const { page } = useParams<{ page: string }>();
-
-  // Stable query derived from URL search params
+  const [searchParams, setSearchParams] = useSearchParams();
   const query = useMemo(
     () =>
       new URLSearchParams(window.location.search)
         .get("query")
         ?.replaceAll("-", " ") ?? "",
-    // Re-derive only when the search string actually changes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [window.location.search],
+    [searchParams],
   );
 
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const initialCategory = searchParams.get("category");
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(initialCategory ? [initialCategory] : []);
+  useEffect(() => {
+    const categoryParam = searchParams.get("category");
+    if (categoryParam) {
+      setSelectedCategories(prev => prev.includes(categoryParam) ? prev : [...prev, categoryParam]);
+    }
+  }, [searchParams]);
+
   const [selectedStock, setSelectedStock] = useState<string[]>([]);
   const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
@@ -186,10 +182,6 @@ const SearchView = (): React.ReactNode => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [conditions, setConditions] = useState<Condition[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
-
-  // metaReady starts false; flips true once meta fetch completes (success or error).
-  // Using a dedicated "ready" flag (not "isLoading") avoids the
-  // metaInformationIsLoading true→false transition triggering an extra product fetch.
   const [metaLoading, setMetaLoading] = useState<boolean>(true);
   const [productsLoading, setProductsLoading] = useState<boolean>(true);
 
@@ -203,7 +195,6 @@ const SearchView = (): React.ReactNode => {
     return products.slice(start, start + ITEMS_PER_PAGE);
   }, [products, currentPage]);
 
-  // Sync URL page param → state
   useEffect(() => {
     setCurrentPage(page ? Number(page) : 1);
   }, [page]);
@@ -222,7 +213,6 @@ const SearchView = (): React.ReactNode => {
     [],
   );
 
-  // ── Generic toggle factory (stable, avoids 4 duplicate functions)
   const makeToggle = useCallback(
     (setter: React.Dispatch<React.SetStateAction<string[]>>) =>
       (value: string) =>
@@ -234,7 +224,6 @@ const SearchView = (): React.ReactNode => {
     [],
   );
 
-  // Stable toggle refs that never change identity between renders
   const toggleCategory = useMemo(
     () => makeToggle(setSelectedCategories),
     [makeToggle],
@@ -254,7 +243,6 @@ const SearchView = (): React.ReactNode => {
     return () => clearTimeout(id);
   }, [priceRange]);
 
-  // ── Fetch meta (runs once on mount, not per query change)
   useEffect(() => {
     let cancelled = false;
 
@@ -281,9 +269,8 @@ const SearchView = (): React.ReactNode => {
     return () => {
       cancelled = true;
     };
-  }, []); // intentionally empty — meta never needs re-fetching on query change
+  }, []);
 
-  // ── Always-fresh filter snapshot (avoids stale closures in async fetch) ───────
   const filtersRef = useRef({
     selectedCategories,
     selectedStock,
@@ -294,7 +281,6 @@ const SearchView = (): React.ReactNode => {
     query,
   });
 
-  // Keep ref in sync every render (synchronous, before any effect fires)
   useEffect(() => {
     filtersRef.current = {
       selectedCategories,
@@ -307,19 +293,13 @@ const SearchView = (): React.ReactNode => {
     };
   });
 
-  // Blocked until meta is done so we don't fire with an empty filter list.
-  // Uses AbortController for true in-flight cancellation (cleaner than the
-  // `cancelled` flag approach for network requests).
   useEffect(() => {
     if (metaLoading) return;
 
     const controller = new AbortController();
 
     (async () => {
-      // Only set loading to true if we aren't already loading products
-      // This prevents a flicker if productsLoading was initialized to true
       setProductsLoading(true);
-
       const {
         selectedCategories,
         selectedStock,
@@ -351,12 +331,10 @@ const SearchView = (): React.ReactNode => {
         const data = await res.json();
         if (data.status) setProducts(data.products);
       } catch (err: unknown) {
-        // AbortError is expected on rapid filter changes — suppress it
         if (err instanceof Error && err.name !== "AbortError") {
           console.error("Error fetching products:", err);
         }
       } finally {
-        // Only clear loading if this request wasn't aborted
         if (!controller.signal.aborted) setProductsLoading(false);
       }
     })();
@@ -407,13 +385,16 @@ const SearchView = (): React.ReactNode => {
   }> => {
     const out: Array<{ label: string; type: FilterType; value: string }> = [];
 
-    selectedCategories.forEach((c) =>
-      out.push({
-        label: c.charAt(0).toUpperCase() + c.slice(1),
-        type: "category",
-        value: c,
-      }),
-    );
+    selectedCategories.forEach((idStr) => {
+      const cat = categories.find((c) => String(c.id) === idStr);
+      if (cat) {
+        out.push({
+          label: cat.name.charAt(0).toUpperCase() + cat.name.slice(1),
+          type: "category",
+          value: idStr,
+        });
+      }
+    });
     selectedStock.forEach((s) =>
       out.push({
         label: s === "in_stock" ? "In Stock" : "Out of Stock",
@@ -455,6 +436,12 @@ const SearchView = (): React.ReactNode => {
     switch (type) {
       case "category":
         setSelectedCategories((p) => p.filter((c) => c !== value));
+        setSearchParams((params) => {
+          if (params.get("category") === String(value)) {
+            params.delete("category");
+          }
+          return params;
+        });
         break;
       case "stock":
         setSelectedStock((p) => p.filter((s) => s !== value));
@@ -507,8 +494,8 @@ const SearchView = (): React.ReactNode => {
                       <FilterCheckbox
                         key={c.id}
                         label={c.name}
-                        checked={selectedCategories.includes(c.name)}
-                        onChange={() => toggleCategory(c.name)}
+                        checked={selectedCategories.includes(String(c.id))}
+                        onChange={() => toggleCategory(String(c.id))}
                       />
                     ))}
                   </FilterSection>

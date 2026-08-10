@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import { FiSearch } from "react-icons/fi";
 import { CiBookmark } from "react-icons/ci";
 import { LiaShoppingBagSolid } from "react-icons/lia";
@@ -22,6 +21,7 @@ const HeaderComponent = () => {
 
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [query, setQuery] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
   const panelRef = React.useRef<HTMLDivElement>(null);
   const [cartIsOpen, setCartIsOpen] = useState<boolean>(false);
 
@@ -48,12 +48,15 @@ const HeaderComponent = () => {
   }, []);
 
   React.useEffect(() => {
-    const loadProducts = async () => {
+    (async () => {
       await fetch("/api/products/get-all-products", {
-      credentials: "include",  })
+        credentials: "include",
+      })
         .then((response) => {
-          if (response.ok) return response.json();
-          throw new Error("Failed to fetch products");
+          if (!response.ok) {
+            throw new Error("Failed to fetch products");
+          }
+          return response.json();
         })
         .then((data) => {
           if (data.status) setProducts(data.products);
@@ -62,9 +65,7 @@ const HeaderComponent = () => {
         .catch(() =>
           toast.error("Failed to load products", toastComponentOptions),
         );
-    };
-
-    loadProducts();
+    })();
   }, []);
 
   React.useEffect(() => {
@@ -93,10 +94,10 @@ const HeaderComponent = () => {
           className="flex items-center w-full py-1.5 border border-gray-100 rounded-full overflow-hidden"
         >
           <div className="relative hidden md:block">
-            <select className="pl-4 outline-none pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
-              <option>SHOP BY CATEGORY</option>
+            <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)} className="pl-4 outline-none pr-4 text-sm font-inter-regular bg-transparent text-neutral-700">
+              <option value="">SHOP BY CATEGORY</option>
               {categories.map((category) => (
-                <option key={category.id} value={category.name}>
+                <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
               ))}
@@ -252,6 +253,8 @@ const HeaderComponent = () => {
           query={query}
           setQuery={setQuery}
           onSubmit={onSubmit}
+          selectedCategory={selectedCategory}
+          setSelectedCategory={setSelectedCategory}
         />
       )}
     </header>

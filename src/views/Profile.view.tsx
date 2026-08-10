@@ -42,9 +42,9 @@ const navigationItems: {
   badge?: string;
 }[] = [
   { id: "dashboard", label: "Dashboard", icon: BiUser },
-  { id: "orders", label: "My Orders", icon: BiShoppingBag, badge: "3" },
+  { id: "orders", label: "My Orders", icon: BiShoppingBag },
   { id: "addresses", label: "Addresses", icon: BiMapPin },
-  { id: "wishlist", label: "Wishlist", icon: BiHeart, badge: "12" },
+  { id: "wishlist", label: "Wishlist", icon: BiHeart },
   { id: "payment", label: "Payment Methods", icon: BiCreditCard },
   { id: "notifications", label: "Notifications", icon: BiBell },
   { id: "security", label: "Security", icon: BiShield },
@@ -145,13 +145,19 @@ const ProfileView = () => {
   const loadRecentOrders = async (): Promise<void> => {
     setIsLoading(true);
     await fetch(`/api/orders/recent-orders`, { credentials: "include" })
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch recent orders");
+        }
+        return response.json();
+      })
       .then((data) => {
         if (data.status) setOrders(data.orders);
-        navigationItems.at(1)!.badge = data.orders.length.toString();
+        navigationItems.at(1)!.badge = data.orders?.length?.toString();
         return;
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error("Error fetching recent orders:", error);
         toast.error("Failed to load recent orders.", toastComponentOptions);
       })
       .finally(() => {
@@ -180,6 +186,7 @@ const ProfileView = () => {
             setAddress={setUserAddresses}
             cityList={cities}
             provinceList={provinces}
+            isLoading={isLoading}
           />
         );
       case "wishlist":
@@ -310,8 +317,7 @@ const ProfileView = () => {
               <div className="w-60 hidden lg:block">
                 <div className="border border-gray-200 p-4 rounded-lg">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">🎉</span>
-                    <h3 className="font-inter-bold text-base text-gray-900">
+                    <h3 className="font-inter-bold text-base text-gray-900 mb-3">
                       Limited Offer
                     </h3>
                   </div>
@@ -319,20 +325,17 @@ const ProfileView = () => {
                     Get exclusive 30% discount on your next purchase. Valid for
                     a limited time only!
                   </p>
-                  <button className="bg-gradient-to-r from-gray-900 to-gray-800 text-white font-inter-semibold w-full py-2.5 rounded-lg text-[13px] hover:shadow-lg transition-shadow">
+                  <button className="bg-black text-white font-inter-semibold w-full py-2.5 rounded-lg text-[13px] hover:shadow-lg transition-shadow">
                     SHOP NOW
                   </button>
                 </div>
               </div>
 
               <div className="w-60 hidden lg:block">
-                <div className="border border-gray-200 bg-gradient-to-br from-blue-50 to-white p-4 rounded-lg">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">💡</span>
-                    <h3 className="font-inter-bold text-base text-gray-900">
-                      Pro Tips
-                    </h3>
-                  </div>
+                <div className="border border-gray-200 p-4 rounded-lg">
+                  <h3 className="font-inter-bold text-base text-gray-900 mb-3">
+                    Pro Tips
+                  </h3>
                   <p className="font-inter-regular text-sm text-gray-600 mb-3">
                     Discover insider tips to maximize your savings and get the
                     best deals on premium audio equipment.

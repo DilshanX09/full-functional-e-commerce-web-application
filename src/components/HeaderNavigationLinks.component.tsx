@@ -30,12 +30,8 @@ const NavigationLinks = ({ products }: { products: Product[] }) => {
   const isAnyMenuOpen = openMenu !== null;
   const isShopActive =
     !isAnyMenuOpen && location.pathname.startsWith("/products/search");
-  const isCategoriesActive =
-    openMenu === "categories" ||
-    (!isAnyMenuOpen && location.pathname.startsWith("/products/category"));
-  const isProductsActive =
-    openMenu === "products" ||
-    (!isAnyMenuOpen && location.pathname.startsWith("/product/"));
+  const isCategoriesActive = openMenu === "categories";
+  const isProductsActive = openMenu === "products";
 
   const activeTabClass = "bg-neutral-900 text-white shadow-sm shadow-black/10";
 

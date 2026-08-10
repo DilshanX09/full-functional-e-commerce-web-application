@@ -3,11 +3,13 @@ import type { UserAddress } from "../../types/User.type";
 import AddressModel from "../../models/Address.model";
 import React from "react";
 import AddressCardComponent from "../../components/AddressCard.component";
+
 interface AddressesContentProps {
   addressList: UserAddress[];
   setAddress: React.Dispatch<React.SetStateAction<UserAddress[]>>;
   cityList?: { id: number; name: string }[];
   provinceList?: { id: number; name: string }[];
+  isLoading?: boolean;
 }
 
 export const AddressesContent = ({
@@ -15,6 +17,7 @@ export const AddressesContent = ({
   cityList,
   provinceList,
   setAddress,
+  isLoading,
 }: AddressesContentProps) => {
   const [isModelOpen, setIsModelOpen] = React.useState<boolean>(false);
   const [isEditModelOpen, setIsEditModelOpen] = React.useState<{
@@ -41,7 +44,7 @@ export const AddressesContent = ({
           Saved Addresses
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {addressList.length === 0 && (
+          {isLoading && (
             <>
               <div className="animate-pulse w-[400px] h-[150px] bg-gray-100 rounded-md" />
               <div className="animate-pulse w-[400px] h-[150px] bg-gray-100 rounded-md" />
@@ -49,22 +52,26 @@ export const AddressesContent = ({
             </>
           )}
 
-          {addressList.map((address, index) => (
-            <AddressCardComponent
-              key={index}
-              address={address}
-              index={index}
-              onEdit={(addressId) => editAddress(addressId)}
-            />
-          ))}
+          {!isLoading && (
+            <>
+              {addressList.map((address, index) => (
+                <AddressCardComponent
+                  key={index}
+                  address={address}
+                  index={index}
+                  onEdit={(addressId) => editAddress(addressId)}
+                />
+              ))}
 
-          <button
-            onClick={() => setIsModelOpen(true)}
-            className="border-2 border-dashed cursor-pointer border-gray-300 rounded-lg p-6 hover:border-blue-500 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center gap-2 text-gray-600 hover:text-blue-600"
-          >
-            <CiCirclePlus className="text-3xl" />
-            <span className="font-inter-medium">Add new address</span>
-          </button>
+              <button
+                onClick={() => setIsModelOpen(true)}
+                className="border-2 border-dashed cursor-pointer border-gray-300 rounded-lg p-6 hover:border-blue-500 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center gap-2 text-gray-600 hover:text-blue-600"
+              >
+                <CiCirclePlus className="text-3xl" />
+                <span className="font-inter-medium">Add new address</span>
+              </button>
+            </>
+          )}
 
           <AddressModel
             mode={"registerMode"}
