@@ -17,7 +17,7 @@ const ProductListComponent = ({
 }: ProductsListProps) => {
   return (
     <div className={`container mx-auto ${className} mt-5`}>
-      {title && <h1 className="text-xl font-inter-bold uppercase">{title}</h1>}
+      {title && <h1 className="text-xl font-inter-bold uppercase mb-10">{title}</h1>}
 
       {isLoading && (
         <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">

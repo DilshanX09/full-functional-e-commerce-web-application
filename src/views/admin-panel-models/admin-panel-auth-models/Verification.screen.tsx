@@ -140,8 +140,8 @@ const VerificationScreen: React.FC = () => {
           SUBMIT
         </button>
 
-        <p className="font-inter-regular">
-          ** Your verification code is valid for 10 minutes. Not received code?
+        <p className="font-inter-regular text-gray-500 text-[14px]">
+          Your verification code is valid for 10 minutes. Not received code?
           Check your spam folder.
         </p>
 
